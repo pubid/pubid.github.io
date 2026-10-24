@@ -1,0 +1,5 @@
+id: pubid
+name: PubID
+base: https://www.pubid.com
+contentDir: src/content/blog
+outDir: dist/news-data
