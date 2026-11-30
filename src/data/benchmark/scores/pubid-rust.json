@@ -8,29 +8,29 @@
     "url": "https://github.com/pubid/pubid-rs"
   },
   "dataset": {
-    "file": "pubid-benchmark-4d185d8.jsonl",
-    "sha256": "1bc732cb289c9aec32bf7b96ef8565bdfbfb169a9de67a603528d76b439d00a6"
+    "file": "pubid-benchmark-9e885bc.jsonl",
+    "sha256": "0aa1f56d01e3d65031dd5f3a8cf8b5a9d1cc3f56e15e8d16d2015ef729815edf"
   },
   "evaluated": {
-    "dataset_rows": 138747,
+    "dataset_rows": 138360,
     "attempted": 2809,
-    "unattempted": 135938
+    "unattempted": 135551
   },
   "metrics": {
-    "rows": 138747,
-    "parse_rows": 137920,
-    "reject_rows": 827,
+    "rows": 138360,
+    "parse_rows": 137787,
+    "reject_rows": 573,
     "attempted": 2809,
-    "canonical_exact_match": 0.020193,
-    "component_f1": 0.020784,
+    "canonical_exact_match": 0.020212,
+    "component_f1": 0.020797,
     "component_slots": {
       "tp": 7418,
       "fp": 0,
-      "fn": 698999
+      "fn": 698536
     },
-    "urn_accuracy": 0.020818,
-    "urn_rows": 133780,
-    "rejection_accuracy": 0.029021,
+    "urn_accuracy": 0.020838,
+    "urn_rows": 133647,
+    "rejection_accuracy": 0.041885,
     "false_rejection_rate": 0
   },
   "per_flavor": {
@@ -197,7 +197,7 @@
       "component_slots": {
         "tp": 0,
         "fp": 0,
-        "fn": 5918
+        "fn": 6023
       },
       "urn_accuracy": 0,
       "urn_rows": 1612,
@@ -205,8 +205,8 @@
       "false_rejection_rate": 0
     },
     "bsi_pfs": {
-      "rows": 945,
-      "parse_rows": 867,
+      "rows": 949,
+      "parse_rows": 871,
       "reject_rows": 78,
       "attempted": 0,
       "canonical_exact_match": 0,
@@ -214,10 +214,10 @@
       "component_slots": {
         "tp": 0,
         "fp": 0,
-        "fn": 2986
+        "fn": 3047
       },
       "urn_accuracy": 0,
-      "urn_rows": 867,
+      "urn_rows": 871,
       "rejection_accuracy": 0,
       "false_rejection_rate": 0
     },
@@ -282,7 +282,7 @@
       "component_slots": {
         "tp": 0,
         "fp": 0,
-        "fn": 641
+        "fn": 660
       },
       "urn_accuracy": 0,
       "urn_rows": 199,
@@ -299,7 +299,7 @@
       "component_slots": {
         "tp": 0,
         "fp": 0,
-        "fn": 611
+        "fn": 629
       },
       "urn_accuracy": 0,
       "urn_rows": 190,
@@ -562,8 +562,8 @@
       "false_rejection_rate": 0
     },
     "iec": {
-      "rows": 12535,
-      "parse_rows": 12403,
+      "rows": 12536,
+      "parse_rows": 12404,
       "reject_rows": 132,
       "attempted": 0,
       "canonical_exact_match": 0,
@@ -571,27 +571,27 @@
       "component_slots": {
         "tp": 0,
         "fp": 0,
-        "fn": 55534
+        "fn": 55538
       },
       "urn_accuracy": 0,
-      "urn_rows": 12403,
+      "urn_rows": 12404,
       "rejection_accuracy": 0,
       "false_rejection_rate": 0
     },
     "ieee": {
-      "rows": 16807,
-      "parse_rows": 16494,
-      "reject_rows": 313,
+      "rows": 16415,
+      "parse_rows": 16356,
+      "reject_rows": 59,
       "attempted": 0,
       "canonical_exact_match": 0,
       "component_f1": 0,
       "component_slots": {
         "tp": 0,
         "fp": 0,
-        "fn": 105705
+        "fn": 104789
       },
       "urn_accuracy": 0,
-      "urn_rows": 16494,
+      "urn_rows": 16356,
       "rejection_accuracy": 0,
       "false_rejection_rate": 0
     },
@@ -656,7 +656,7 @@
       "component_slots": {
         "tp": 0,
         "fp": 0,
-        "fn": 27327
+        "fn": 27573
       },
       "urn_accuracy": 0,
       "urn_rows": 7858,
@@ -919,6 +919,6 @@
       "false_rejection_rate": 0
     }
   },
-  "notes": "Partial coverage: the 9 ported flavors (doi, iana, ietf, isbn, oasis, ogc, un, w3c, xsf); unported flavors stay unattempted (scored as misses). Predictions via scripts/probe-rust-benchmark.mjs over the pubid-cli release binary (pubid-rs@ec4c74b).",
+  "notes": "Partial coverage: the 9 ported flavors (doi, iana, ietf, isbn, oasis, ogc, un, w3c, xsf); unported flavors stay unattempted (scored as misses). Predictions via scripts/probe-rust-benchmark.mjs over the pubid-cli release binary (pubid-rs@4c4646d).",
   "evaluator": "scripts/evaluate-benchmark.mjs"
 }
