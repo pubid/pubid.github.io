@@ -113,7 +113,7 @@ describe('benchmark: built leaderboard page', () => {
       'PubID (ruby) — the reference engine',
       'PubID (rust)',
       'PubID (ts)',
-      '2.0.58',
+      '2.0.60',
     ]) {
       expect(html).toContain(needle)
     }
@@ -127,7 +127,8 @@ describe('benchmark: built leaderboard page', () => {
       readFileSync(join(ROOT, 'src', 'data', 'benchmark', 'scores', 'pubid-ruby.json'), 'utf8'),
     )
     expect(html).toContain(`${(ruby.metrics.canonical_exact_match * 100).toFixed(4)}%`)
-    // rust overall EM: 2809 attempted of 138747 rows (partial coverage)
+    // rust overall EM: partial coverage of the 9 ported flavors over
+    // the full dataset denominators
     const rust = JSON.parse(
       readFileSync(join(ROOT, 'src', 'data', 'benchmark', 'scores', 'pubid-rust.json'), 'utf8'),
     )

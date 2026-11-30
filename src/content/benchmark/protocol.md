@@ -124,4 +124,4 @@ The pubid engines' own scores are committed as the reference entries, produced b
 
 The dataset is archived on Zenodo for citability.
 
-> **Dataset DOI (Zenodo): `10.5281/zenodo.PUBID-BENCHMARK` — placeholder; the DOI minting is a separate step and is pending.** Until minted, cite the dataset by corpus commit: `pubid/pubid-testsuite@4d185d8bf8f8cf68ac4cf9111ea65628d77472ac` (SHA-256 of the dataset file in the manifest).
+> **Dataset DOI (Zenodo): `10.5281/zenodo.PUBID-BENCHMARK` — placeholder; the DOI minting is a separate step and is pending.** Until minted, cite the dataset by corpus commit: `pubid/pubid-testsuite@9e885bca9541c4a93f92cc7f3d04178280d46965` (SHA-256 of the dataset file in the manifest).
