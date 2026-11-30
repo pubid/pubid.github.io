@@ -5,7 +5,7 @@
     "name": "@pubid/pubid",
     "version": "0.1.71",
     "language": "typescript",
-    "url": "https://www.npmjs.com/package/@pubid/pubid"
+    "url": "https://github.com/pubid/pubid-ts"
   },
   "dataset": {
     "file": "pubid-benchmark-4d185d8.jsonl",
