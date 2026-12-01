@@ -3,12 +3,12 @@
   "submitter": "PubID (ts)",
   "engine": {
     "name": "@pubid/pubid",
-    "version": "0.1.71",
+    "version": "0.1.72",
     "language": "typescript",
     "url": "https://github.com/pubid/pubid-ts"
   },
   "dataset": {
-    "file": "pubid-benchmark-9e885bc.jsonl",
+    "file": "pubid-benchmark-1b03b91.jsonl",
     "sha256": "0aa1f56d01e3d65031dd5f3a8cf8b5a9d1cc3f56e15e8d16d2015ef729815edf"
   },
   "evaluated": {
@@ -21,17 +21,17 @@
     "parse_rows": 137787,
     "reject_rows": 573,
     "attempted": 138360,
-    "canonical_exact_match": 0.999463,
-    "component_f1": 0.99773,
+    "canonical_exact_match": 0.999978,
+    "component_f1": 1,
     "component_slots": {
-      "tp": 704095,
-      "fp": 1345,
-      "fn": 1859
+      "tp": 705954,
+      "fp": 0,
+      "fn": 0
     },
-    "urn_accuracy": 0.999461,
+    "urn_accuracy": 1,
     "urn_rows": 133647,
     "rejection_accuracy": 1,
-    "false_rejection_rate": 0.000065
+    "false_rejection_rate": 0
   },
   "per_flavor": {
     "adobe": {
@@ -193,11 +193,11 @@
       "reject_rows": 78,
       "attempted": 1690,
       "canonical_exact_match": 1,
-      "component_f1": 0.989699,
+      "component_f1": 1,
       "component_slots": {
-        "tp": 5909,
-        "fp": 9,
-        "fn": 114
+        "tp": 6023,
+        "fp": 0,
+        "fn": 0
       },
       "urn_accuracy": 1,
       "urn_rows": 1612,
@@ -209,17 +209,17 @@
       "parse_rows": 871,
       "reject_rows": 78,
       "attempted": 949,
-      "canonical_exact_match": 0.995408,
-      "component_f1": 0.989889,
+      "canonical_exact_match": 1,
+      "component_f1": 1,
       "component_slots": {
-        "tp": 2986,
+        "tp": 3047,
         "fp": 0,
-        "fn": 61
+        "fn": 0
       },
-      "urn_accuracy": 0.995408,
+      "urn_accuracy": 1,
       "urn_rows": 871,
       "rejection_accuracy": 1,
-      "false_rejection_rate": 0.004592
+      "false_rejection_rate": 0
     },
     "calconnect": {
       "rows": 197,
@@ -278,11 +278,11 @@
       "reject_rows": 14,
       "attempted": 213,
       "canonical_exact_match": 1,
-      "component_f1": 0.983859,
+      "component_f1": 1,
       "component_slots": {
-        "tp": 640,
-        "fp": 1,
-        "fn": 20
+        "tp": 660,
+        "fp": 0,
+        "fn": 0
       },
       "urn_accuracy": 1,
       "urn_rows": 199,
@@ -295,13 +295,13 @@
       "reject_rows": 14,
       "attempted": 204,
       "canonical_exact_match": 1,
-      "component_f1": 0.983871,
+      "component_f1": 1,
       "component_slots": {
-        "tp": 610,
-        "fp": 1,
-        "fn": 19
+        "tp": 629,
+        "fp": 0,
+        "fn": 0
       },
-      "urn_accuracy": 0.994737,
+      "urn_accuracy": 1,
       "urn_rows": 190,
       "rejection_accuracy": 1,
       "false_rejection_rate": 0
@@ -329,11 +329,11 @@
       "reject_rows": 80,
       "attempted": 978,
       "canonical_exact_match": 1,
-      "component_f1": 0.994323,
+      "component_f1": 1,
       "component_slots": {
-        "tp": 3678,
-        "fp": 21,
-        "fn": 21
+        "tp": 3699,
+        "fp": 0,
+        "fn": 0
       },
       "urn_accuracy": 1,
       "urn_rows": 245,
@@ -465,11 +465,11 @@
       "reject_rows": 0,
       "attempted": 36,
       "canonical_exact_match": 1,
-      "component_f1": 0.982143,
+      "component_f1": 1,
       "component_slots": {
-        "tp": 110,
-        "fp": 2,
-        "fn": 2
+        "tp": 112,
+        "fp": 0,
+        "fn": 0
       },
       "urn_accuracy": 1,
       "urn_rows": 36,
@@ -499,11 +499,11 @@
       "reject_rows": 0,
       "attempted": 399,
       "canonical_exact_match": 1,
-      "component_f1": 0.998646,
+      "component_f1": 1,
       "component_slots": {
-        "tp": 1475,
-        "fp": 2,
-        "fn": 2
+        "tp": 1477,
+        "fp": 0,
+        "fn": 0
       },
       "urn_accuracy": 1,
       "urn_rows": 399,
@@ -567,11 +567,11 @@
       "reject_rows": 132,
       "attempted": 12536,
       "canonical_exact_match": 1,
-      "component_f1": 0.977133,
+      "component_f1": 1,
       "component_slots": {
-        "tp": 54268,
-        "fp": 1270,
-        "fn": 1270
+        "tp": 55538,
+        "fp": 0,
+        "fn": 0
       },
       "urn_accuracy": 1,
       "urn_rows": 12404,
@@ -583,17 +583,17 @@
       "parse_rows": 16356,
       "reject_rows": 59,
       "attempted": 16415,
-      "canonical_exact_match": 0.99572,
-      "component_f1": 0.999384,
+      "canonical_exact_match": 0.999817,
+      "component_f1": 1,
       "component_slots": {
-        "tp": 104692,
-        "fp": 32,
-        "fn": 97
+        "tp": 104789,
+        "fp": 0,
+        "fn": 0
       },
-      "urn_accuracy": 0.995904,
+      "urn_accuracy": 1,
       "urn_rows": 16356,
       "rejection_accuracy": 1,
-      "false_rejection_rate": 0.000306
+      "false_rejection_rate": 0
     },
     "ietf": {
       "rows": 2526,
@@ -652,11 +652,11 @@
       "reject_rows": 3,
       "attempted": 7861,
       "canonical_exact_match": 1,
-      "component_f1": 0.995264,
+      "component_f1": 1,
       "component_slots": {
-        "tp": 27320,
-        "fp": 7,
-        "fn": 253
+        "tp": 27573,
+        "fp": 0,
+        "fn": 0
       },
       "urn_accuracy": 1,
       "urn_rows": 7858,
@@ -919,6 +919,6 @@
       "false_rejection_rate": 0
     }
   },
-  "notes": "Scored from the published npm package via scripts/probe-ts-benchmark.mjs; every dataset row attempted; flavors whose grammar is not ported yet (adobe, sae) parse over the package's bundled corpus; component/URN predictions re-parsed from the predicted canonical render where it re-parses.",
-  "evaluator": "scripts/evaluate-benchmark.mjs"
+  "evaluator": "scripts/evaluate-benchmark.mjs",
+  "notes": "Scored from the published npm package via scripts/probe-ts-benchmark.mjs; every dataset row attempted; 51 flavors grammar-backed, adobe resolves over the package's bundled corpus; component/URN predictions re-parsed from the predicted canonical render where it re-parses. 0.1.72's substrate-backed flavors close the 0.1.71 divergences: component slots at 0 FP / 0 FN, and the canonical EM reaches the ruby reference's (both engines miss exactly the three attested multi-round ieee alias rows)."
 }

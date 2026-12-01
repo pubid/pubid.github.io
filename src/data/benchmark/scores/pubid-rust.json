@@ -8,7 +8,7 @@
     "url": "https://github.com/pubid/pubid-rs"
   },
   "dataset": {
-    "file": "pubid-benchmark-9e885bc.jsonl",
+    "file": "pubid-benchmark-1b03b91.jsonl",
     "sha256": "0aa1f56d01e3d65031dd5f3a8cf8b5a9d1cc3f56e15e8d16d2015ef729815edf"
   },
   "evaluated": {
@@ -919,6 +919,6 @@
       "false_rejection_rate": 0
     }
   },
-  "notes": "Partial coverage: the 9 ported flavors (doi, iana, ietf, isbn, oasis, ogc, un, w3c, xsf); unported flavors stay unattempted (scored as misses). Predictions via scripts/probe-rust-benchmark.mjs over the pubid-cli release binary (pubid-rs@4c4646d).",
+  "notes": "Partial coverage: the 9 ported flavors (doi, iana, ietf, isbn, oasis, ogc, un, w3c, xsf); unported flavors stay unattempted (scored as misses). Predictions via scripts/probe-rust-benchmark.mjs over the pubid-cli release binary built from pubid-rs main as of 4c4646d (unchanged since the previous refresh; the relations-mirror work in flight on a side branch is not part of this entry).",
   "evaluator": "scripts/evaluate-benchmark.mjs"
 }
