@@ -1,10 +1,10 @@
 {
   "schema": "pubid-benchmark/manifest@1",
-  "dataset": "pubid-benchmark-9e885bc.jsonl",
+  "dataset": "pubid-benchmark-1b03b91.jsonl",
   "corpus": {
     "repo": "pubid/pubid-testsuite",
     "ref": "origin/main",
-    "commit": "9e885bca9541c4a93f92cc7f3d04178280d46965"
+    "commit": "1b03b915b05815641b731eb615f4f38a11373320"
   },
   "sha256": "0aa1f56d01e3d65031dd5f3a8cf8b5a9d1cc3f56e15e8d16d2015ef729815edf",
   "rows": {
