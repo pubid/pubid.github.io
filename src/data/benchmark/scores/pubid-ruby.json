@@ -3,33 +3,33 @@
   "submitter": "PubID (ruby) — the reference engine",
   "engine": {
     "name": "pubid",
-    "version": "2.0.60",
+    "version": "2.0.61",
     "language": "ruby",
     "url": "https://github.com/pubid/pubid"
   },
   "dataset": {
-    "file": "pubid-benchmark-1b03b91.jsonl",
-    "sha256": "0aa1f56d01e3d65031dd5f3a8cf8b5a9d1cc3f56e15e8d16d2015ef729815edf"
+    "file": "pubid-benchmark-8310447.jsonl",
+    "sha256": "8e45eb7f2c9d71f6212dc688923a43fb2d5bf0aeccecf6b12bb3160a8b0b56d1"
   },
   "evaluated": {
-    "dataset_rows": 138360,
-    "attempted": 138360,
+    "dataset_rows": 138371,
+    "attempted": 138371,
     "unattempted": 0
   },
   "metrics": {
-    "rows": 138360,
-    "parse_rows": 137787,
+    "rows": 138371,
+    "parse_rows": 137798,
     "reject_rows": 573,
-    "attempted": 138360,
+    "attempted": 138371,
     "canonical_exact_match": 0.999978,
-    "component_f1": 0.999853,
+    "component_f1": 1,
     "component_slots": {
-      "tp": 705850,
-      "fp": 104,
-      "fn": 104
+      "tp": 706019,
+      "fp": 0,
+      "fn": 0
     },
     "urn_accuracy": 1,
-    "urn_rows": 133647,
+    "urn_rows": 133658,
     "rejection_accuracy": 1,
     "false_rejection_rate": 0
   },
@@ -579,19 +579,19 @@
       "false_rejection_rate": 0
     },
     "ieee": {
-      "rows": 16415,
-      "parse_rows": 16356,
+      "rows": 16426,
+      "parse_rows": 16367,
       "reject_rows": 59,
-      "attempted": 16415,
+      "attempted": 16426,
       "canonical_exact_match": 0.999817,
-      "component_f1": 0.999008,
+      "component_f1": 1,
       "component_slots": {
-        "tp": 104685,
-        "fp": 104,
-        "fn": 104
+        "tp": 104854,
+        "fp": 0,
+        "fn": 0
       },
       "urn_accuracy": 1,
-      "urn_rows": 16356,
+      "urn_rows": 16367,
       "rejection_accuracy": 1,
       "false_rejection_rate": 0
     },
@@ -920,5 +920,5 @@
     }
   },
   "evaluator": "scripts/evaluate-benchmark.mjs",
-  "notes": "Scored from the released pubid 2.0.60 gem via scripts/probe-ruby-benchmark.rb; every dataset row attempted; component/URN predictions re-parsed from the predicted canonical render (the corpus's canonicalization rule). Re-attested at corpus 1b03b91: the exported dataset bytes are unchanged from the 9e885bc pin (the intervening wave-5 corpus rounds moved provenance records only), and the score is identical. The 104 component-slot misses are one documented wire divergence, not a protocol or evaluator defect: 2.0.60's document graph (pubid#806) adds JointDevelopment.compact_hash, which drops the derived publisher/copublisher slots when a joint-development identifier serializes in a nested position (amendment base, 100 rows; dual-published first_identifier, 4 rows); the attested corpus still records the 2.0.59 wire shape there (e.g. ieee.amendment.9120 expects base.publisher ISO + base.copublisher [IEC, IEEE] beside publishers [ISO, IEC, IEEE]; 2.0.59 emits all four, 2.0.60 emits the latter two only)."
+  "notes": "Scored from the released pubid 2.0.61 gem via scripts/probe-ruby-benchmark.rb; every dataset row attempted; component/URN predictions re-parsed from the predicted canonical render (the corpus's canonicalization rule). The 104-slot ieee joint-development divergence from the previous rounds does NOT re-derive: the testsuite#140 joint-base re-freeze drops the derived publisher/copublisher keys from nested joint-development positions, so the 2.0.61 compact wire shape now matches the corpus - component slots at 0 FP / 0 FN, F1 100%. The three canonical EM misses are the twins-inclusive regen's new ieee alias rows (adopted_standard 8816 and 8817 alias/1, where the render keeps a \"/Cor. 1\" tail the expectation drops; project_draft_identifier 9233 alias/1, where the render drops the draft word) - exactly the rows the ts reference misses."
 }
