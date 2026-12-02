@@ -3,33 +3,33 @@
   "submitter": "PubID (ts)",
   "engine": {
     "name": "@pubid/pubid",
-    "version": "0.1.72",
+    "version": "0.1.73",
     "language": "typescript",
     "url": "https://github.com/pubid/pubid-ts"
   },
   "dataset": {
-    "file": "pubid-benchmark-1b03b91.jsonl",
-    "sha256": "0aa1f56d01e3d65031dd5f3a8cf8b5a9d1cc3f56e15e8d16d2015ef729815edf"
+    "file": "pubid-benchmark-8310447.jsonl",
+    "sha256": "8e45eb7f2c9d71f6212dc688923a43fb2d5bf0aeccecf6b12bb3160a8b0b56d1"
   },
   "evaluated": {
-    "dataset_rows": 138360,
-    "attempted": 138360,
+    "dataset_rows": 138371,
+    "attempted": 138371,
     "unattempted": 0
   },
   "metrics": {
-    "rows": 138360,
-    "parse_rows": 137787,
+    "rows": 138371,
+    "parse_rows": 137798,
     "reject_rows": 573,
-    "attempted": 138360,
+    "attempted": 138371,
     "canonical_exact_match": 0.999978,
     "component_f1": 1,
     "component_slots": {
-      "tp": 705954,
+      "tp": 706019,
       "fp": 0,
       "fn": 0
     },
     "urn_accuracy": 1,
-    "urn_rows": 133647,
+    "urn_rows": 133658,
     "rejection_accuracy": 1,
     "false_rejection_rate": 0
   },
@@ -579,19 +579,19 @@
       "false_rejection_rate": 0
     },
     "ieee": {
-      "rows": 16415,
-      "parse_rows": 16356,
+      "rows": 16426,
+      "parse_rows": 16367,
       "reject_rows": 59,
-      "attempted": 16415,
+      "attempted": 16426,
       "canonical_exact_match": 0.999817,
       "component_f1": 1,
       "component_slots": {
-        "tp": 104789,
+        "tp": 104854,
         "fp": 0,
         "fn": 0
       },
       "urn_accuracy": 1,
-      "urn_rows": 16356,
+      "urn_rows": 16367,
       "rejection_accuracy": 1,
       "false_rejection_rate": 0
     },
@@ -920,5 +920,5 @@
     }
   },
   "evaluator": "scripts/evaluate-benchmark.mjs",
-  "notes": "Scored from the published npm package via scripts/probe-ts-benchmark.mjs; every dataset row attempted; 51 flavors grammar-backed, adobe resolves over the package's bundled corpus; component/URN predictions re-parsed from the predicted canonical render where it re-parses. 0.1.72's substrate-backed flavors close the 0.1.71 divergences: component slots at 0 FP / 0 FN, and the canonical EM reaches the ruby reference's (both engines miss exactly the three attested multi-round ieee alias rows)."
+  "notes": "Scored from the published npm package via scripts/probe-ts-benchmark.mjs; every dataset row attempted; 51 flavors grammar-backed, adobe resolves over the package's bundled corpus; component/URN predictions re-parsed from the predicted canonical render where it re-parses. 0.1.73 (the worker-entries + lane-keys + registered-mark mirror release) keeps the wire shape aligned with the corpus's joint-base re-freeze: component slots stay 0 FP / 0 FN at the new pin, and the eight new registered-mark aliases parse. The three canonical EM misses move to the twins-inclusive regen's new ieee alias rows: the two adopted-standard /Cor spellings (adopted_standard 8816 and 8817 alias/1, where the render keeps a \"/Cor. 1\" tail the expectation drops) and the project_draft_identifier 9233 alias/1, where the render drops the draft word (\"ISO/IEC/IEEE Draft P42010/D4, 2019\")."
 }

@@ -8,30 +8,30 @@
     "url": "https://github.com/pubid/pubid-rs"
   },
   "dataset": {
-    "file": "pubid-benchmark-1b03b91.jsonl",
-    "sha256": "0aa1f56d01e3d65031dd5f3a8cf8b5a9d1cc3f56e15e8d16d2015ef729815edf"
+    "file": "pubid-benchmark-8310447.jsonl",
+    "sha256": "8e45eb7f2c9d71f6212dc688923a43fb2d5bf0aeccecf6b12bb3160a8b0b56d1"
   },
   "evaluated": {
-    "dataset_rows": 138360,
-    "attempted": 2809,
-    "unattempted": 135551
+    "dataset_rows": 138371,
+    "attempted": 54467,
+    "unattempted": 83904
   },
   "metrics": {
-    "rows": 138360,
-    "parse_rows": 137787,
+    "rows": 138371,
+    "parse_rows": 137798,
     "reject_rows": 573,
-    "attempted": 2809,
-    "canonical_exact_match": 0.020212,
-    "component_f1": 0.020797,
+    "attempted": 54467,
+    "canonical_exact_match": 0.357654,
+    "component_f1": 0.525439,
     "component_slots": {
-      "tp": 7418,
-      "fp": 0,
-      "fn": 698536
+      "tp": 251665,
+      "fp": 238,
+      "fn": 454354
     },
-    "urn_accuracy": 0.020838,
-    "urn_rows": 133647,
-    "rejection_accuracy": 0.041885,
-    "false_rejection_rate": 0
+    "urn_accuracy": 0.342913,
+    "urn_rows": 133658,
+    "rejection_accuracy": 0.38918,
+    "false_rejection_rate": 0.035552
   },
   "per_flavor": {
     "adobe": {
@@ -55,49 +55,49 @@
       "rows": 53,
       "parse_rows": 49,
       "reject_rows": 4,
-      "attempted": 0,
-      "canonical_exact_match": 0,
-      "component_f1": 0,
+      "attempted": 53,
+      "canonical_exact_match": 1,
+      "component_f1": 1,
       "component_slots": {
-        "tp": 0,
+        "tp": 199,
         "fp": 0,
-        "fn": 199
+        "fn": 0
       },
-      "urn_accuracy": 0,
+      "urn_accuracy": 1,
       "urn_rows": 49,
-      "rejection_accuracy": 0,
+      "rejection_accuracy": 1,
       "false_rejection_rate": 0
     },
     "ansi": {
       "rows": 196,
       "parse_rows": 196,
       "reject_rows": 0,
-      "attempted": 0,
-      "canonical_exact_match": 0,
-      "component_f1": 0,
+      "attempted": 196,
+      "canonical_exact_match": 0.979592,
+      "component_f1": 0.986275,
       "component_slots": {
-        "tp": 0,
+        "tp": 1006,
         "fp": 0,
-        "fn": 1034
+        "fn": 28
       },
-      "urn_accuracy": 0,
+      "urn_accuracy": 0.979592,
       "urn_rows": 196,
       "rejection_accuracy": null,
-      "false_rejection_rate": 0
+      "false_rejection_rate": 0.020408
     },
     "api": {
       "rows": 196,
       "parse_rows": 196,
       "reject_rows": 0,
-      "attempted": 0,
-      "canonical_exact_match": 0,
-      "component_f1": 0,
+      "attempted": 196,
+      "canonical_exact_match": 0.994898,
+      "component_f1": 0.998873,
       "component_slots": {
-        "tp": 0,
+        "tp": 443,
         "fp": 0,
-        "fn": 444
+        "fn": 1
       },
-      "urn_accuracy": 0,
+      "urn_accuracy": 0.994898,
       "urn_rows": 196,
       "rejection_accuracy": null,
       "false_rejection_rate": 0
@@ -106,17 +106,17 @@
       "rows": 36,
       "parse_rows": 21,
       "reject_rows": 15,
-      "attempted": 0,
-      "canonical_exact_match": 0,
-      "component_f1": 0,
+      "attempted": 36,
+      "canonical_exact_match": 1,
+      "component_f1": 1,
       "component_slots": {
-        "tp": 0,
+        "tp": 108,
         "fp": 0,
-        "fn": 108
+        "fn": 0
       },
-      "urn_accuracy": 0,
+      "urn_accuracy": 1,
       "urn_rows": 21,
-      "rejection_accuracy": 0,
+      "rejection_accuracy": 1,
       "false_rejection_rate": 0
     },
     "ashrae": {
@@ -259,15 +259,15 @@
       "rows": 490,
       "parse_rows": 490,
       "reject_rows": 0,
-      "attempted": 0,
-      "canonical_exact_match": 0,
-      "component_f1": 0,
+      "attempted": 490,
+      "canonical_exact_match": 1,
+      "component_f1": 1,
       "component_slots": {
-        "tp": 0,
+        "tp": 2611,
         "fp": 0,
-        "fn": 2611
+        "fn": 0
       },
-      "urn_accuracy": 0,
+      "urn_accuracy": 1,
       "urn_rows": 487,
       "rejection_accuracy": null,
       "false_rejection_rate": 0
@@ -276,17 +276,17 @@
       "rows": 213,
       "parse_rows": 199,
       "reject_rows": 14,
-      "attempted": 0,
-      "canonical_exact_match": 0,
-      "component_f1": 0,
+      "attempted": 213,
+      "canonical_exact_match": 1,
+      "component_f1": 1,
       "component_slots": {
-        "tp": 0,
+        "tp": 660,
         "fp": 0,
-        "fn": 660
+        "fn": 0
       },
-      "urn_accuracy": 0,
+      "urn_accuracy": 1,
       "urn_rows": 199,
-      "rejection_accuracy": 0,
+      "rejection_accuracy": 1,
       "false_rejection_rate": 0
     },
     "cen_pfs": {
@@ -395,15 +395,15 @@
       "rows": 839,
       "parse_rows": 839,
       "reject_rows": 0,
-      "attempted": 0,
-      "canonical_exact_match": 0,
-      "component_f1": 0,
+      "attempted": 839,
+      "canonical_exact_match": 1,
+      "component_f1": 1,
       "component_slots": {
-        "tp": 0,
+        "tp": 2435,
         "fp": 0,
-        "fn": 2435
+        "fn": 0
       },
-      "urn_accuracy": 0,
+      "urn_accuracy": 1,
       "urn_rows": 839,
       "rejection_accuracy": null,
       "false_rejection_rate": 0
@@ -412,15 +412,15 @@
       "rows": 24718,
       "parse_rows": 24718,
       "reject_rows": 0,
-      "attempted": 0,
-      "canonical_exact_match": 0,
-      "component_f1": 0,
+      "attempted": 24718,
+      "canonical_exact_match": 1,
+      "component_f1": 1,
       "component_slots": {
-        "tp": 0,
+        "tp": 154052,
         "fp": 0,
-        "fn": 154052
+        "fn": 0
       },
-      "urn_accuracy": 0,
+      "urn_accuracy": 1,
       "urn_rows": 21432,
       "rejection_accuracy": null,
       "false_rejection_rate": 0
@@ -446,32 +446,32 @@
       "rows": 42,
       "parse_rows": 35,
       "reject_rows": 7,
-      "attempted": 0,
-      "canonical_exact_match": 0,
-      "component_f1": 0,
+      "attempted": 42,
+      "canonical_exact_match": 0.885714,
+      "component_f1": 0.913462,
       "component_slots": {
-        "tp": 0,
-        "fp": 0,
-        "fn": 107
+        "tp": 95,
+        "fp": 6,
+        "fn": 12
       },
-      "urn_accuracy": 0,
+      "urn_accuracy": 0.885714,
       "urn_rows": 35,
-      "rejection_accuracy": 0,
-      "false_rejection_rate": 0
+      "rejection_accuracy": 1,
+      "false_rejection_rate": 0.114286
     },
     "evs": {
       "rows": 36,
       "parse_rows": 36,
       "reject_rows": 0,
-      "attempted": 0,
-      "canonical_exact_match": 0,
-      "component_f1": 0,
+      "attempted": 36,
+      "canonical_exact_match": 1,
+      "component_f1": 1,
       "component_slots": {
-        "tp": 0,
+        "tp": 112,
         "fp": 0,
-        "fn": 112
+        "fn": 0
       },
-      "urn_accuracy": 0,
+      "urn_accuracy": 1,
       "urn_rows": 36,
       "rejection_accuracy": null,
       "false_rejection_rate": 0
@@ -480,32 +480,32 @@
       "rows": 15,
       "parse_rows": 10,
       "reject_rows": 5,
-      "attempted": 0,
-      "canonical_exact_match": 0,
-      "component_f1": 0,
+      "attempted": 15,
+      "canonical_exact_match": 1,
+      "component_f1": 1,
       "component_slots": {
-        "tp": 0,
+        "tp": 45,
         "fp": 0,
-        "fn": 45
+        "fn": 0
       },
-      "urn_accuracy": 0,
+      "urn_accuracy": 1,
       "urn_rows": 10,
-      "rejection_accuracy": 0,
+      "rejection_accuracy": 1,
       "false_rejection_rate": 0
     },
     "gost": {
       "rows": 399,
       "parse_rows": 399,
       "reject_rows": 0,
-      "attempted": 0,
-      "canonical_exact_match": 0,
-      "component_f1": 0,
+      "attempted": 399,
+      "canonical_exact_match": 1,
+      "component_f1": 1,
       "component_slots": {
-        "tp": 0,
+        "tp": 1477,
         "fp": 0,
-        "fn": 1477
+        "fn": 0
       },
-      "urn_accuracy": 0,
+      "urn_accuracy": 1,
       "urn_rows": 399,
       "rejection_accuracy": null,
       "false_rejection_rate": 0
@@ -514,17 +514,17 @@
       "rows": 906,
       "parse_rows": 900,
       "reject_rows": 6,
-      "attempted": 0,
-      "canonical_exact_match": 0,
-      "component_f1": 0,
+      "attempted": 906,
+      "canonical_exact_match": 1,
+      "component_f1": 1,
       "component_slots": {
-        "tp": 0,
+        "tp": 2962,
         "fp": 0,
-        "fn": 2962
+        "fn": 0
       },
-      "urn_accuracy": 0,
+      "urn_accuracy": 1,
       "urn_rows": 738,
-      "rejection_accuracy": 0,
+      "rejection_accuracy": 1,
       "false_rejection_rate": 0
     },
     "iana": {
@@ -565,22 +565,22 @@
       "rows": 12536,
       "parse_rows": 12404,
       "reject_rows": 132,
-      "attempted": 0,
-      "canonical_exact_match": 0,
-      "component_f1": 0,
+      "attempted": 12536,
+      "canonical_exact_match": 0.600855,
+      "component_f1": 0.716456,
       "component_slots": {
-        "tp": 0,
-        "fp": 0,
-        "fn": 55538
+        "tp": 31130,
+        "fp": 232,
+        "fn": 24408
       },
-      "urn_accuracy": 0,
+      "urn_accuracy": 0.600855,
       "urn_rows": 12404,
-      "rejection_accuracy": 0,
-      "false_rejection_rate": 0
+      "rejection_accuracy": 1,
+      "false_rejection_rate": 0.394308
     },
     "ieee": {
-      "rows": 16415,
-      "parse_rows": 16356,
+      "rows": 16426,
+      "parse_rows": 16367,
       "reject_rows": 59,
       "attempted": 0,
       "canonical_exact_match": 0,
@@ -588,10 +588,10 @@
       "component_slots": {
         "tp": 0,
         "fp": 0,
-        "fn": 104789
+        "fn": 104854
       },
       "urn_accuracy": 0,
-      "urn_rows": 16356,
+      "urn_rows": 16367,
       "rejection_accuracy": 0,
       "false_rejection_rate": 0
     },
@@ -616,17 +616,17 @@
       "rows": 218,
       "parse_rows": 214,
       "reject_rows": 4,
-      "attempted": 0,
-      "canonical_exact_match": 0,
-      "component_f1": 0,
+      "attempted": 218,
+      "canonical_exact_match": 1,
+      "component_f1": 1,
       "component_slots": {
-        "tp": 0,
+        "tp": 722,
         "fp": 0,
-        "fn": 722
+        "fn": 0
       },
-      "urn_accuracy": 0,
+      "urn_accuracy": 1,
       "urn_rows": 214,
-      "rejection_accuracy": 0,
+      "rejection_accuracy": 1,
       "false_rejection_rate": 0
     },
     "isbn": {
@@ -701,15 +701,15 @@
       "rows": 10576,
       "parse_rows": 10576,
       "reject_rows": 0,
-      "attempted": 0,
-      "canonical_exact_match": 0,
-      "component_f1": 0,
+      "attempted": 10576,
+      "canonical_exact_match": 1,
+      "component_f1": 1,
       "component_slots": {
-        "tp": 0,
+        "tp": 45737,
         "fp": 0,
-        "fn": 45737
+        "fn": 0
       },
-      "urn_accuracy": 0,
+      "urn_accuracy": 1,
       "urn_rows": 10576,
       "rejection_accuracy": null,
       "false_rejection_rate": 0
@@ -803,15 +803,15 @@
       "rows": 119,
       "parse_rows": 119,
       "reject_rows": 0,
-      "attempted": 0,
-      "canonical_exact_match": 0,
-      "component_f1": 0,
+      "attempted": 119,
+      "canonical_exact_match": 1,
+      "component_f1": 1,
       "component_slots": {
-        "tp": 0,
+        "tp": 282,
         "fp": 0,
-        "fn": 282
+        "fn": 0
       },
-      "urn_accuracy": 0,
+      "urn_accuracy": 1,
       "urn_rows": 119,
       "rejection_accuracy": null,
       "false_rejection_rate": 0
@@ -888,17 +888,17 @@
       "rows": 70,
       "parse_rows": 58,
       "reject_rows": 12,
-      "attempted": 0,
-      "canonical_exact_match": 0,
-      "component_f1": 0,
+      "attempted": 70,
+      "canonical_exact_match": 1,
+      "component_f1": 1,
       "component_slots": {
-        "tp": 0,
+        "tp": 171,
         "fp": 0,
-        "fn": 171
+        "fn": 0
       },
-      "urn_accuracy": 0,
+      "urn_accuracy": 1,
       "urn_rows": 58,
-      "rejection_accuracy": 0,
+      "rejection_accuracy": 1,
       "false_rejection_rate": 0
     },
     "xsf": {
@@ -919,6 +919,6 @@
       "false_rejection_rate": 0
     }
   },
-  "notes": "Partial coverage: the 9 ported flavors (doi, iana, ietf, isbn, oasis, ogc, un, w3c, xsf); unported flavors stay unattempted (scored as misses). Predictions via scripts/probe-rust-benchmark.mjs over the pubid-cli release binary built from pubid-rs main as of 4c4646d (unchanged since the previous refresh; the relations-mirror work in flight on a side branch is not part of this entry).",
-  "evaluator": "scripts/evaluate-benchmark.mjs"
+  "evaluator": "scripts/evaluate-benchmark.mjs",
+  "notes": "Partial coverage: the 27 ported corpus flavors (amca, ansi, api, arxiv, ccsds, cen_cenelec, doi, ecma, etsi, eu, evs, gb, gost, iala, iana, iec, ietf, iho, isbn, jis, oasis, ogc, plateau, un, w3c, wmo, xsf); unported flavors stay unattempted (scored as misses). Predictions via scripts/probe-rust-benchmark.mjs over the pubid-cli release binary built from pubid-rs main as of 3d13723 (the relations-mirror round merged to main): flavor coverage grows from 9 to 27 corpus flavors, and the parse CLI now takes the identifier as its sole positional argument with --flavor/--json options - the probe tracks that signature."
 }
