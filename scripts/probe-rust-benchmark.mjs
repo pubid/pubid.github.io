@@ -10,11 +10,14 @@
 //     --predictions /tmp/predictions-rust.jsonl
 //
 // The CLI parses ONE identifier per invocation
-// (`pubid-cli parse <flavor> <input>` -> {input, hash, human, urn});
-// rows are dispatched to a worker pool, each worker a child process.
-// Flavors the binary does not implement get no prediction — the
-// evaluator scores them as unattempted (a miss), which is the honest
-// accounting for a partial engine. Version is stamped with --version.
+// (`pubid-cli parse <input> --flavor <flavor> --json` ->
+//  {input, flavor, type, hash, human, urn, urn_scheme}; the input is
+// the sole positional argument and the flavor an option since the
+// relations-mirror round); rows are dispatched to a worker pool, each
+// worker a child process. Flavors the binary does not implement get no
+// prediction — the evaluator scores them as unattempted (a miss), which
+// is the honest accounting for a partial engine. Version is stamped
+// with --version.
 
 import fs from 'node:fs'
 import path from 'node:path'
@@ -68,7 +71,7 @@ async function worker() {
     const row = JSON.parse(lines[i])
     if (!flavors.has(row.flavor)) { skipped += 1; continue }
     let pred
-    const r = await cli('parse', row.flavor, row.input)
+    const r = await cli('parse', row.input, '--flavor', row.flavor, '--json')
     if (r.code === 0) {
       const report = JSON.parse(r.stdout)
       pred = {
