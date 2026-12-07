@@ -1,16 +1,16 @@
 {
   "schema": "pubid-benchmark/manifest@1",
-  "dataset": "pubid-benchmark-8310447.jsonl",
+  "dataset": "pubid-benchmark-50c7728.jsonl",
   "corpus": {
     "repo": "pubid/pubid-testsuite",
     "ref": "origin/main",
-    "commit": "8310447b8461438d3eee1c76f7d862c6324047ec"
+    "commit": "50c77286eaf7fa6385d8ed3264b28caf24545865"
   },
-  "sha256": "8e45eb7f2c9d71f6212dc688923a43fb2d5bf0aeccecf6b12bb3160a8b0b56d1",
+  "sha256": "691af2eb31bd3078206acbbbd6da09acf0ca0068ffb069e5b4465e3dfba689b9",
   "rows": {
-    "total": 138371,
-    "parse": 137798,
-    "reject": 573
+    "total": 140415,
+    "parse": 139856,
+    "reject": 559
   },
   "flavors": 52,
   "per_flavor": {
@@ -51,12 +51,12 @@
       "reject": 5
     },
     "bsi": {
-      "parse": 1612,
-      "reject": 78
+      "parse": 1615,
+      "reject": 75
     },
     "bsi_pfs": {
       "parse": 871,
-      "reject": 78
+      "reject": 75
     },
     "calconnect": {
       "parse": 189,
@@ -67,19 +67,19 @@
       "reject": 8
     },
     "ccsds": {
-      "parse": 490,
+      "parse": 492,
       "reject": 0
     },
     "cen_cenelec": {
-      "parse": 199,
-      "reject": 14
+      "parse": 203,
+      "reject": 10
     },
     "cen_pfs": {
       "parse": 190,
-      "reject": 14
+      "reject": 10
     },
     "cie": {
-      "parse": 365,
+      "parse": 366,
       "reject": 0
     },
     "csa": {
@@ -115,7 +115,7 @@
       "reject": 7
     },
     "evs": {
-      "parse": 36,
+      "parse": 53,
       "reject": 0
     },
     "gb": {
@@ -139,7 +139,7 @@
       "reject": 0
     },
     "iec": {
-      "parse": 12404,
+      "parse": 14427,
       "reject": 132
     },
     "ieee": {
@@ -175,7 +175,7 @@
       "reject": 0
     },
     "nist": {
-      "parse": 22253,
+      "parse": 22261,
       "reject": 0
     },
     "oasis": {
@@ -224,8 +224,8 @@
     }
   },
   "excluded": {
-    "debt": 1975,
-    "normalization_pairs": 14206,
+    "debt": 1965,
+    "normalization_pairs": 14198,
     "quarantined": 0
   }
 }
