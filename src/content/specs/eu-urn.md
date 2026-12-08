@@ -27,7 +27,7 @@ required. The fleet's lossless form is the universal
 | Namespace ID (NID) | `eu` — **not IANA-registered**; the PubID `eu` flavor's private namespace |
 | Assigning authority | none — the form is the fleet's emission, not an EU assignment. **The EU's assigning authority lives on the ELI**: `data.europa.eu` (the Publications Office) assigns and resolves ELI identifiers |
 | Governing guidance | none published for `urn:eu:`; the ELI is governed by the EU's own ELI specification (Council conclusions of 2015 and the Publications Office's ELI implementation) |
-| Registry context | the ELI (`http://data.europa.eu/eli/{reg|dir|dec}/<year>/<number>[/oj]`) is the official identifier — CELEX (`32011R1227`) is the legacy one; `urn:eu:` is neither |
+| Registry context | the ELI (`data.europa.eu/eli/{reg\|dir\|dec}/<year>/<number>[/oj]`, scheme http or https) is the official identifier — CELEX (`32011R1227`) is the legacy one; `urn:eu:` is neither |
 
 ## Scheme structure
 
