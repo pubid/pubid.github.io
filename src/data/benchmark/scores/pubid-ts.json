@@ -3,33 +3,33 @@
   "submitter": "PubID (ts)",
   "engine": {
     "name": "@pubid/pubid",
-    "version": "0.1.79",
+    "version": "0.1.81",
     "language": "typescript",
     "url": "https://github.com/pubid/pubid-ts"
   },
   "dataset": {
-    "file": "pubid-benchmark-50c7728.jsonl",
-    "sha256": "691af2eb31bd3078206acbbbd6da09acf0ca0068ffb069e5b4465e3dfba689b9"
+    "file": "pubid-benchmark-fc998f4.jsonl",
+    "sha256": "de8df292dd7e374a3474cbb9d064dc7e674fc739c8f0c570baa3192ea3187c84"
   },
   "evaluated": {
-    "dataset_rows": 140415,
-    "attempted": 140415,
+    "dataset_rows": 140418,
+    "attempted": 140418,
     "unattempted": 0
   },
   "metrics": {
-    "rows": 140415,
-    "parse_rows": 139856,
+    "rows": 140418,
+    "parse_rows": 139859,
     "reject_rows": 559,
-    "attempted": 140415,
+    "attempted": 140418,
     "canonical_exact_match": 0.999979,
     "component_f1": 1,
     "component_slots": {
-      "tp": 714897,
+      "tp": 714903,
       "fp": 0,
       "fn": 0
     },
     "urn_accuracy": 1,
-    "urn_rows": 135716,
+    "urn_rows": 139005,
     "rejection_accuracy": 1,
     "false_rejection_rate": 0
   },
@@ -205,19 +205,19 @@
       "false_rejection_rate": 0
     },
     "bsi_pfs": {
-      "rows": 946,
-      "parse_rows": 871,
+      "rows": 949,
+      "parse_rows": 874,
       "reject_rows": 75,
-      "attempted": 946,
+      "attempted": 949,
       "canonical_exact_match": 1,
       "component_f1": 1,
       "component_slots": {
-        "tp": 3047,
+        "tp": 3053,
         "fp": 0,
         "fn": 0
       },
       "urn_accuracy": 1,
-      "urn_rows": 871,
+      "urn_rows": 874,
       "rejection_accuracy": 1,
       "false_rejection_rate": 0
     },
@@ -421,7 +421,7 @@
         "fn": 0
       },
       "urn_accuracy": 1,
-      "urn_rows": 21432,
+      "urn_rows": 24718,
       "rejection_accuracy": null,
       "false_rejection_rate": 0
     },
