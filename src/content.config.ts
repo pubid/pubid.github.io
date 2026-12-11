@@ -53,4 +53,11 @@ const about = defineCollection({
   schema: baseSchema,
 })
 
-export const collections = { concepts, blog, library, specs, adopt, about }
+const benchmark = defineCollection({
+  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/benchmark' }),
+  schema: baseSchema.extend({
+    ord: z.number().default(0),
+  }),
+})
+
+export const collections = { concepts, blog, library, specs, adopt, about, benchmark }

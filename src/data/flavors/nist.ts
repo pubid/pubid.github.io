@@ -8,7 +8,9 @@ export const nist: Publisher = {
   category: "national",
   description: "NIST is a physical sciences laboratory and a non-regulatory agency of the U.S. Department of Commerce. NIST was the first organization to adopt a multi-style, round-trippable PubID scheme with four defined rendering styles (full, abbreviated, short, machine-readable). The NIST PubID covers 19,333+ documents dating from 1901. Long-form prefixes (Rev.1, Part.1, Vol. 3) are normalised to canonical short form; \"Monograph\" is normalised to MONO; \"NIST Research Library (YYYY)\" is parsed as a one-off identifier.",
   website: "https://www.nist.gov",
-  syntaxNotes: "NIST identifiers use publisher abbreviations (NIST, NBS for pre-1988 documents) followed by a type abbreviation and number. NIST PubID defines four rendering styles: Full (Long), Abbreviated, Short, and Machine-Readable (MR). The MR style uses dot-separated fields and serves as the DOI suffix. Citation-form commas are stripped on parse; long-form \"Vol.\" / \"Part.\" / \"Rev.\" prefixes are accepted and normalised.",
+  syntaxNotes: "NIST identifiers use publisher abbreviations (NIST, NBS for pre-1988 documents) followed by a type abbreviation and number. NIST PubID defines four rendering styles: Full (Long), Abbreviated, Short, and Machine-Readable (MR). The MR style uses dot-separated fields and serves as the DOI suffix. Citation-form commas are stripped on parse; long-form \"Vol.\" / \"Part.\" / \"Rev.\" prefixes are accepted and normalised. The bare form of a named series (no number, no edition) is the series-reference identity — e.g. \"NBS CS\" — matching every member of the series as a wildcard query and rendering the MR face of the series table of record (data/nist/series.yaml).",
+  urnPattern: "urn:nist:[series]:[number][.qualifier-cluster][:language]  (the qualifier cluster is dot-joined: edition, volume, part, issue, version, update, stage, supplement, errata, addendum, draft, index, insert, section, appendix; e.g. urn:nist:sp:800-53.r5.supp, urn:nist:ir:8259.supp:por)",
+  urnDocs: "/specs/nist-urn",
   relatedFlavors: ["ansi", "ieee"],
   docTypes: [
     {
@@ -27,8 +29,11 @@ export const nist: Publisher = {
       key: "federal_information_processing_standards",
       title: "Federal Information Processing Standards",
       abbr: ["FIPS"],
-      description: "FIPS are U.S. government standards for computer systems, particularly for security and interoperability.",
+      description: "FIPS are U.S. government standards for computer systems, particularly for security and interoperability. FIPS is government-published, and \"PUB\" (Federal Information Processing Standards PUBlication) is part of the official designation, so the official render face is \"FIPS PUB <number>\" (pubid #697; every printed spelling — \"FIPS PUB 205\", \"NIST FIPS PUB 205\", \"NIST FIPS 205\" — parses hash-, URN- and MR-identical to one identity). Bare \"FIPS <number>\" (publisher not parsed) and NBS FIPS are untouched.",
       examples: [
+        { input: "FIPS PUB 199", output: "FIPS PUB 199" },
+        { input: "FIPS PUB 199 Rev. 1", output: "FIPS PUB 199 Rev. 1" },
+        { input: "NIST FIPS 199", output: "FIPS PUB 199" },
         { input: "FIPS 197" },
         { input: "FIPS 180-4" },
         { input: "FIPS 202" },
@@ -158,8 +163,9 @@ export const nist: Publisher = {
       key: "commercial_standard",
       title: "Commercial Standard",
       abbr: ["CS"],
-      description: "Historical NBS Commercial Standards.",
+      description: "Historical NBS Commercial Standards. The bare form \"NBS CS\" parses as the series reference — no number, no edition — matching every member of the series as a wildcard query (MR face NBS.CS).",
       examples: [
+        { input: "NBS CS" },
         { input: "NBS CS 1" },
     ],
     },
@@ -185,18 +191,50 @@ export const nist: Publisher = {
       key: "commercial_standards_monthly",
       title: "Commercial Standards Monthly",
       abbr: ["CSM"],
-      description: "NBS Commercial Standards Monthly.",
+      description: "NBS Commercial Standards Monthly. The bare form \"NBS CSM\" parses as the series reference (MR face NBS.CSM).",
       examples: [
+        { input: "NBS CSM" },
         { input: "NBS CSM 1" },
     ],
     },
     {
       key: "commercial_standard_emergency",
-      title: "Commercial Standard Emergency",
-      abbr: ["CSE"],
-      description: "Emergency Commercial Standards.",
+      title: "Commercial Standard (Emergency)",
+      abbr: ["CS-E"],
+      description: "Emergency Commercial Standards — the \"CS-E\" series of the table of record. The bare form \"NBS CS-E\" parses as the series reference (MR face NBS.CS-E).",
       examples: [
-        { input: "NBS CSE 1" },
+        { input: "NBS CS-E" },
+        { input: "NBS CS-E 1" },
+    ],
+    },
+    {
+      key: "consumer_information_series",
+      title: "Consumer Information Series",
+      abbr: ["CIS"],
+      description: "NBS Consumer Information Series. The bare form \"NBS CIS\" parses as the series reference (MR face NBS.CIS).",
+      examples: [
+        { input: "NBS CIS" },
+        { input: "NBS CIS 1" },
+    ],
+    },
+    {
+      key: "voluntary_product_standards",
+      title: "Voluntary Product Standards",
+      abbr: ["PS"],
+      description: "NBS/NIST Voluntary Product Standards. The bare form \"NIST PS\" parses as the series reference (MR face NIST.PS).",
+      examples: [
+        { input: "NIST PS" },
+        { input: "NIST PS 1" },
+    ],
+    },
+    {
+      key: "data_collection_instruments",
+      title: "Data Collection Instruments",
+      abbr: ["DCI"],
+      description: "NIST Data Collection Instruments. The bare form \"NIST DCI\" parses as the series reference (MR face NIST.DCI).",
+      examples: [
+        { input: "NIST DCI" },
+        { input: "NIST DCI 1" },
     ],
     },
     {
@@ -245,8 +283,8 @@ export const nist: Publisher = {
     { code: "60.00", abbr: "Final", name: "Final Publication" },
 ],
   styles: [
-    { key: "full", name: "Full (Long)", description: "Used in title page and bibliography", example: "National Institute of Standards and Technology Special Publication 800-53A" },
-    { key: "abbrev", name: "Abbreviated", description: "Used in the Authority section", example: "Natl. Inst. Stand. Technol. Spec. Publ. 800-53A" },
+    { key: "full", name: "Full (Long)", description: "Used in title page and bibliography", example: "National Institute of Standards and Technology Special Publication 800-53 Part A" },
+    { key: "abbrev", name: "Abbreviated", description: "Used in the Authority section", example: "Natl. Inst. Stand. Technol. Spec. Publ. 800-53" },
     { key: "short", name: "Short", description: "Used for inline citations", example: "NIST SP 800-53A" },
     { key: "mr", name: "Machine-Readable", description: "Used for DOI suffix and machine interchange", example: "NIST.SP.800-53A" },
 ],
@@ -263,7 +301,7 @@ export const nist: Publisher = {
       name: "Document Type",
       description: "SP, FIPS, IR, TN, HB, etc.",
       dataType: "enum",
-      values: ["SP", "FIPS", "IR", "TN", "HB", "CIRC", "MONO", "RPT", "LCIRC", "GCR", "CRPL", "NSRDS", "NCSTAR", "OWMWP", "CS", "MP", "CSM", "CSE", "RB", "CHIPS", "NWIRP"],
+      values: ["SP", "FIPS", "IR", "TN", "HB", "CIRC", "MONO", "RPT", "LCIRC", "GCR", "CRPL", "NSRDS", "NCSTAR", "OWMWP", "CS", "CS-E", "MP", "CSM", "CIS", "PS", "DCI", "RB", "CHIPS", "NWIRP"],
       example: "SP",
     },
     {
@@ -352,7 +390,7 @@ export const nist: Publisher = {
     { type: "Revision", description: "Revision of an existing document", syntax: "NIST SP [Number] Rev. [N]", example: "NIST SP 800-53 Rev. 5" },
     { type: "Part/Volume", description: "Multi-part or multi-volume document", syntax: "NIST [Type] [Number]-[Part] Vol. [N]", example: "NIST IR 8011 Vol. 3" },
     { type: "Draft", description: "Draft version of a document", syntax: "NIST [Type] [Number] (Draft)", example: "NIST SP 800-53 Rev. 5 (Draft)" },
-    { type: "Supplement", description: "Supplement to a base document", syntax: "NIST [Type] [Number] Suppl. [N]", example: "NIST SP 800-53 Suppl. 1" },
+    { type: "Supplement", description: "Supplement to a base document, cited with the n-sup suffix", syntax: "NBS [Type] [Number]<n>sup", example: "NBS CIRC 1sup" },
 ],
 }
 

@@ -1,0 +1,170 @@
+---
+import BaseLayout from '~/layouts/BaseLayout.astro'
+// The leaderboard is static and data-driven: every entry is a committed
+// score JSON (the evaluator's output, schema pubid-benchmark/score@1).
+// Adding an entry = a PR adding one file under src/data/benchmark/scores/
+// plus one import + one row below (see the protocol page).
+// Each score file is self-describing — it carries the dataset identity
+// and the FULL dataset denominators — so the page reads everything from
+// the scores; nothing else is imported.
+import scoreRuby from '~/data/benchmark/scores/pubid-ruby.json'
+import scoreRust from '~/data/benchmark/scores/pubid-rust.json'
+import scoreTs from '~/data/benchmark/scores/pubid-ts.json'
+
+// Entries are ranked by canonical exact match, ties broken by
+// component F1 (the same ordering the protocol defines).
+const scores = [scoreRuby, scoreRust, scoreTs]
+  .sort((a, b) =>
+    (b.metrics.canonical_exact_match ?? 0) - (a.metrics.canonical_exact_match ?? 0) ||
+    (b.metrics.component_f1 ?? 0) - (a.metrics.component_f1 ?? 0))
+
+const pct = (v: number | null) =>
+  v === null ? '—' : `${(v * 100).toFixed(4)}%`
+
+// The dataset identity, as recorded by every score file; the corpus
+// commit rides in the dataset file name (pubid-benchmark-<sha7>.jsonl).
+const dataset = scores[0].dataset
+const corpusShort = dataset.file.match(/^pubid-benchmark-([0-9a-f]+)\.jsonl$/)?.[1] ?? 'unknown'
+const perFlavor: Record<string, {
+  rows: number
+  canonical_exact_match: number | null
+}> = scores[0].per_flavor
+const flavors = Object.keys(perFlavor).sort()
+const rowsOf = (flavor: string) => perFlavor[flavor]?.rows ?? 0
+const emOf = (score: any, flavor: string) =>
+  score.per_flavor[flavor]?.canonical_exact_match
+// A submission may carry a free-text note (the evaluator's optional
+// notes field); the committed reference files do not.
+const notesOf = (score: any): string | undefined => score.notes
+
+interface Props { title?: string }
+const { title = 'The identifier-parsing benchmark — leaderboard' } = Astro.props
+---
+
+<BaseLayout title={title} description="Leaderboard of engines measured on the identifier-parsing benchmark: canonical exact match, typed-component F1, URN round-trip accuracy, rejection accuracy.">
+  <article class="prose mx-auto max-w-4xl px-6 pt-20 pb-24">
+    <div class="not-prose mb-8 flex flex-wrap items-center gap-3">
+      <p class="eyebrow m-0">Benchmark</p>
+      <a
+        href="/benchmark"
+        class="text-sm font-medium rounded-md border border-[var(--color-border)] px-3 py-1 hover:bg-[var(--color-bg-raised)] transition-colors"
+      >← Protocol</a>
+    </div>
+
+    <h1 id="leaderboard">Leaderboard</h1>
+
+    <p>
+      Static standings from committed score files
+      (<code>pubid-benchmark/score@1</code>), computed by the evaluator on the
+      dataset version below. Ranking: canonical exact match, ties broken by
+      typed-component F1. Coverage is the fraction of dataset rows the
+      submission attempted — unattempted rows are misses by protocol.
+      Submit via a PR adding <code>src/data/benchmark/scores/&lt;engine&gt;.json</code>
+      (the <a href="/benchmark#submission-format">submission format</a>).
+    </p>
+
+    <table>
+      <caption>
+        Dataset <code>{dataset.file}</code> — corpus
+        <code>pubid-testsuite@{corpusShort}</code>,
+        {scores[0].metrics.rows.toLocaleString('en-US')} rows
+        ({scores[0].metrics.parse_rows.toLocaleString('en-US')} parse / {scores[0].metrics.reject_rows} reject)
+        across {flavors.length} flavors.
+        SHA-256 <code>{dataset.sha256.slice(0, 16)}…</code>.
+      </caption>
+      <thead>
+        <tr>
+          <th>Rank</th>
+          <th>Engine</th>
+          <th>Language</th>
+          <th>Version</th>
+          <th>Coverage</th>
+          <th>Canonical EM</th>
+          <th>Component F1</th>
+          <th>URN accuracy</th>
+          <th>Rejection accuracy</th>
+          <th>False rejections</th>
+        </tr>
+      </thead>
+      <tbody>
+        {scores.map((score, index) => (
+          <tr>
+            <td>{index + 1}</td>
+            <td>
+              {score.engine.url
+                ? <a href={score.engine.url}>{score.submitter}</a>
+                : score.submitter}
+            </td>
+            <td>{score.engine.language}</td>
+            <td><code>{score.engine.version}</code></td>
+            <td>{score.evaluated.attempted.toLocaleString('en-US')} / {score.evaluated.dataset_rows.toLocaleString('en-US')}</td>
+            <td>{pct(score.metrics.canonical_exact_match)}</td>
+            <td>{pct(score.metrics.component_f1)}</td>
+            <td>{pct(score.metrics.urn_accuracy)}</td>
+            <td>{pct(score.metrics.rejection_accuracy)}</td>
+            <td>{pct(score.metrics.false_rejection_rate)}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+
+    <h2 id="reference-entries">Reference entries</h2>
+
+    <p>
+      The pubid engines' own scores are the reference entries, generated by
+      the committed probes against the dataset version above:
+    </p>
+
+    <ul>
+      {scores.map((score) => (
+        <li>
+          <strong>{score.submitter}</strong> — {score.engine.language}{' '}
+          <code>{score.engine.version}</code>:{' '}
+          {notesOf(score) ? <span>{notesOf(score)} </span> : null}
+          <span>
+            (scored on <code>{score.dataset.file}</code>,
+            SHA-256 <code>{score.dataset.sha256.slice(0, 16)}…</code>)
+          </span>
+        </li>
+      ))}
+    </ul>
+
+    <h2 id="per-flavor">Per-flavor canonical exact match</h2>
+
+    <details>
+      <summary>All {flavors.length} flavors</summary>
+      <table>
+        <thead>
+          <tr>
+            <th>Flavor</th>
+            <th>Rows</th>
+            {scores.map((score) => (
+              <th>{score.engine.name} ({score.engine.language})</th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {flavors.map((flavor) => (
+            <tr>
+              <td><code>{flavor}</code></td>
+              <td>{rowsOf(flavor).toLocaleString('en-US')}</td>
+              {scores.map((score) => (
+                <td>{pct(emOf(score, flavor))}</td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </details>
+
+    <h2 id="score-schema">The score file</h2>
+
+    <p>
+      Each entry is the evaluator's output: the metrics block, the slot
+      tallies (<code>component_slots</code>), the full per-flavor breakdown,
+      the dataset identity (file + SHA-256) and the engine identity. The
+      schema is versioned (<code>pubid-benchmark/score@1</code>); see the
+      protocol page for the metric definitions and the submission format.
+    </p>
+  </article>
+</BaseLayout>

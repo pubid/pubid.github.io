@@ -6,6 +6,10 @@
 ^https://github\.com/pubid/pubid/?$
 ^https://github\.com/pubid/pubid/issues/?$
 
+# The conormis/platform repo is private; the URL is correct for
+# authenticated browsers but 404s to anonymous checkers.
+^https://github\.com/conormis/platform/issues/406$
+
 # Metanorma blog post being restored; URL is the canonical target.
 ^https://www\.metanorma\.org/posts/2022-01-09-nist-pubid/?$
 
@@ -20,6 +24,7 @@
 # Publisher WAFs that block GitHub Actions IP ranges (links are valid for
 # real browsers). 403 from CI does not indicate a broken link.
 ^https://www\.ansi\.org/?$
+^https://www\.ashrae\.org/?$
 ^https://www\.astm\.org/?$
 ^https://www\.csagroup\.org/?$
 ^https://www\.fil-idf\.org/?$

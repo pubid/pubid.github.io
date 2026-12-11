@@ -1,0 +1,231 @@
+{
+  "schema": "pubid-benchmark/manifest@1",
+  "dataset": "pubid-benchmark-fc998f4.jsonl",
+  "corpus": {
+    "repo": "pubid/pubid-testsuite",
+    "ref": "origin/main",
+    "commit": "fc998f4c38c62d3b59a6203a625b82fe6099182d"
+  },
+  "sha256": "de8df292dd7e374a3474cbb9d064dc7e674fc739c8f0c570baa3192ea3187c84",
+  "rows": {
+    "total": 140418,
+    "parse": 139859,
+    "reject": 559
+  },
+  "flavors": 52,
+  "per_flavor": {
+    "adobe": {
+      "parse": 5,
+      "reject": 0
+    },
+    "amca": {
+      "parse": 49,
+      "reject": 4
+    },
+    "ansi": {
+      "parse": 196,
+      "reject": 0
+    },
+    "api": {
+      "parse": 196,
+      "reject": 0
+    },
+    "arxiv": {
+      "parse": 21,
+      "reject": 15
+    },
+    "ashrae": {
+      "parse": 3657,
+      "reject": 0
+    },
+    "asme": {
+      "parse": 775,
+      "reject": 0
+    },
+    "astm": {
+      "parse": 260,
+      "reject": 0
+    },
+    "bipm": {
+      "parse": 112,
+      "reject": 5
+    },
+    "bsi": {
+      "parse": 1615,
+      "reject": 75
+    },
+    "bsi_pfs": {
+      "parse": 874,
+      "reject": 75
+    },
+    "calconnect": {
+      "parse": 189,
+      "reject": 8
+    },
+    "calconnect_pfs": {
+      "parse": 189,
+      "reject": 8
+    },
+    "ccsds": {
+      "parse": 492,
+      "reject": 0
+    },
+    "cen_cenelec": {
+      "parse": 203,
+      "reject": 10
+    },
+    "cen_pfs": {
+      "parse": 190,
+      "reject": 10
+    },
+    "cie": {
+      "parse": 366,
+      "reject": 0
+    },
+    "csa": {
+      "parse": 898,
+      "reject": 80
+    },
+    "doi": {
+      "parse": 6,
+      "reject": 4
+    },
+    "doi_pfs": {
+      "parse": 6,
+      "reject": 4
+    },
+    "easc": {
+      "parse": 167,
+      "reject": 0
+    },
+    "ecma": {
+      "parse": 839,
+      "reject": 0
+    },
+    "etsi": {
+      "parse": 24718,
+      "reject": 0
+    },
+    "etsi_pfs": {
+      "parse": 24718,
+      "reject": 0
+    },
+    "eu": {
+      "parse": 35,
+      "reject": 7
+    },
+    "evs": {
+      "parse": 53,
+      "reject": 0
+    },
+    "gb": {
+      "parse": 10,
+      "reject": 5
+    },
+    "gost": {
+      "parse": 399,
+      "reject": 0
+    },
+    "iala": {
+      "parse": 900,
+      "reject": 6
+    },
+    "iana": {
+      "parse": 30,
+      "reject": 5
+    },
+    "idf": {
+      "parse": 111,
+      "reject": 0
+    },
+    "iec": {
+      "parse": 14427,
+      "reject": 132
+    },
+    "ieee": {
+      "parse": 16367,
+      "reject": 59
+    },
+    "ietf": {
+      "parse": 2526,
+      "reject": 0
+    },
+    "iho": {
+      "parse": 214,
+      "reject": 4
+    },
+    "isbn": {
+      "parse": 5,
+      "reject": 4
+    },
+    "iso": {
+      "parse": 7858,
+      "reject": 3
+    },
+    "itu": {
+      "parse": 2756,
+      "reject": 0
+    },
+    "jcgm": {
+      "parse": 33,
+      "reject": 0
+    },
+    "jis": {
+      "parse": 10576,
+      "reject": 0
+    },
+    "nist": {
+      "parse": 22261,
+      "reject": 0
+    },
+    "oasis": {
+      "parse": 45,
+      "reject": 0
+    },
+    "ogc": {
+      "parse": 88,
+      "reject": 6
+    },
+    "oiml": {
+      "parse": 94,
+      "reject": 5
+    },
+    "omg": {
+      "parse": 21,
+      "reject": 5
+    },
+    "plateau": {
+      "parse": 119,
+      "reject": 0
+    },
+    "sae": {
+      "parse": 15,
+      "reject": 3
+    },
+    "tgpp": {
+      "parse": 32,
+      "reject": 0
+    },
+    "un": {
+      "parse": 5,
+      "reject": 5
+    },
+    "w3c": {
+      "parse": 29,
+      "reject": 0
+    },
+    "wmo": {
+      "parse": 58,
+      "reject": 12
+    },
+    "xsf": {
+      "parse": 51,
+      "reject": 0
+    }
+  },
+  "excluded": {
+    "debt": 1959,
+    "normalization_pairs": 14198,
+    "quarantined": 0
+  }
+}

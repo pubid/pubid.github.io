@@ -1,0 +1,26 @@
+---
+import BaseLayout from '~/layouts/BaseLayout.astro'
+import { getCollection, render } from 'astro:content'
+
+// The evaluation protocol is a content entry (src/content/benchmark/),
+// rendered here at /benchmark — the content lives under src/content, the
+// URL stays flat for the reference page.
+const entries = await getCollection('benchmark')
+const protocol = entries.find((e) => e.id === 'protocol')
+if (!protocol) throw new Error('benchmark collection is missing protocol.md')
+const { Content } = await render(protocol)
+const title = protocol.data.title || 'The identifier-parsing benchmark'
+---
+
+<BaseLayout title={title} description={protocol.data.description || ''}>
+  <article class="prose mx-auto max-w-4xl px-6 pt-20 pb-24">
+    <div class="not-prose mb-8 flex flex-wrap items-center gap-3">
+      <p class="eyebrow m-0">Benchmark</p>
+      <a
+        href="/benchmark/leaderboard"
+        class="text-sm font-medium rounded-md border border-[var(--color-border)] px-3 py-1 hover:bg-[var(--color-bg-raised)] transition-colors"
+      >Leaderboard →</a>
+    </div>
+    <Content />
+  </article>
+</BaseLayout>

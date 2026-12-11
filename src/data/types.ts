@@ -11,6 +11,9 @@ export interface Stage {
   code: string
   abbr: string
   name: string
+  // Deliverable types the stage applies to — IEC's correspondence table
+  // carries this column; optional since the ISO/NIST tables don't.
+  deliverables?: string
 }
 
 export interface FlavorComponent {
@@ -46,13 +49,20 @@ export interface Publisher {
   website?: string
   docTypes: DocType[]
   stages?: Stage[]
+  // Optional provenance line rendered with the Development Stages table.
+  stagesNote?: string
   styles?: PubIDStyle[]
   components: FlavorComponent[]
   algebra: AlgebraRelation[]
   urnPattern?: string
+  // Optional: path of the flavor's URN scheme reference page, linked from
+  // the publisher page's URN Mapping section.
+  urnDocs?: string
   relatedFlavors?: string[]
   syntaxNotes?: string
-  logo: string
+  // Optional: the hero renders a two-letter badge when a flavor has no logo
+  // asset yet.
+  logo?: string
   logos?: string[]
   // For publishers with separate light/dark brand assets (rendered against
   // dark/light backgrounds). When set, the layout picks the variant that
