@@ -99,6 +99,7 @@ describe('integration: build output has content pages', () => {
     'concepts/urn/index.html',
     'blog/2024-01-15-what-is-pubid/index.html',
     'specs/iso-urn/index.html',
+    'specs/iec-urn/index.html',
     'specs/iala-urn/index.html',
     'specs/iho-urn/index.html',
     'specs/ieee-urn/index.html',
@@ -410,6 +411,15 @@ describe('integration: URN scheme pages carry their schemes', () => {
       'urn:oiml:cs:pd-05',
       'urn:oiml:r:201:wd:1',
       'OIML URN scheme',
+    ],
+    'specs/iec-urn/index.html': [
+      'urn:iec:std:iec:60601-1-1::::',
+      'urn:iec:std:iso-iec:tr:11802-9901:2014',
+      'urn:iec:std:iec:AI:2018-10:White Paper::',
+      'urn:iec:std:iec:IoT:WSN:2014-11:White Paper::',
+      'urn:iec:std:iec:DC power distribution:2022-10:sttr::',
+      'urn:iec:std:iec:MSWtE:2023-04:tmop::',
+      'URN Specification for the International Electrotechnical Commission',
     ],
     'specs/idf-urn/index.html': [
       'urn:idf:1:2010:',

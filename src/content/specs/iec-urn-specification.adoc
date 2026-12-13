@@ -70,7 +70,13 @@ copublisher   = "iso" / "ieee" / "itu" / "astm" / "sae"
 
 other-org     = 1*(ALPHA / DIGIT)
 
-docnumber     = 1*DIGIT *( "-" 1*(DIGIT / ALPHA) )
+docnumber     = number / title
+
+number        = 1*DIGIT *( "-" 1*(DIGIT / ALPHA) )
+
+title         = 1*(ALPHA / DIGIT / SP / "-" / "." / "," / ":")
+                ; a title-bearing publication's title (see docnumber);
+                ; a ":" inside the title is title text, not a separator
 
 date          = year ["-" month ["-" day]]
 
@@ -82,6 +88,7 @@ day           = 2DIGIT
 
 type          = "is" / "ts" / "tr" / "pas" / "guide" / "srd" / "ser"
               / "data" / "isp" / "r" / "tta"
+              / "tec" / "sttr" / "tmop" / "White Paper"
 
 deliverable   = "csv" / "cmv" / "exv" / "prv" / "rlv"
 
@@ -123,6 +130,11 @@ preserved)::
 
 All values in lower-case:: URN elements use lowercase. Language codes
 are listed in alphabetical order (e.g., `en-fr-ru`, not `fr-en-ru`).
+The one exception is a title-bearing publication (White Paper, Trend
+Report, Technology Report, Technology and Market Outlook Paper), whose
+`docnumber` (its title) and `type` slots keep the printed case:
+`urn:iec:std:iec:MSWtE:2023-04:tmop::`,
+`urn:iec:std:iec:Asset Management:2015-10:White Paper::`.
 
 Extensibility:: All URNs are extensible to define adjuncts (amendment,
 corrigendum, interpretation sheet) and to name consolidations (base
@@ -186,6 +198,16 @@ hyphens within the field:
 * `60068-2-2` -- multipart document, part 2-2
 * `60050-121-10-34` -- database entry (e.g., IEV terminological entry)
 
+A title-bearing publication carries its TITLE in this slot instead of a
+project number, verbatim -- its case, its spaces and a colon inside it
+kept -- because that is how IEC numbers these documents (the printed
+designation has no number either: `IEC White Paper IoT:WSN:2014`):
+
+* `AI` -- `IEC White Paper AI:2018`
+* `RE-EES` -- the hyphen is title text, not a part separator
+* `IoT:WSN` -- the colon is title text, not a field separator
+* `DC power distribution` -- the spaces are title text, not hyphenated
+
 ==== date
 
 The publication date of the document. May be:
@@ -212,6 +234,11 @@ data:: Data (document type no longer published)
 isp:: International Standardized Profile
 r:: Recommendation (document type no longer published)
 tta:: Technology Trends Assessment
+tec:: Technology Report (a title-bearing publication)
+sttr:: Societal and Technology Trend Report (printed `IEC Trend Report`)
+tmop:: Technology and Market Outlook Paper
+White Paper:: White Paper -- the only title-bearing type whose token is
+spelled out, with its space, exactly as IEC publishes it
 
 ==== deliverable
 
@@ -362,6 +389,33 @@ urn:iec:std:iec::guide:111:2004-07
 // IEC Guide 111:2004-07
 ....
 
+==== Title-bearing publications
+
+The White Paper, the Trend Report, the Technology Report and the
+Technology and Market Outlook Paper are numbered by title; the title
+rides the `docnumber` slot verbatim and the type token is the type's
+own. These are the published values (relaton-data-iec):
+
+....
+urn:iec:std:iec:AI:2018-10:White Paper::
+// IEC White Paper AI:2018
+
+urn:iec:std:iec:IoT:WSN:2014-11:White Paper::
+// IEC White Paper IoT:WSN:2014 -- the colon is title text
+
+urn:iec:std:iec:DC power distribution:2022-10:sttr::
+// IEC Trend Report DC power distribution:2022
+
+urn:iec:std:iec:Cyber security:2019-10:tec::
+// IEC Technology Report Cyber security:2019
+
+urn:iec:std:iec:MSWtE:2023-04:tmop::
+// IEC Technology and Market Outlook Paper MSWtE:2023
+....
+
+The printed designation carries the year alone; the `year-month` of
+the published URN comes from the record's publication date.
+
 ==== Series references
 
 ....
@@ -477,7 +531,9 @@ URI by:
 . Replacing the URN namespace prefix (`urn:iec:`) and the `std:` prefix
   with the IEC web domain.
 . Replacing occurrences of `:` within the identifier with `/`.
-. Converting characters to lowercase.
+. Converting characters to lowercase -- except a title-bearing
+  publication's `docnumber` (its title) and `type` slots, which are
+  assigned in their printed case and resolve as published.
 
 == Rules for Lexical Equivalence
 
@@ -487,7 +543,9 @@ the following preprocessing:
 . Normalize the case of the leading `urn:` token.
 . Normalize the case of the NID.
 . Normalize the case of any %-escaping.
-. Normalize the case of all elements.
+. Normalize the case of all elements -- except a title-bearing
+  publication's `docnumber` (its title) and `type` slots, whose printed
+  case is part of the assigned URN.
 
 All elements use lowercase. Language codes are listed in alphabetical
 order to ensure deterministic equivalence.
