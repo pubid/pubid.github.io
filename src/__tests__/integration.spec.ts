@@ -415,7 +415,8 @@ describe('integration: URN scheme pages carry their schemes', () => {
       'urn:idf:1:2010:',
       'urn:idf:124:-2:2005:',
       'urn:idf:145:2023:dis',
-      'urn:idf:210:2024:awi rm',
+      'urn:idf:210:2024:awirm',
+      'urn:idf:146:2003:amd:1:iter-2:2023',
       'IDF URN scheme',
     ],
     'specs/amca-urn/index.html': [
