@@ -34,6 +34,9 @@ jobs:
       - name: Build (must succeed before tests can check dist/)
         run: npm run build
 
+      - name: Site conformance check
+        run: npm run check:conformance
+
       - name: Tests (unit + integration)
         run: npx vitest run
 

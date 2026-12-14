@@ -15,6 +15,7 @@
     "migrate-data": "node scripts/migrate-data.mjs",
     "patch-content": "node scripts/patch-content.mjs",
     "links": "lychee --config lychee.toml --root-dir \"$(pwd)/dist\" 'dist/**/*.html'",
+    "check:conformance": "node scripts/site-conformance-check.mjs",
     "prebuild": "node scripts/fetch-api-reference.mjs",
     "fetch:api": "node scripts/fetch-api-reference.mjs"
   },
