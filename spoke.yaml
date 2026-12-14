@@ -1,4 +1,5 @@
 id: pubid
+siteId: pubid-com
 name: PubID
 base: https://www.pubid.com
 contentDir: src/content/blog
