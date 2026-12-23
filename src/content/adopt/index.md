@@ -71,7 +71,7 @@ Interested in adopting PubID for your organization? Drop us a note at [Ribose](h
 
 - [Designing Your Scheme](/adopt/guide) — Detailed design guide (12 dimensions)
 - [NIST Publisher Schema](/publishers/nist) — See how NIST PubID is structured
-- [Browse Publishers](/publishers/) — All 26+ implemented schemas
+- [Browse Publishers](/publishers/) — All 47 implemented schemas
 - [The Metaschema](/concepts/metaschema) — Formal element definitions
 - [PubID Algebra](/concepts/algebra) — Identifier composition and relationships
 - [Blog: NIST PubID](/blog/2024-08-01-nist-pubid) — Full NIST adoption story
