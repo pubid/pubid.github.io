@@ -1,18 +1,18 @@
 {
   "schema": "pubid-benchmark/manifest@1",
-  "dataset": "pubid-benchmark-fc998f4.jsonl",
+  "dataset": "pubid-benchmark-c7124a7.jsonl",
   "corpus": {
     "repo": "pubid/pubid-testsuite",
     "ref": "origin/main",
-    "commit": "fc998f4c38c62d3b59a6203a625b82fe6099182d"
+    "commit": "c7124a71ff5e8b8ec999adec946b6f565e8092d8"
   },
-  "sha256": "de8df292dd7e374a3474cbb9d064dc7e674fc739c8f0c570baa3192ea3187c84",
+  "sha256": "1a709781834b1dcdd4dcfe5755bba49e8920e54413cf4a8fbc055e6ca1a5b8b9",
   "rows": {
-    "total": 140418,
-    "parse": 139859,
-    "reject": 559
+    "total": 142017,
+    "parse": 141506,
+    "reject": 511
   },
-  "flavors": 52,
+  "flavors": 53,
   "per_flavor": {
     "adobe": {
       "parse": 5,
@@ -51,12 +51,12 @@
       "reject": 5
     },
     "bsi": {
-      "parse": 1615,
-      "reject": 75
+      "parse": 1702,
+      "reject": 48
     },
     "bsi_pfs": {
-      "parse": 874,
-      "reject": 75
+      "parse": 881,
+      "reject": 48
     },
     "calconnect": {
       "parse": 189,
@@ -71,12 +71,12 @@
       "reject": 0
     },
     "cen_cenelec": {
-      "parse": 203,
-      "reject": 10
+      "parse": 209,
+      "reject": 9
     },
     "cen_pfs": {
-      "parse": 190,
-      "reject": 10
+      "parse": 200,
+      "reject": 9
     },
     "cie": {
       "parse": 366,
@@ -135,15 +135,15 @@
       "reject": 5
     },
     "idf": {
-      "parse": 111,
-      "reject": 0
+      "parse": 127,
+      "reject": 9
     },
     "iec": {
-      "parse": 14427,
-      "reject": 132
+      "parse": 15946,
+      "reject": 131
     },
     "ieee": {
-      "parse": 16367,
+      "parse": 16363,
       "reject": 59
     },
     "ietf": {
@@ -174,8 +174,12 @@
       "parse": 10576,
       "reject": 0
     },
+    "nema": {
+      "parse": 8,
+      "reject": 0
+    },
     "nist": {
-      "parse": 22261,
+      "parse": 22259,
       "reject": 0
     },
     "oasis": {
@@ -224,8 +228,8 @@
     }
   },
   "excluded": {
-    "debt": 1959,
-    "normalization_pairs": 14198,
+    "debt": 2114,
+    "normalization_pairs": 14239,
     "quarantined": 0
   }
 }
