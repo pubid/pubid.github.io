@@ -3,7 +3,8 @@ import type { APIContext } from 'astro'
 import { getCollection } from 'astro:content'
 
 export async function GET(context: APIContext) {
-  const posts = await getCollection('blog', ({ data }) => !data.draft)
+  // `index` is the blog's own collection entry placeholder, not a post.
+  const posts = await getCollection('blog', ({ data, id }) => !data.draft && id !== 'index')
   const items = posts
     .map((post) => ({
       title: post.data.title ?? 'Untitled',

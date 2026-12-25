@@ -98,6 +98,11 @@ describe('integration: build output has content pages', () => {
     'concepts/anatomy/index.html',
     'concepts/urn/index.html',
     'blog/2024-01-15-what-is-pubid/index.html',
+    // issue #72: the end-of-2026 posts and the RSS feed
+    'blog/2026-12-20-state-of-pubid-2026/index.html',
+    'blog/2026-12-21-identifier-parsing-benchmark/index.html',
+    'blog/2026-12-25-pubid-in-rust/index.html',
+    'rss.xml',
     'specs/iso-urn/index.html',
     'specs/iec-urn/index.html',
     'specs/iala-urn/index.html',
