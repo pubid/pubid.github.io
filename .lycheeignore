@@ -30,6 +30,12 @@
 ^https://www\.fil-idf\.org/?$
 ^https://www\.iec\.ch/?$
 
+# BSH (the German Federal Maritime and Hydrographic Agency) refuses
+# connections from GitHub Actions runners and other automated clients
+# (connection failed, 2026-12-25, on both the PR CI run and a local
+# lychee run); the link is valid for real browsers.
+^https://www\.bsh\.de/?$
+
 # Local-asset patterns from VitePress era (not used by Astro, but harmless).
 assets
 javascript:.*
