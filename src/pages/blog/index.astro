@@ -2,7 +2,8 @@
 import BaseLayout from '~/layouts/BaseLayout.astro'
 import { getCollection, render } from 'astro:content'
 
-const posts = (await getCollection('blog', ({ data }) => !data.draft))
+// `index` is the blog's own collection entry placeholder, not a post.
+const posts = (await getCollection('blog', ({ data, id }) => !data.draft && id !== 'index'))
   .sort((a, b) => {
     const ad = a.data.pubDate || a.data.date || new Date(0)
     const bd = b.data.pubDate || b.data.date || new Date(0)

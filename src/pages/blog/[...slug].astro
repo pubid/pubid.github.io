@@ -3,7 +3,9 @@ import BaseLayout from '~/layouts/BaseLayout.astro'
 import { getCollection, render, type CollectionEntry } from 'astro:content'
 
 export async function getStaticPaths() {
-  const posts = await getCollection('blog', ({ data }) => !data.draft)
+  // `index` is the blog's own collection entry placeholder, not a post —
+  // it has no route of its own (/blog is src/pages/blog/index.astro).
+  const posts = await getCollection('blog', ({ data, id }) => !data.draft && id !== 'index')
   return posts.map(post => ({
     params: { slug: post.id },
     props: { post },
