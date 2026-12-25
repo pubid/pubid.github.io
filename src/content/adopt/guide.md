@@ -571,6 +571,7 @@ ISO/TS 22002-1:2008(en)
 
 ## See Also
 
+- [Designing Your Scheme](/concepts/designing-your-scheme) — the decision path behind this guide
 - [Anatomy of a PubID](/concepts/anatomy) — How PubIDs are structured
 - [The Metaschema](/concepts/metaschema) — Formal element definitions
 - [Common Elements](/concepts/components) — Shared component reference

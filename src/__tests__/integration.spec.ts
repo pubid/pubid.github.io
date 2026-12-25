@@ -97,6 +97,8 @@ describe('integration: build output has content pages', () => {
   const expectedPages = [
     'concepts/anatomy/index.html',
     'concepts/urn/index.html',
+    // issue #68: the designing-your-scheme guide
+    'concepts/designing-your-scheme/index.html',
     'blog/2024-01-15-what-is-pubid/index.html',
     // issue #72: the end-of-2026 posts and the RSS feed
     'blog/2026-12-20-state-of-pubid-2026/index.html',
