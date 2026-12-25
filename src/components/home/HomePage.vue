@@ -722,6 +722,8 @@ onMounted(() => {
       <h2 class="section-heading">Supported Publishers</h2>
       <p class="section-sub">
         International, regional, national, and industry standards — comprehensive coverage.
+        Which engine implements which flavor? See the
+        <a href="/implementations" style="color: var(--color-accent); text-decoration: underline;">implementations matrix</a>.
       </p>
 
       <div class="category-filter">
@@ -764,6 +766,7 @@ onMounted(() => {
       <div class="hero-actions" style="justify-content:center;">
         <a href="/library/quick-start" class="btn btn-primary">Quick Start Guide</a>
         <a href="/publishers/" class="btn btn-ghost-light">Browse Publishers</a>
+        <a href="/implementations" class="btn btn-ghost-light">Implementations Matrix</a>
       </div>
     </div>
   </div>
