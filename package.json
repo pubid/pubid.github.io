@@ -43,7 +43,6 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.9",
-    "@testing-library/vue": "^8.1.0",
     "@vitejs/plugin-vue": "^6.0.7",
     "@vue/test-utils": "^2.4.11",
     "happy-dom": "^20.10.6",
