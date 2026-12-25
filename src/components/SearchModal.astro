@@ -1,0 +1,231 @@
+---
+// Search UI over the Pagefind index (issue #69).
+//
+// The index itself is built by the Starlight integration's astro:build:done
+// hook (dist/pagefind/ — pagefind.js, the wasm index, pagefind-ui.js and
+// pagefind-ui.css). This component mounts the UI against it: a header
+// button opens a modal <dialog> holding the PagefindUI widget, and the
+// pagefind-ui assets are loaded lazily on first open — no pagefind work
+// happens on the initial page load. In dev the index does not exist; the
+// modal then says so instead of failing.
+---
+
+<button
+  id="search-toggle"
+  type="button"
+  aria-label="Search"
+  aria-haspopup="dialog"
+  aria-controls="search-dialog"
+  title="Search (Ctrl/⌘ K or /)"
+  class="size-9 grid place-items-center rounded-md text-[var(--color-text-2)] hover:text-[var(--color-text)] hover:bg-[var(--color-bg-raised)] transition-colors"
+>
+  <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <circle cx="11" cy="11" r="7" />
+    <path d="m21 21-4.3-4.3" />
+  </svg>
+</button>
+
+<dialog id="search-dialog" class="search-dialog" aria-label="Search PubID" data-pagefind-ignore="all">
+  <div class="search-panel">
+    <div class="search-head">
+      <span class="search-title">Search PubID</span>
+      <button id="search-close" type="button" aria-label="Close search" class="search-close">Esc</button>
+    </div>
+    <div id="search" class="search-mount"></div>
+    <p id="search-status" class="search-status" hidden></p>
+  </div>
+</dialog>
+
+<style>
+  .search-dialog {
+    /* PagefindUI's theme variables — set here so they inherit into the
+       widget and track the site's light/dark palette. */
+    --pagefind-ui-scale: 0.9;
+    --pagefind-ui-primary: var(--color-accent);
+    --pagefind-ui-text: var(--color-text);
+    --pagefind-ui-background: var(--color-bg);
+    --pagefind-ui-border: var(--color-border);
+    --pagefind-ui-tag: var(--color-bg-raised);
+    --pagefind-ui-border-width: 1px;
+    --pagefind-ui-border-radius: 8px;
+    --pagefind-ui-image-border-radius: 8px;
+    --pagefind-ui-image-box-ratio: 3 / 2;
+    --pagefind-ui-font: inherit;
+
+    width: min(720px, calc(100vw - 2rem));
+    max-height: min(80vh, 680px);
+    padding: 0;
+    border: 1px solid var(--color-border);
+    border-radius: 14px;
+    background: var(--color-bg);
+    color: var(--color-text);
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.28);
+    overflow: hidden;
+  }
+
+  .search-dialog::backdrop {
+    background: rgba(9, 9, 11, 0.5);
+    backdrop-filter: blur(2px);
+  }
+
+  .search-panel {
+    display: flex;
+    flex-direction: column;
+    max-height: min(80vh, 680px);
+  }
+
+  .search-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.65rem 1rem;
+    border-bottom: 1px solid var(--color-border);
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--color-text-3);
+  }
+
+  .search-close {
+    border: 1px solid var(--color-border);
+    border-radius: 6px;
+    padding: 0.1rem 0.45rem;
+    font-size: 0.72rem;
+    color: var(--color-text-2);
+    background: var(--color-bg-raised);
+    cursor: pointer;
+  }
+
+  .search-close:hover {
+    color: var(--color-text);
+  }
+
+  .search-mount {
+    overflow-y: auto;
+    padding: 0.75rem 1rem 1rem;
+  }
+
+  .search-status {
+    margin: 0;
+    padding: 0.75rem 1rem 1.25rem;
+    font-size: 0.9rem;
+    color: var(--color-text-2);
+  }
+</style>
+
+<script>
+  // One modal per page (the Header is rendered once). PagefindUI is loaded
+  // on first open; its <link>/<script> are injected into <head>.
+  type PagefindUIOptions = {
+    element: string
+    showSubResults?: boolean
+    showImages?: boolean
+    excerptLength?: number
+    resetStyles?: boolean
+  }
+  declare global {
+    interface Window {
+      PagefindUI?: new (options: PagefindUIOptions) => unknown
+    }
+  }
+
+  const dialog = document.getElementById('search-dialog') as HTMLDialogElement | null
+  const toggle = document.getElementById('search-toggle')
+  const closeBtn = document.getElementById('search-close')
+  const mount = document.getElementById('search')
+  const statusEl = document.getElementById('search-status')
+
+  let assetsPromise: Promise<void> | null = null
+  let uiReady = false
+
+  function showStatus(message: string) {
+    if (!statusEl) return
+    statusEl.textContent = message
+    statusEl.hidden = false
+  }
+
+  function loadPagefind(): Promise<void> {
+    if (assetsPromise) return assetsPromise
+    assetsPromise = new Promise<void>((resolve, reject) => {
+      const css = document.createElement('link')
+      css.rel = 'stylesheet'
+      css.href = '/pagefind/pagefind-ui.css'
+      document.head.appendChild(css)
+
+      const script = document.createElement('script')
+      script.src = '/pagefind/pagefind-ui.js'
+      script.async = true
+      script.onload = () => resolve()
+      script.onerror = () => reject(new Error('pagefind-ui.js failed to load'))
+      document.head.appendChild(script)
+    })
+    return assetsPromise
+  }
+
+  async function openSearch() {
+    if (!dialog || dialog.open) return
+    dialog.showModal()
+    try {
+      await loadPagefind()
+    } catch {
+      showStatus('Search is not available in this build (the Pagefind bundle is produced by the production build).')
+      return
+    }
+    if (!uiReady && window.PagefindUI && mount) {
+      new window.PagefindUI({
+        element: '#search',
+        showSubResults: true,
+        showImages: false,
+        excerptLength: 15,
+        resetStyles: false,
+      })
+      uiReady = true
+    }
+    requestAnimationFrame(() => {
+      const input = dialog.querySelector<HTMLInputElement>('input')
+      input?.focus()
+      input?.select()
+    })
+  }
+
+  function closeSearch() {
+    if (dialog?.open) dialog.close()
+  }
+
+  function isEditable(target: EventTarget | null): boolean {
+    if (!(target instanceof HTMLElement)) return false
+    if (target.isContentEditable) return true
+    const tag = target.tagName
+    if (tag === 'TEXTAREA' || tag === 'SELECT') return true
+    if (tag === 'INPUT') {
+      const type = (target as HTMLInputElement).type
+      return !['button', 'checkbox', 'radio', 'submit', 'reset', 'range'].includes(type)
+    }
+    return false
+  }
+
+  toggle?.addEventListener('click', () => openSearch())
+  closeBtn?.addEventListener('click', () => closeSearch())
+
+  // Click on the backdrop (the dialog element itself, outside the panel) closes.
+  dialog?.addEventListener('click', (event) => {
+    if (event.target === dialog) closeSearch()
+  })
+
+  // Ctrl/⌘ K toggles the modal from anywhere; `/` opens it when the focus is
+  // not in a text field (the TODO.astro/16 shortcut spec).
+  document.addEventListener('keydown', (event) => {
+    const key = event.key.toLowerCase()
+    if ((event.metaKey || event.ctrlKey) && key === 'k') {
+      event.preventDefault()
+      if (dialog?.open) closeSearch()
+      else openSearch()
+      return
+    }
+    if (key === '/' && !event.metaKey && !event.ctrlKey && !event.altKey && !dialog?.open && !isEditable(event.target)) {
+      event.preventDefault()
+      openSearch()
+    }
+  })
+</script>
