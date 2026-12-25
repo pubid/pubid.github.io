@@ -163,6 +163,12 @@ describe('integration: build output has content pages', () => {
     'publishers/etsi_pfs/index.html',
     'publishers/calconnect_pfs/index.html',
     'library/api/index.html',
+    // issue #66: the TS/Rust quick starts, Rust API reference, MCP + resolver docs
+    'library/quick-start-ts/index.html',
+    'library/quick-start-rust/index.html',
+    'library/api-rust/index.html',
+    'library/mcp/index.html',
+    'library/resolver/index.html',
     'adopt/guide/index.html',
     'implementations/index.html',
   ]

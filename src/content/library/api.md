@@ -175,9 +175,19 @@ cannot drift from the code (CI regenerates them on every change):
 
 - [Ruby — the pubid gem (YARD)](/library/api-reference-ruby/)
 - [TypeScript — pubid-ts (TypeDoc)](/library/api-reference-ts/)
+- [Rust — the pubid crate](/library/api-rust) — the crate map, with the full rustdoc at [docs.rs/pubid](https://docs.rs/pubid)
+
+## Other engines
+
+The page above documents the Ruby gem's API. The TypeScript and Rust
+engines carry the same identifier surface — start from their quick
+starts ([TypeScript](/library/quick-start-ts), [Rust](/library/quick-start-rust)),
+then the [implementations matrix](/implementations) for which engine
+carries which flavor, the [MCP server](/library/mcp) and the
+[resolver HTTP service](/library/resolver) for the AI and HTTP surfaces.
 
 ## See Also
 
 - [The pubid URN Scheme](/library/pubid-urn-scheme)
-- [Quick Start](/library/)
+- [Quick Start](/library/quick-start)
 - [Contributing](/library/contributing)

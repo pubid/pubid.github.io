@@ -7,6 +7,10 @@ description: "PubID library documentation."
 
 Get started with the PubID Ruby gem in minutes.
 
+> This is the Ruby guide. The other engines have their own quick
+> starts: [TypeScript (pubid-ts)](/library/quick-start-ts) and
+> [Rust (pubid-rs)](/library/quick-start-rust).
+
 ## Installation
 
 ```bash
@@ -109,5 +113,7 @@ end
 ## Next Steps
 
 - [API Reference](/library/api)
+- [Quick Start — TypeScript](/library/quick-start-ts) and [Quick Start — Rust](/library/quick-start-rust)
+- [The MCP server](/library/mcp) and [the resolver HTTP service](/library/resolver)
 - [Contributing](/library/contributing)
 - [Browse Publishers](/publishers/)
