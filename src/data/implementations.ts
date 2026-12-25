@@ -1,7 +1,8 @@
 // Implementations matrix — which engine covers which flavor (issue #70).
 //
 // Derived from each engine's own flavor registry, read at the pinned main
-// commit recorded in `ENGINES` below (2026-12-25):
+// commit recorded in `ENGINES` below (2026-12-25; ts pin re-read 2026-12-26
+// at the 0.1.111 release — the registry is unchanged):
 //
 //   ruby    — pubid/pubid       lib/pubid/<flavor>/            (the gem's registered flavors)
 //   ts      — pubid/pubid-ts    src/flavors/<flavor>/          (the TS flavor modules)
@@ -33,7 +34,7 @@ export interface EnginePin {
 /** The pinned engine metadata — the provenance line the matrix renders. */
 export const ENGINES: EnginePin[] = [
   { key: 'ruby', name: 'Ruby', language: 'Ruby', repo: 'https://github.com/pubid/pubid', ref: '50a9a682', version: '2.0.95', source: 'lib/pubid/<flavor>/' },
-  { key: 'ts', name: 'TypeScript', language: 'TypeScript', repo: 'https://github.com/pubid/pubid-ts', ref: 'd2c6b995', version: '0.1.110', source: 'src/flavors/<flavor>/' },
+  { key: 'ts', name: 'TypeScript', language: 'TypeScript', repo: 'https://github.com/pubid/pubid-ts', ref: 'c4ca90cf', version: '0.1.111', source: 'src/flavors/<flavor>/' },
   { key: 'rust', name: 'Rust', language: 'Rust', repo: 'https://github.com/pubid/pubid-rs', ref: '54ca2b00', version: '0.1.0', source: 'crates/pubid-core/src/conformance.rs' },
   { key: 'grammar', name: 'Grammar', language: 'PARG', repo: 'https://github.com/pubid/pubid', ref: '50a9a682', version: '2.0.95', source: 'data/parg/<flavor>.json — the baked PARG artifacts (sources: pubid-grammar)' },
 ]
