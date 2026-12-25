@@ -3,7 +3,7 @@
   "submitter": "PubID (ts)",
   "engine": {
     "name": "@pubid/pubid",
-    "version": "0.1.110",
+    "version": "0.1.111",
     "language": "typescript",
     "url": "https://github.com/pubid/pubid-ts"
   },
@@ -21,17 +21,17 @@
     "parse_rows": 141506,
     "reject_rows": 511,
     "attempted": 142017,
-    "canonical_exact_match": 0.999392,
-    "component_f1": 0.999735,
+    "canonical_exact_match": 0.999979,
+    "component_f1": 1,
     "component_slots": {
-      "tp": 722195,
+      "tp": 722578,
       "fp": 0,
-      "fn": 383
+      "fn": 0
     },
-    "urn_accuracy": 0.999417,
+    "urn_accuracy": 1,
     "urn_rows": 140652,
     "rejection_accuracy": 1,
-    "false_rejection_rate": 0.000579
+    "false_rejection_rate": 0
   },
   "per_flavor": {
     "adobe": {
@@ -192,34 +192,34 @@
       "parse_rows": 1702,
       "reject_rows": 48,
       "attempted": 1750,
-      "canonical_exact_match": 0.951821,
-      "component_f1": 0.969493,
+      "canonical_exact_match": 1,
+      "component_f1": 1,
       "component_slots": {
-        "tp": 6038,
+        "tp": 6418,
         "fp": 0,
-        "fn": 380
+        "fn": 0
       },
-      "urn_accuracy": 0.952409,
+      "urn_accuracy": 1,
       "urn_rows": 1702,
       "rejection_accuracy": 1,
-      "false_rejection_rate": 0.047591
+      "false_rejection_rate": 0
     },
     "bsi_pfs": {
       "rows": 929,
       "parse_rows": 881,
       "reject_rows": 48,
       "attempted": 929,
-      "canonical_exact_match": 0.998865,
-      "component_f1": 0.999511,
+      "canonical_exact_match": 1,
+      "component_f1": 1,
       "component_slots": {
-        "tp": 3067,
+        "tp": 3070,
         "fp": 0,
-        "fn": 3
+        "fn": 0
       },
-      "urn_accuracy": 0.998865,
+      "urn_accuracy": 1,
       "urn_rows": 881,
       "rejection_accuracy": 1,
-      "false_rejection_rate": 0.001135
+      "false_rejection_rate": 0
     },
     "calconnect": {
       "rows": 197,
@@ -938,10 +938,10 @@
   },
   "evaluator": "scripts/evaluate-benchmark.mjs",
   "throughput": {
-    "rows_per_second": 3065,
+    "rows_per_second": 4419,
     "rows": 142017,
-    "seconds": 46.331,
-    "measured_with": "0.1.110 (npm)",
+    "seconds": 32.141,
+    "measured_with": "0.1.111 (npm)",
     "measured_at": "2026-12-26",
     "harness": "scripts/probe-ts-benchmark.mjs (in-process, Node)"
   }
