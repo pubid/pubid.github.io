@@ -16,6 +16,14 @@
     "attempted": 140418,
     "unattempted": 0
   },
+  "throughput": {
+    "rows_per_second": 5171,
+    "rows": 140418,
+    "seconds": 27.156,
+    "measured_with": "0.1.110 (npm)",
+    "measured_at": "2026-12-25",
+    "harness": "scripts/probe-ts-benchmark.mjs (in-process, Node)"
+  },
   "metrics": {
     "rows": 140418,
     "parse_rows": 139859,

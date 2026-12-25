@@ -91,6 +91,10 @@ Over `reject` rows: the prediction is `reject`. Any rejection counts — the cor
 
 Over `parse` rows: the fraction predicted as `reject`. It is reported because a trivially-all-reject engine maximizes rejection accuracy while scoring zero elsewhere; the canonical metric already punishes it.
 
+### 6. Throughput (informational)
+
+Not a scored metric: rows per second the engine's committed probe processed the dataset at, from one measured run. A score file may carry it as an optional `throughput` object — `{ rows_per_second, rows, seconds, measured_with, measured_at, harness }` — and the leaderboard shows it as a column where present (`—` where not measured). Throughput is machine- and harness-dependent (the probes differ: Ruby and TypeScript run in-process, the Rust probe spawns one CLI process per row), so compare it loosely; the scored metrics above are the ranking.
+
 ## The evaluator
 
 The protocol has **one implementation**: `scripts/evaluate-benchmark.mjs` in the site repository. It takes the dataset and a predictions file and writes a score JSON (`pubid-benchmark/score@1`) with the five metrics, the slot tallies, and the full per-flavor breakdown. Unknown prediction ids abort the run — a mismatched submission is an error, not a low score.
@@ -118,10 +122,12 @@ To enter the leaderboard: open a pull request against [pubid/pubid.github.io](ht
 
 ## Reference entries
 
-The pubid engines' own scores are committed as the reference entries, produced by the committed probes: the Ruby engine over a checkout (`scripts/probe-ruby-benchmark.rb`), the Rust engine over its CLI binary (`scripts/probe-rust-benchmark.mjs`), the TypeScript engine over the published npm package (`scripts/probe-ts-benchmark.mjs`). See the [leaderboard](/benchmark/leaderboard).
+The pubid engines' own scores are committed as the reference entries, produced by the committed probes: the Ruby engine over a checkout (`scripts/probe-ruby-benchmark.rb`), the Rust engine over its CLI binary (`scripts/probe-rust-benchmark.mjs`), the TypeScript engine over the published npm package (`scripts/probe-ts-benchmark.mjs`).
+
+Beside them sits the **independent baseline** (`scripts/probe-naive-benchmark.mjs`): a naive echo parser — canonical = the input string, no components, no URN, never rejects. It is the floor every engine should clear; a leaderboard entry that does not beat it is not doing the task. See the [leaderboard](/benchmark/leaderboard).
 
 ## Citing
 
 The dataset is archived on Zenodo for citability.
 
-> **Dataset DOI (Zenodo): `10.5281/zenodo.PUBID-BENCHMARK` — placeholder; the DOI minting is a separate step and is pending.** Until minted, cite the dataset by corpus commit: `pubid/pubid-testsuite@50c77286eaf7fa6385d8ed3264b28caf24545865` (SHA-256 of the dataset file in the manifest).
+> **Dataset DOI (Zenodo): `10.5281/zenodo.PUBID-BENCHMARK` — placeholder; the DOI minting is a separate step and is pending.** Until minted, cite the dataset by corpus commit: `pubid/pubid-testsuite@fc998f4c38c62d3b59a6203a625b82fe6099182d` (SHA-256 of the dataset file in the manifest).
