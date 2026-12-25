@@ -134,4 +134,24 @@ describe('benchmark: built leaderboard page', () => {
     )
     expect(html).toContain(`${(rust.metrics.canonical_exact_match * 100).toFixed(4)}%`)
   })
+
+  it('carries the independent naive echo baseline (issue #73)', () => {
+    const baseline = JSON.parse(
+      readFileSync(join(ROOT, 'src', 'data', 'benchmark', 'scores', 'baseline-naive.json'), 'utf8'),
+    )
+    expect(baseline.score_schema).toBe('pubid-benchmark/score@1')
+    expect(baseline.engine.name).toBe('naive-echo')
+    // it answers every row (no coverage gap) and beats nothing
+    expect(baseline.evaluated.attempted).toBe(baseline.evaluated.dataset_rows)
+    expect(baseline.metrics.component_f1).toBe(0)
+    expect(html).toContain('Independent baseline')
+    expect(html).toContain('naive-echo')
+  })
+
+  it('carries the throughput column (issue #73)', () => {
+    // The optional throughput field renders as a rows/s cell; the baseline
+    // and the timed reference scores carry it, unmeasured ones show "—".
+    expect(html).toContain('Throughput')
+    expect(html).toContain('rows/s')
+  })
 })

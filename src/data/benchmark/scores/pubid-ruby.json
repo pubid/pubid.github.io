@@ -16,6 +16,14 @@
     "attempted": 140418,
     "unattempted": 0
   },
+  "throughput": {
+    "rows_per_second": 609,
+    "rows": 140418,
+    "seconds": 230.421,
+    "measured_with": "2.0.95 (gem)",
+    "measured_at": "2026-12-25",
+    "harness": "scripts/probe-ruby-benchmark.rb (in-process, single-threaded)"
+  },
   "metrics": {
     "rows": 140418,
     "parse_rows": 139859,

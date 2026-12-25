@@ -46,6 +46,7 @@ node scripts/export-benchmark.mjs          # re-export the dataset from a pubid-
 node scripts/probe-ruby-benchmark.rb       # predictions for the Ruby reference
 node scripts/probe-ts-benchmark.mjs        # predictions for pubid-ts
 node scripts/probe-rust-benchmark.mjs      # predictions for pubid-rs
+node scripts/probe-naive-benchmark.mjs     # the independent naive echo baseline (the floor)
 node scripts/evaluate-benchmark.mjs --dataset ... --predictions ... --out score.json
 node scripts/check-benchmark-staleness.mjs # warn when the dataset's corpus commit is behind pubid-testsuite main
 ----
