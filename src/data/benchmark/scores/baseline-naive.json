@@ -5,7 +5,7 @@
     "name": "naive-echo",
     "version": "1.0.0",
     "language": "javascript",
-    "url": "https://github.com/pubid/pubid.github.io/blob/main/scripts/probe-naive-benchmark.mjs"
+    "url": "https://github.com/pubid/pubid.github.io"
   },
   "dataset": {
     "file": "pubid-benchmark-fc998f4.jsonl",
@@ -927,6 +927,6 @@
       "false_rejection_rate": 0
     }
   },
-  "notes": "The independent floor: canonical = the input string, no components, no URN, never rejects. Probe: scripts/probe-naive-benchmark.mjs.",
+  "notes": "The independent floor: canonical = the input string, no components, no URN, never rejects. Probe: scripts/probe-naive-benchmark.mjs in this repository.",
   "evaluator": "scripts/evaluate-benchmark.mjs"
 }
