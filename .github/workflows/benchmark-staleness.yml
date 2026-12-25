@@ -1,0 +1,29 @@
+name: Benchmark staleness
+
+# The benchmark dataset is pinned by corpus commit (the file name and
+# manifest.corpus.commit). This scheduled check compares that pin with
+# pubid-testsuite main and posts a warning when the corpus has moved on
+# (issue #62). Warn-only: the run stays green; the ::warning:: annotation
+# and the job summary carry the signal. Run it with --strict to gate.
+on:
+  schedule:
+    - cron: '0 6 * * 1' # weekly, Monday 06:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  staleness:
+    name: Dataset vs pubid-testsuite main
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Compare the dataset corpus commit with pubid-testsuite main
+        run: node scripts/check-benchmark-staleness.mjs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
