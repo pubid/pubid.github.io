@@ -57,6 +57,14 @@ Every PubID maps to a canonical URN (Uniform Resource Name) for machine intercha
 | [GB URN scheme (urn:gb)](/specs/gb-urn) | `urn:gb:` | PubID-invented base fallback (no round-trip) |
 | [UN URN scheme (urn:un)](/specs/un-urn) | `urn:un:` | PubID-invented base fallback (final number only) |
 | [Adobe URN scheme (urn:adobe)](/specs/adobe-urn) | `urn:adobe:` | PubID-invented to_urn emission (literal-list attestation) |
+| [BSH URN scheme (urn:bsh)](/specs/bsh-urn) | `urn:bsh:` | PubID-invented to_urn emission (one shape over the BSH-Nr.; perfect round-trip sheet) |
+| [NEMA URN scheme (urn:nema)](/specs/nema-urn) | `urn:nema:` | PubID-invented to_urn emission (core plus dot-prefixed modifiers; perfect round-trip sheet) |
+| [NISO URN scheme (urn:niso)](/specs/niso-urn) | `urn:niso:` | PubID-invented to_urn emission (the printed order kept, year-first series included) |
+| [BSI PFS URN scheme (urn:bsi, the compiled twin)](/specs/bsi_pfs-urn) | `urn:bsi:` / `urn:pubid:bsi:` | The PFS module-composition twin of the bsi flavor — byte-identical URNs (pubid#706) |
+| [CEN PFS URN scheme (urn:cen, the compiled twin)](/specs/cen_pfs-urn) | `urn:cen:` / `urn:pubid:cencenelec:` | The PFS composition twin of the cen_cenelec flavor — byte-identical URNs (pubid#706) |
+| [DOI PFS URN scheme (urn:doi, the compiled dev alias)](/specs/doi_pfs-urn) | `urn:doi` / `urn:pubid:doi:` | The PFS dev alias of the doi flavor — byte-identical URNs (pubid#706) |
+| [ETSI PFS URN scheme (urn:etsi, the compiled dev alias)](/specs/etsi_pfs-urn) | `urn:etsi:` / `urn:pubid:etsi:` | The PFS dev alias of the etsi flavor — byte-identical URNs over the 24,718-row corpus (pubid#706) |
+| [CalConnect PFS URN scheme (urn:calconnect, the compiled dev alias)](/specs/calconnect_pfs-urn) | `urn:calconnect:` / `urn:pubid:calconnect:` | The PFS dev alias of the calconnect flavor — byte-identical URNs (pubid#706) |
 
 ## Reference Documents
 
@@ -74,7 +82,7 @@ These URN specifications are maintained as part of the PubID project. Each speci
 - **Resolution** mechanisms
 - **Gap analysis** against prior specifications (where applicable)
 
-The ISO and IEC specifications are authored in AsciiDoc and rendered on this site using Asciidoctor; the per-flavor URN scheme pages (IALA, IHO, IEEE, ETSI, ITU, IETF, CCSDS, 3GPP, XSF, ISBN, DOI, OASIS, OGC, BIPM, WMO, NIST, JIS, ASHRAE, BSI, ECMA, ASME, CIE, ASTM, CSA, GOST, ANSI, API, CEN-CENELEC, CalConnect, EASC, PLATEAU, OIML, IDF, AMCA, EVS, JCGM, IANA, W3C, OMG, SAE, EU, arXiv, GB, UN and Adobe) are reference pages in Markdown. Source files are available in the [PubID repository](https://github.com/pubid/pubid/tree/main/references).
+The ISO and IEC specifications are authored in AsciiDoc and rendered on this site using Asciidoctor; the per-flavor URN scheme pages (IALA, IHO, IEEE, ETSI, ITU, IETF, CCSDS, 3GPP, XSF, ISBN, DOI, OASIS, OGC, BIPM, WMO, NIST, JIS, ASHRAE, BSI, ECMA, ASME, CIE, ASTM, CSA, GOST, ANSI, API, CEN-CENELEC, CalConnect, EASC, PLATEAU, OIML, IDF, AMCA, EVS, JCGM, IANA, W3C, OMG, SAE, EU, arXiv, GB, UN, Adobe, BSH, NEMA and NISO) are reference pages in Markdown — one page per flavor, mirroring the gem's own per-flavor `lib/pubid/<flavor>/urn.adoc` files ([source](https://github.com/pubid/pubid/tree/main/lib/pubid)) — together with the five PFS-compiled twins' pages (BSI, CEN, DOI, ETSI and CalConnect, each beside its coded flavor). Source files are available in the [PubID repository](https://github.com/pubid/pubid/tree/main/references).
 
 ## Implementation
 

@@ -13,12 +13,18 @@ describe('registry', () => {
     // omg, un — 2026-11). 3GPP already had a page (flavor key "tgpp").
     // + 2 new pubid 2.0.44 flavors (eu, arxiv — pubid#752/#753, 2026-11).
     // + the pubid 2.0.48 WMO flavor (pubid#763, 2026-11).
-    expect(publishers).toHaveLength(47)
+    // + 8 flavors the gem registered but the site lacked (issue #64, 2026-12):
+    //   bsh, nema, niso and the five PFS-compiled twins (bsi_pfs, cen_pfs,
+    //   doi_pfs, etsi_pfs, calconnect_pfs) — one site page per gem flavor key.
+    expect(publishers).toHaveLength(55)
   })
 
   it('publishers are sorted alphabetically by flavor', () => {
     const flavors = publishers.map(p => p.flavor)
-    const sorted = [...flavors].sort()
+    // The registry sorts with localeCompare (see registry.ts); the same
+    // comparator here, since the underscore keys of the PFS twins
+    // (issue #64) order differently under the default code-unit sort.
+    const sorted = [...flavors].sort((a, b) => a.localeCompare(b))
     expect(flavors).toEqual(sorted)
   })
 

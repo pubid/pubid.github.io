@@ -33,16 +33,20 @@ describe('PublisherGrid.vue', () => {
     const wrapper = mount(PublisherGrid)
     const input = wrapper.find('input')
 
-    // By name (unique)
-    await input.setValue('ISO')
+    // By name (unique) — "IEC"; "ISO" stopped being a unique name match
+    // once the NISO flavor joined the registry (issue #64: NISO contains ISO)
+    await input.setValue('IEC')
     expect(wrapper.findAll('a[href^="/publishers/"]')).toHaveLength(1)
 
     // By fullName (unique)
     await input.setValue('International Organization for Standardization')
     expect(wrapper.findAll('a[href^="/publishers/"]')).toHaveLength(1)
 
-    // By flavor (unique)
+    // By flavor (unique) — the PFS twins share their coded flavor's name,
+    // so the flavor key is what tells them apart in search
     await input.setValue('iala')
+    expect(wrapper.findAll('a[href^="/publishers/"]')).toHaveLength(1)
+    await input.setValue('bsi_pfs')
     expect(wrapper.findAll('a[href^="/publishers/"]')).toHaveLength(1)
   })
 })
