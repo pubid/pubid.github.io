@@ -164,6 +164,7 @@ describe('integration: build output has content pages', () => {
     'publishers/calconnect_pfs/index.html',
     'library/api/index.html',
     'adopt/guide/index.html',
+    'implementations/index.html',
   ]
 
   for (const page of expectedPages) {

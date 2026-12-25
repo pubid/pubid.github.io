@@ -87,6 +87,10 @@ Pubid::CenCenelec.parse("EN 196-3:2005+A1:2008")
 # And 17+ more publishers...
 ```
 
+## Implementations
+
+PubID has three engines over one shared substrate of baked PARG grammar artifacts: the Ruby reference gem (`pubid`), the TypeScript port ([pubid-ts](https://github.com/pubid/pubid-ts)) and the Rust port ([pubid-rs](https://github.com/pubid/pubid-rs)). The [implementations matrix](/implementations) states, flavor by flavor, which engine carries it — derived from each engine's own registry at a pinned commit.
+
 ## Architecture
 
 The library uses a layered architecture:
@@ -103,4 +107,5 @@ The library uses a layered architecture:
 - [API Reference](/library/api)
 - [The pubid URN Scheme](/library/pubid-urn-scheme)
 - [The .pfs Format Schema Language](/library/pfs)
+- [Implementations matrix](/implementations) — which engine (Ruby, TypeScript, Rust) carries which flavor
 - [Contributing](/library/contributing)

@@ -11,6 +11,7 @@ import { publishers } from '~/data'
       <h1 class="section-heading">Publishers</h1>
       <p class="section-sub">
         Browse all {publishers.length} supported publisher schemes. Each publisher defines their own PubID schema using the shared metaschema — a typed data model that round-trips through human, URN, and JSON formats without information loss.
+        For which engine (Ruby, TypeScript, Rust) implements which flavor, see the <a href="/implementations" style="color: var(--color-accent); text-decoration: underline;">implementations matrix</a>.
       </p>
 
       <PublisherGrid client:load />

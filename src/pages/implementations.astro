@@ -1,0 +1,166 @@
+---
+import BaseLayout from '~/layouts/BaseLayout.astro'
+import { getPublisher } from '~/data'
+import { ENGINES, MATRIX, COUNTS, FLAVORS } from '~/data/implementations'
+
+// The matrix is data-driven: src/data/implementations.ts holds each engine's
+// flavor list at its pinned main commit. This route only renders it.
+//
+// A flavor's display name comes from the publisher registry where one exists;
+// the gem key `cen_cenelec` is the site's `cen-cenelec` publisher page.
+const SITE_FLAVOR: Record<string, string> = { cen_cenelec: 'cen-cenelec' }
+const publisherOf = (flavor: string) => getPublisher(SITE_FLAVOR[flavor] ?? flavor)
+const nameOf = (flavor: string) => publisherOf(flavor)?.name ?? flavor
+const hrefOf = (flavor: string) => {
+  const p = publisherOf(flavor)
+  return p ? `/publishers/${p.flavor}` : undefined
+}
+
+// The engines' columns in the matrix, in display order.
+const columns = ENGINES.map(e => e.key)
+const present = (row: (typeof MATRIX)[number], key: (typeof columns)[number]) => row[key]
+
+const total = FLAVORS.length
+const allThree = MATRIX.filter(r => r.ruby && r.ts && r.rust).length
+
+const title = 'Implementations — engine × flavor coverage'
+const description = `Which of the PubID engines — the Ruby gem, the TypeScript pubid-ts, the Rust pubid-rs — implements which flavor, derived from each engine's registry at a pinned commit: ${COUNTS.ruby} Ruby, ${COUNTS.ts} TypeScript, ${COUNTS.rust} Rust flavors over ${total} rows.`
+---
+
+<BaseLayout title={title} description={description}>
+  <article class="prose mx-auto max-w-5xl px-6 pt-20 pb-24">
+    <p class="eyebrow mb-4">Implementations</p>
+
+    <h1 id="matrix">Engine × flavor coverage</h1>
+
+    <p>
+      PubID has three engines — the Ruby reference gem
+      (<a href="https://github.com/pubid/pubid">pubid</a>), the TypeScript
+      port (<a href="https://github.com/pubid/pubid-ts">pubid-ts</a>) and the
+      Rust port (<a href="https://github.com/pubid/pubid-rs">pubid-rs</a>) —
+      over one shared substrate of baked PARG grammar artifacts (sources in
+      <a href="https://github.com/pubid/pubid-grammar">pubid-grammar</a>).
+      This matrix states, flavor by flavor, which engine carries it. It is
+      derived from each engine's own flavor registry at the pinned commit
+      below — coverage is the registry fact. Whether an engine's answer is
+      <em>right</em> on the corpus is what the
+      <a href="/benchmark/leaderboard">benchmark leaderboard</a> measures.
+    </p>
+
+    <table>
+      <caption>
+        Coverage at the pinned main commits (read 2026-12-25): Ruby {COUNTS.ruby},
+        TypeScript {COUNTS.ts}, Rust {COUNTS.rust} flavors; {total} flavors in all.
+      </caption>
+      <thead>
+        <tr>
+          <th>Engine</th>
+          <th>Language</th>
+          <th>Version</th>
+          <th>Pin</th>
+          <th>Flavors</th>
+          <th>Registry</th>
+        </tr>
+      </thead>
+      <tbody>
+        {ENGINES.map(engine => (
+          <tr>
+            <td><strong>{engine.name}</strong></td>
+            <td>{engine.language}</td>
+            <td>{engine.version ? <code>{engine.version}</code> : '—'}</td>
+            <td><code>{engine.ref}</code></td>
+            <td>{COUNTS[engine.key]}</td>
+            <td>
+              <a href={`${engine.repo}`}>{engine.repo.replace('https://github.com/', '')}</a>
+              {' — '}
+              <code>{engine.source}</code>
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+
+    <p>
+      {allThree} of the {total} flavors are carried by all three engines;
+      the Grammar column is the baked PARG artifact the engines load
+      (<code>data/parg/&lt;flavor&gt;.json</code> in the gem at 2.0.95),
+      which covers every row — 57 of the 58 artifacts also live in
+      pubid-grammar's <code>artifacts/</code>, the <code>bsh</code> artifact
+      being gem-vendored only so far.
+    </p>
+
+    <h2 id="the-matrix">The matrix</h2>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Flavor</th>
+          <th>Ruby</th>
+          <th>TypeScript</th>
+          <th>Rust</th>
+          <th>Grammar</th>
+        </tr>
+      </thead>
+      <tbody>
+        {MATRIX.map(row => (
+          <tr>
+            <td>
+              {hrefOf(row.flavor)
+                ? <a href={hrefOf(row.flavor)}>{nameOf(row.flavor)}</a>
+                : <span>{nameOf(row.flavor)}</span>}
+              {nameOf(row.flavor) !== row.flavor && (
+                <span> <code>{row.flavor}</code></span>
+              )}
+            </td>
+            {columns.map(key => (
+              <td
+                aria-label={`${ENGINES.find(e => e.key === key)?.name}: ${present(row, key) ? 'implemented' : 'not implemented'}`}
+              >
+                {present(row, key) ? '✓' : '—'}
+              </td>
+            ))}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+
+    <h2 id="notes">Reading the matrix</h2>
+
+    <ul>
+      <li>
+        <strong>A <code>—</code> is absence, not failure.</strong> An engine
+        that does not carry a flavor is not measured on it — the benchmark
+        counts an unattempted row as a miss by protocol, so coverage and
+        accuracy are reported separately here and on the
+        <a href="/benchmark/leaderboard">leaderboard</a>.
+      </li>
+      <li>
+        <strong>The five PFS twins</strong> (<code>bsi_pfs</code>,
+        <code>cen_pfs</code>, <code>doi_pfs</code>, <code>etsi_pfs</code>,
+        <code>calconnect_pfs</code>) are compiled from their definitions and
+        mirror their coded sibling — see
+        <a href="/concepts/pfs">PFS — the PubID Format Schema</a>. A twin
+        present in an engine means the compiled flavor is registered there
+        beside the coded one.
+      </li>
+      <li>
+        <strong>Grammar-only legacy dialects.</strong> <code>aiee</code>,
+        <code>ire</code> and <code>nesc</code> are grammar-level designations
+        (the IEEE historical and electrical-safety dialects) with no gem
+        publisher flavor: they carry a baked grammar artifact, and
+        <code>ire</code> and <code>nesc</code> are ported in pubid-rs only.
+      </li>
+      <li>
+        <strong>Ruby leads on three flavors.</strong> <code>adobe</code>,
+        <code>bsh</code> and <code>niso</code> are registered in the Ruby gem
+        and not yet in the TypeScript or the Rust registry.
+      </li>
+      <li>
+        <strong>The pins are provenance, not a promise.</strong> Each column
+        names the commit its flavor list was read from. When an engine lands
+        a flavor, the list and its pin move together in one change to
+        <code>src/data/implementations.ts</code>.
+      </li>
+    </ul>
+  </article>
+</BaseLayout>
