@@ -47,7 +47,14 @@ node scripts/probe-ruby-benchmark.rb       # predictions for the Ruby reference
 node scripts/probe-ts-benchmark.mjs        # predictions for pubid-ts
 node scripts/probe-rust-benchmark.mjs      # predictions for pubid-rs
 node scripts/evaluate-benchmark.mjs --dataset ... --predictions ... --out score.json
+node scripts/check-benchmark-staleness.mjs # warn when the dataset's corpus commit is behind pubid-testsuite main
 ----
+
+The staleness check also runs weekly (and on dispatch) as the
+`.github/workflows/benchmark-staleness.yml` workflow: it compares
+`public/benchmark/dataset/manifest.json`'s `corpus.commit` against
+pubid-testsuite main and posts a warning when the corpus has moved on
+(`--strict` exits 1 for a hard gate).
 
 See `src/content/benchmark/protocol.md` for the task definition, metrics and submission format.
 
