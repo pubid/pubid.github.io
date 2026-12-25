@@ -34,12 +34,12 @@ describe('benchmark: dataset + manifest', () => {
     expect(existsSync(join(ROOT, 'public', 'benchmark', 'dataset', manifest.dataset))).toBe(true)
   })
 
-  it('row counts cover 52 flavors with parse and reject rows', () => {
-    expect(manifest.flavors).toBe(52)
-    expect(manifest.rows.parse).toBeGreaterThan(130_000)
+  it('row counts cover 53 flavors with parse and reject rows', () => {
+    expect(manifest.flavors).toBe(53)
+    expect(manifest.rows.parse).toBeGreaterThan(140_000)
     expect(manifest.rows.reject).toBeGreaterThan(0)
     expect(manifest.rows.total).toBe(manifest.rows.parse + manifest.rows.reject)
-    expect(Object.keys(manifest.per_flavor)).toHaveLength(52)
+    expect(Object.keys(manifest.per_flavor)).toHaveLength(53)
   })
 
   it('debt rows are excluded and counted, never silently dropped', () => {
@@ -113,7 +113,7 @@ describe('benchmark: built leaderboard page', () => {
       'PubID (ruby) — the reference engine',
       'PubID (rust)',
       'PubID (ts)',
-      '2.0.65',
+      '2.0.97',
     ]) {
       expect(html).toContain(needle)
     }
@@ -127,7 +127,7 @@ describe('benchmark: built leaderboard page', () => {
       readFileSync(join(ROOT, 'src', 'data', 'benchmark', 'scores', 'pubid-ruby.json'), 'utf8'),
     )
     expect(html).toContain(`${(ruby.metrics.canonical_exact_match * 100).toFixed(4)}%`)
-    // rust overall EM: partial coverage of the 9 ported flavors over
+    // rust overall EM: partial coverage of the 32 ported flavors over
     // the full dataset denominators
     const rust = JSON.parse(
       readFileSync(join(ROOT, 'src', 'data', 'benchmark', 'scores', 'pubid-rust.json'), 'utf8'),

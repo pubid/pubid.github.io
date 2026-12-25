@@ -130,4 +130,4 @@ Beside them sits the **independent baseline** (`scripts/probe-naive-benchmark.mj
 
 The dataset is archived on Zenodo for citability.
 
-> **Dataset DOI (Zenodo): `10.5281/zenodo.PUBID-BENCHMARK` — placeholder; the DOI minting is a separate step and is pending.** Until minted, cite the dataset by corpus commit: `pubid/pubid-testsuite@fc998f4c38c62d3b59a6203a625b82fe6099182d` (SHA-256 of the dataset file in the manifest).
+> **Dataset DOI (Zenodo): `10.5281/zenodo.PUBID-BENCHMARK` — placeholder; the DOI minting is a separate step and is pending.** Until minted, cite the dataset by corpus commit: `pubid/pubid-testsuite@c7124a71ff5e8b8ec999adec946b6f565e8092d8` (SHA-256 of the dataset file in the manifest).
