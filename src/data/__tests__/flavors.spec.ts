@@ -23,8 +23,11 @@ describe('per-flavor structural validation', () => {
         }
       })
 
-      it('flavor matches expected pattern (lowercase, hyphens, digits)', () => {
-        expect(p.flavor).toMatch(/^[a-z0-9]+(-[a-z0-9]+)*$/)
+      it('flavor matches the gem registry key pattern (lowercase, hyphens, digits; underscores on the PFS twins)', () => {
+        // The gem keys its flavors the same way (cen_cenelec, the five
+        // `<flavor>_pfs` compiled twins), so the underscore is a legitimate
+        // key character (issue #64).
+        expect(p.flavor).toMatch(/^[a-z0-9]+([-_][a-z0-9]+)*$/)
       })
 
       it('has at least one doc type', () => {
