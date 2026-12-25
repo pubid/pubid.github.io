@@ -1,4 +1,6 @@
 ---
+import SearchModal from './SearchModal.astro'
+
 const path = Astro.url.pathname
 const isActive = (prefix: string) =>
   prefix === '/' ? path === '/' : path.startsWith(prefix)
@@ -51,6 +53,7 @@ const nav = [
     </nav>
 
     <div class="flex items-center gap-1">
+      <SearchModal />
       <button
         id="theme-toggle"
         aria-label="Toggle theme"

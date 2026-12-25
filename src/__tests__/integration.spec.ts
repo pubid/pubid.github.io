@@ -551,3 +551,30 @@ describe('integration: URN scheme pages carry their schemes', () => {
     }
   }
 })
+
+describe('integration: site search is wired to the Pagefind index (issue #69)', () => {
+  // The Starlight integration builds the Pagefind index at astro:build:done
+  // (dist/pagefind/); the custom layout must mount a UI that loads it.
+  const dist = join(process.cwd(), 'dist')
+
+  it('the built home page mounts the search toggle and the dialog', () => {
+    const html = readFileSync(join(dist, 'index.html'), 'utf8')
+    expect(html).toContain('id="search-toggle"')
+    expect(html).toContain('id="search-dialog"')
+    expect(html).toContain('data-pagefind-ignore')
+  })
+
+  it('the Pagefind index and UI bundle were built', () => {
+    for (const file of ['pagefind.js', 'pagefind-ui.js', 'pagefind-ui.css', 'pagefind-entry.json']) {
+      expect(existsSync(join(dist, 'pagefind', file)), `dist/pagefind/${file}`).toBe(true)
+    }
+  })
+
+  it('the header script references the pagefind-ui loader (inlined or bundled)', () => {
+    const html = readFileSync(join(dist, 'index.html'), 'utf8')
+    const inlined = html.includes('/pagefind/pagefind-ui.js')
+    const bundled = readdirSync(join(dist, '_astro')).filter(f => f.endsWith('.js'))
+      .some(f => readFileSync(join(dist, '_astro', f), 'utf8').includes('/pagefind/pagefind-ui.js'))
+    expect(inlined || bundled, 'the SearchModal script must name /pagefind/pagefind-ui.js').toBe(true)
+  })
+})
