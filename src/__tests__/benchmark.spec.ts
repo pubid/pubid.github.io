@@ -34,12 +34,12 @@ describe('benchmark: dataset + manifest', () => {
     expect(existsSync(join(ROOT, 'public', 'benchmark', 'dataset', manifest.dataset))).toBe(true)
   })
 
-  it('row counts cover 53 flavors with parse and reject rows', () => {
-    expect(manifest.flavors).toBe(53)
+  it('row counts cover 57 flavors with parse and reject rows', () => {
+    expect(manifest.flavors).toBe(57)
     expect(manifest.rows.parse).toBeGreaterThan(140_000)
     expect(manifest.rows.reject).toBeGreaterThan(0)
     expect(manifest.rows.total).toBe(manifest.rows.parse + manifest.rows.reject)
-    expect(Object.keys(manifest.per_flavor)).toHaveLength(53)
+    expect(Object.keys(manifest.per_flavor)).toHaveLength(57)
   })
 
   it('debt rows are excluded and counted, never silently dropped', () => {
