@@ -3,7 +3,7 @@
   "submitter": "PubID (ts)",
   "engine": {
     "name": "@pubid/pubid",
-    "version": "0.1.113",
+    "version": "0.1.114",
     "language": "typescript",
     "url": "https://github.com/pubid/pubid-ts"
   },
@@ -21,17 +21,17 @@
     "parse_rows": 142813,
     "reject_rows": 541,
     "attempted": 143354,
-    "canonical_exact_match": 0.999342,
-    "component_f1": 0.999976,
+    "canonical_exact_match": 0.999979,
+    "component_f1": 1,
     "component_slots": {
-      "tp": 727963,
-      "fp": 5,
-      "fn": 30
+      "tp": 727993,
+      "fp": 0,
+      "fn": 0
     },
-    "urn_accuracy": 0.999965,
+    "urn_accuracy": 1,
     "urn_rows": 141957,
     "rejection_accuracy": 1,
-    "false_rejection_rate": 1.4e-05
+    "false_rejection_rate": 0
   },
   "per_flavor": {
     "aami": {
@@ -124,12 +124,12 @@
       "parse_rows": 318,
       "reject_rows": 4,
       "attempted": 322,
-      "canonical_exact_match": 0.751572,
-      "component_f1": 0.991453,
+      "canonical_exact_match": 1,
+      "component_f1": 1,
       "component_slots": {
-        "tp": 870,
+        "tp": 885,
         "fp": 0,
-        "fn": 15
+        "fn": 0
       },
       "urn_accuracy": 1,
       "urn_rows": 318,
@@ -243,17 +243,17 @@
       "parse_rows": 1746,
       "reject_rows": 49,
       "attempted": 1795,
-      "canonical_exact_match": 0.998855,
-      "component_f1": 0.999695,
+      "canonical_exact_match": 1,
+      "component_f1": 1,
       "component_slots": {
-        "tp": 6564,
+        "tp": 6568,
         "fp": 0,
-        "fn": 4
+        "fn": 0
       },
-      "urn_accuracy": 0.998855,
+      "urn_accuracy": 1,
       "urn_rows": 1746,
       "rejection_accuracy": 1,
-      "false_rejection_rate": 0.001145
+      "false_rejection_rate": 0
     },
     "bsi_pfs": {
       "rows": 937,
@@ -617,14 +617,14 @@
       "parse_rows": 15953,
       "reject_rows": 133,
       "attempted": 16086,
-      "canonical_exact_match": 0.999812,
-      "component_f1": 0.999958,
+      "canonical_exact_match": 1,
+      "component_f1": 1,
       "component_slots": {
-        "tp": 71332,
-        "fp": 3,
-        "fn": 3
+        "tp": 71335,
+        "fp": 0,
+        "fn": 0
       },
-      "urn_accuracy": 0.999812,
+      "urn_accuracy": 1,
       "urn_rows": 15953,
       "rejection_accuracy": 1,
       "false_rejection_rate": 0
@@ -889,12 +889,12 @@
       "parse_rows": 42,
       "reject_rows": 3,
       "attempted": 45,
-      "canonical_exact_match": 0.833333,
-      "component_f1": 0.973822,
+      "canonical_exact_match": 1,
+      "component_f1": 1,
       "component_slots": {
-        "tp": 186,
-        "fp": 2,
-        "fn": 8
+        "tp": 194,
+        "fp": 0,
+        "fn": 0
       },
       "urn_accuracy": 1,
       "urn_rows": 42,
@@ -1006,11 +1006,11 @@
   },
   "evaluator": "scripts/evaluate-benchmark.mjs",
   "throughput": {
-    "rows_per_second": 156,
+    "rows_per_second": 3349,
     "rows": 143354,
-    "seconds": 917.55,
-    "measured_with": "0.1.113 (npm)",
-    "measured_at": "2026-12-27",
-    "harness": "scripts/probe-ts-benchmark.mjs (in-process, Node; shared host under heavy load (load avg ~250), wall clock)"
+    "seconds": 42.831,
+    "measured_with": "0.1.114 (npm)",
+    "measured_at": "2026-12-28",
+    "harness": "scripts/probe-ts-benchmark.mjs (in-process, Node; shared host)"
   }
 }
