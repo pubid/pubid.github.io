@@ -13,7 +13,7 @@ the same task — the same dataset, the same script, the same bytes. The
 [identifier-parsing benchmark](/benchmark) publishes the pubid-testsuite
 corpus as a task dataset and ranks submitted engines on a
 [leaderboard](/benchmark/leaderboard). This post explains the dataset,
-the five metrics, and what the current standings say — and do not say.
+the metrics, and what the current standings say — and do not say.
 
 ## The task
 
@@ -35,23 +35,27 @@ under the flavor, including inputs valid under a *different* publisher:
 the flavor label is part of the task).
 
 The versioned dataset shipped with the site today is
-`pubid-benchmark-fc998f4.jsonl`:
+`pubid-benchmark-75414e6.jsonl`:
 
 | | |
 | --- | ---: |
-| corpus commit | `fc998f4` (pubid-testsuite) |
-| rows | 140,418 |
-| parse rows | 139,859 |
-| reject rows | 559 |
-| flavors | 52 |
-| SHA-256 | `de8df292…` |
+| corpus commit | `75414e6` (pubid-testsuite) |
+| rows | 143,354 |
+| parse rows | 142,813 |
+| reject rows | 541 |
+| flavors | 57 |
+| SHA-256 | `02a96eef…` |
 
 The manifest at [`/benchmark/dataset/manifest.json`](/benchmark/dataset/manifest.json)
-records the full commit, the hash and the per-flavor counts. The
-export reads only the corpus's committed payloads, so a re-run at the
-same corpus commit is byte-identical.
+records the full commit, the hash and the per-flavor counts, and it
+also says what the export left out: 2,181 debt fixtures (attested
+cases the reference engine cannot parse yet — roadmap, not negatives),
+14,651 normalization pairs, and 0 quarantined records. Excluded rows
+are counted in the manifest, never silently dropped. The export reads
+only the corpus's committed payloads, so a re-run at the same corpus
+commit is byte-identical.
 
-## The five metrics
+## The metrics
 
 All metrics are computed over the **whole dataset**: a row absent from
 a predictions file is *unattempted* and counts as a miss — a submission
@@ -74,6 +78,11 @@ cannot score by cherry-picking.
    fraction predicted as `reject`. It is reported because an
    all-reject engine maximizes rejection accuracy while scoring zero
    elsewhere.
+6. **Throughput** (informational) — rows per second from one measured
+   run of the engine's committed probe. It is not a scored metric: the
+   probes differ (Ruby and TypeScript run in-process, the Rust probe
+   spawns one CLI process per row), so compare it loosely. The scored
+   metrics are the ranking.
 
 The evaluator is the single implementation of the protocol:
 `scripts/evaluate-benchmark.mjs` in the site repository. It writes a
@@ -86,32 +95,43 @@ and the leaderboard page reads the committed scores at build time.
 
 ## The standings today
 
-Three reference engines are on the board; coverage is the fraction of
-dataset rows the submission attempted:
+Three reference engines and an independent baseline are on the board;
+coverage is the fraction of dataset rows the submission attempted:
 
 | engine | version | coverage | canonical EM | component F1 | URN | rejection |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
-| pubid (Ruby) | 2.0.65 | 140,418 / 140,418 | 99.9979% | 100% | 100% | 100% |
-| pubid (TypeScript) | 0.1.81 | 140,418 / 140,418 | 99.9979% | 100% | 100% | 100% |
-| pubid (Rust) | 0.1.0 @ `3d13723f` | 56,509 / 140,418 | 35.51% | 52.30% | 35.61% | 39.18% |
+| pubid (Ruby) | 2.0.102 | 143,354 / 143,354 | 99.9979% | 100% | 100% | 100% |
+| pubid (TypeScript) | 0.1.114 | 143,354 / 143,354 | 99.9979% | 100% | 100% | 100% |
+| pubid (Rust) | 0.1.2 @ `24e28987` | 139,593 / 143,354 | 93.75% | 97.09% | 92.34% | 99.08% |
+| naive echo baseline | 1.0.0 | 143,354 / 143,354 | 91.47% | 0% | 0% | 0% |
 
 What to read from that table and what not to:
 
 - **The Ruby and TypeScript engines are at parity on this dataset**:
   both answer every row, and 99.9979% of parse rows are exact — three
-  IEEE rows miss in both engines (16,367 IEEE parse rows at 99.9817%),
+  IEEE rows miss in both engines (16,363 IEEE parse rows at 99.9817%),
   while the component F1 is 100%: the identity is recovered, the
   canonical render differs in those rows.
-- **The Rust row is a coverage story, not an accuracy story.** Rust
-  attempts 56,509 of 140,418 rows (30 of the fleet's flavors are
-  ported); unattempted rows count as misses by protocol, so its
-  headline exact match is low. Read the per-flavor table on the
-  [leaderboard](/benchmark/leaderboard) for the flavors it does carry.
-- **The dataset is pinned** to corpus `fc998f4` (2026-12-08) while the
-  testsuite main is newer; the scores name releases from the same
-  round (Ruby 2.0.65, TS 0.1.81, Rust `3d13723f`). A refresh to the
-  current corpus — and a staleness gate so this is visible — is
-  tracked in [pubid.github.io#62](https://github.com/pubid/pubid.github.io/issues/62).
+- **The Rust row is catching up.** Rust attempts 139,593 of 143,354
+  rows: it parses almost the whole dataset, with component F1 at
+  97.09%, and the remaining gap is concentrated in a few flavors — the
+  per-flavor table on the [leaderboard](/benchmark/leaderboard) shows
+  ashrae, adobe and oiml unattempted and api and iec near 68%, which
+  is where the porting waves have not reached.
+- **The naive echo baseline is the floor.** It echoes each input as its
+  own canonical, emits no components and no URN, and never rejects, so
+  it scores 91.47% on canonical exact match and zero on everything
+  else. A submission that does not beat it is not doing the task.
+- **Throughput is informational.** The leaderboard prints rows per
+  second where a probe was timed (TypeScript 3,349 rows/s in-process,
+  Rust 72 rows/s through one CLI process per row, the naive baseline
+  17,090 rows/s); the probes are different harnesses, so read it
+  loosely — the scored metrics are the ranking.
+- **The dataset is current.** It is versioned by corpus commit
+  (`75414e6`), and the reference scores were re-probed at the releases
+  named above; a weekly staleness workflow compares the manifest's
+  corpus commit against the testsuite main branch and warns when the
+  corpus has moved on.
 
 ## Why publish a benchmark at all
 
