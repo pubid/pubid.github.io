@@ -3,7 +3,7 @@
   "submitter": "PubID (rust)",
   "engine": {
     "name": "pubid-rs",
-    "version": "0.1.2 @ 24e28987 (main)",
+    "version": "0.1.3 @ 6f1922f0 (main)",
     "language": "rust",
     "url": "https://github.com/pubid/pubid-rs"
   },
@@ -13,25 +13,25 @@
   },
   "evaluated": {
     "dataset_rows": 143354,
-    "attempted": 139593,
-    "unattempted": 3761
+    "attempted": 139598,
+    "unattempted": 3756
   },
   "metrics": {
     "rows": 143354,
     "parse_rows": 142813,
     "reject_rows": 541,
-    "attempted": 139593,
-    "canonical_exact_match": 0.937499,
-    "component_f1": 0.970883,
+    "attempted": 139598,
+    "canonical_exact_match": 0.973161,
+    "component_f1": 0.99179,
     "component_slots": {
-      "tp": 689670,
-      "fp": 3043,
-      "fn": 38323
+      "tp": 716141,
+      "fp": 4,
+      "fn": 11852
     },
-    "urn_accuracy": 0.92335,
+    "urn_accuracy": 0.972999,
     "urn_rows": 141957,
     "rejection_accuracy": 0.990758,
-    "false_rejection_rate": 0.03534
+    "false_rejection_rate": 0.000553
   },
   "per_flavor": {
     "aami": {
@@ -55,15 +55,15 @@
       "rows": 5,
       "parse_rows": 5,
       "reject_rows": 0,
-      "attempted": 0,
-      "canonical_exact_match": 0,
-      "component_f1": 0,
+      "attempted": 5,
+      "canonical_exact_match": 1,
+      "component_f1": 1,
       "component_slots": {
-        "tp": 0,
+        "tp": 10,
         "fp": 0,
-        "fn": 10
+        "fn": 0
       },
-      "urn_accuracy": 0,
+      "urn_accuracy": 1,
       "urn_rows": 5,
       "rejection_accuracy": null,
       "false_rejection_rate": 0
@@ -124,14 +124,14 @@
       "parse_rows": 318,
       "reject_rows": 4,
       "attempted": 322,
-      "canonical_exact_match": 0.679245,
-      "component_f1": 0.96132,
+      "canonical_exact_match": 1,
+      "component_f1": 1,
       "component_slots": {
-        "tp": 845,
-        "fp": 28,
-        "fn": 40
+        "tp": 885,
+        "fp": 0,
+        "fn": 0
       },
-      "urn_accuracy": 0.921384,
+      "urn_accuracy": 1,
       "urn_rows": 318,
       "rejection_accuracy": 1,
       "false_rejection_rate": 0
@@ -192,14 +192,14 @@
       "parse_rows": 1201,
       "reject_rows": 3,
       "attempted": 1204,
-      "canonical_exact_match": 0.993339,
-      "component_f1": 0.998072,
+      "canonical_exact_match": 1,
+      "component_f1": 1,
       "component_slots": {
-        "tp": 5176,
-        "fp": 9,
-        "fn": 11
+        "tp": 5187,
+        "fp": 0,
+        "fn": 0
       },
-      "urn_accuracy": 0.992506,
+      "urn_accuracy": 1,
       "urn_rows": 1201,
       "rejection_accuracy": 1,
       "false_rejection_rate": 0
@@ -243,17 +243,17 @@
       "parse_rows": 1746,
       "reject_rows": 49,
       "attempted": 1795,
-      "canonical_exact_match": 0.998855,
-      "component_f1": 0.995751,
+      "canonical_exact_match": 1,
+      "component_f1": 1,
       "component_slots": {
-        "tp": 6562,
-        "fp": 50,
-        "fn": 6
+        "tp": 6568,
+        "fp": 0,
+        "fn": 0
       },
-      "urn_accuracy": 0.989118,
+      "urn_accuracy": 1,
       "urn_rows": 1746,
       "rejection_accuracy": 1,
-      "false_rejection_rate": 0.001145
+      "false_rejection_rate": 0
     },
     "bsi_pfs": {
       "rows": 937,
@@ -380,11 +380,11 @@
       "reject_rows": 80,
       "attempted": 982,
       "canonical_exact_match": 1,
-      "component_f1": 0.996777,
+      "component_f1": 1,
       "component_slots": {
-        "tp": 3711,
-        "fp": 18,
-        "fn": 6
+        "tp": 3717,
+        "fp": 0,
+        "fn": 0
       },
       "urn_accuracy": 1,
       "urn_rows": 247,
@@ -499,10 +499,10 @@
       "reject_rows": 7,
       "attempted": 42,
       "canonical_exact_match": 1,
-      "component_f1": 0.955357,
+      "component_f1": 1,
       "component_slots": {
         "tp": 107,
-        "fp": 10,
+        "fp": 0,
         "fn": 0
       },
       "urn_accuracy": 1,
@@ -601,11 +601,11 @@
       "reject_rows": 9,
       "attempted": 136,
       "canonical_exact_match": 1,
-      "component_f1": 0.998878,
+      "component_f1": 1,
       "component_slots": {
-        "tp": 890,
-        "fp": 1,
-        "fn": 1
+        "tp": 891,
+        "fp": 0,
+        "fn": 0
       },
       "urn_accuracy": 1,
       "urn_rows": 127,
@@ -617,31 +617,31 @@
       "parse_rows": 15953,
       "reject_rows": 133,
       "attempted": 16086,
-      "canonical_exact_match": 0.68357,
-      "component_f1": 0.780511,
+      "canonical_exact_match": 0.99486,
+      "component_f1": 0.997245,
       "component_slots": {
-        "tp": 45791,
-        "fp": 210,
-        "fn": 25544
+        "tp": 70947,
+        "fp": 4,
+        "fn": 388
       },
-      "urn_accuracy": 0.68357,
+      "urn_accuracy": 0.99486,
       "urn_rows": 15953,
       "rejection_accuracy": 1,
-      "false_rejection_rate": 0.316241
+      "false_rejection_rate": 0.004952
     },
     "ieee": {
       "rows": 16422,
       "parse_rows": 16363,
       "reject_rows": 59,
       "attempted": 16422,
-      "canonical_exact_match": 0.999817,
-      "component_f1": 0.982453,
+      "canonical_exact_match": 1,
+      "component_f1": 1,
       "component_slots": {
-        "tp": 103693,
-        "fp": 2551,
-        "fn": 1153
+        "tp": 104846,
+        "fp": 0,
+        "fn": 0
       },
-      "urn_accuracy": 0.878445,
+      "urn_accuracy": 1,
       "urn_rows": 16363,
       "rejection_accuracy": 1,
       "false_rejection_rate": 0
@@ -703,13 +703,13 @@
       "reject_rows": 3,
       "attempted": 7861,
       "canonical_exact_match": 1,
-      "component_f1": 0.999782,
+      "component_f1": 1,
       "component_slots": {
-        "tp": 27572,
-        "fp": 11,
-        "fn": 1
+        "tp": 27573,
+        "fp": 0,
+        "fn": 0
       },
-      "urn_accuracy": 0.998982,
+      "urn_accuracy": 1,
       "urn_rows": 7858,
       "rejection_accuracy": 1,
       "false_rejection_rate": 0
@@ -788,13 +788,13 @@
       "reject_rows": 0,
       "attempted": 22259,
       "canonical_exact_match": 1,
-      "component_f1": 0.998758,
+      "component_f1": 1,
       "component_slots": {
-        "tp": 94517,
-        "fp": 155,
-        "fn": 80
+        "tp": 94597,
+        "fp": 0,
+        "fn": 0
       },
-      "urn_accuracy": 0.998787,
+      "urn_accuracy": 1,
       "urn_rows": 22259,
       "rejection_accuracy": null,
       "false_rejection_rate": 0
@@ -889,12 +889,12 @@
       "parse_rows": 42,
       "reject_rows": 3,
       "attempted": 45,
-      "canonical_exact_match": 0.833333,
-      "component_f1": 0.981627,
+      "canonical_exact_match": 1,
+      "component_f1": 1,
       "component_slots": {
-        "tp": 187,
+        "tp": 194,
         "fp": 0,
-        "fn": 7
+        "fn": 0
       },
       "urn_accuracy": 1,
       "urn_rows": 42,
@@ -1006,11 +1006,11 @@
   },
   "evaluator": "scripts/evaluate-benchmark.mjs",
   "throughput": {
-    "rows_per_second": 72,
-    "rows": 139593,
-    "seconds": 1942.291,
-    "measured_with": "0.1.2 @ 24e28987 (main)",
-    "measured_at": "2026-12-27",
-    "harness": "scripts/probe-rust-benchmark.mjs (one CLI process per attempted row, concurrency 8; shared host under heavy load (load avg ~250), wall clock)"
+    "rows_per_second": 307,
+    "rows": 139598,
+    "seconds": 454.643,
+    "measured_with": "0.1.3 @ 6f1922f0 (main)",
+    "measured_at": "2026-12-28",
+    "harness": "scripts/probe-rust-benchmark.mjs (one CLI process per attempted row, concurrency 8; shared host)"
   }
 }
