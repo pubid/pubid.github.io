@@ -27,10 +27,14 @@ cargo install pubid            # the pubid CLI (the default `cli` feature)
 cargo install pubid --features mcp   # adds the pubid-mcp server
 ```
 
-30 of the fleet's flavors are ported today — from `doi` and `ietf` and
-`w3c` through `etsi` (24,718 corpus rows), `jis`, `iho`, `iala`, `iec`,
-up to the newest, `nema`. The [implementations
-matrix](/implementations) shows the ported column per flavor.
+The [implementations matrix](/implementations) pins the Rust registry
+at 30 flavors (crate 0.1.0): from `doi` and `ietf` and `w3c` through
+`etsi` (24,718 corpus rows), `jis`, `iho`, `iala` and `iec` up to the
+newest, `nema`, and the matrix's column shows the ported flavors
+flavor by flavor. The crate moves faster than the pin: by the 0.1.2
+benchmark round it attempts 54 of the dataset's 57 flavors (139,593 of
+143,354 rows). `implemented_flavors()` returns the ported names — the
+same list `pubid flavors` prints.
 
 ## The CLI
 
@@ -50,6 +54,20 @@ The exit codes mirror the engine's verdict classes: `0` parse_ok,
 `--flavor`), `3` artifact (an envelope failed to load or verify), `4`
 unmapped (parsed, but the resolver table carries no attested mapping).
 The CLI's `--json` shapes are the contract every other surface speaks.
+
+Without `--flavor`, detection picks the flavor: the grammars decide
+acceptance, and the leading-token rule orders the hits — a flavor
+whose grammar anchors on the input's designator (`RFC` → ietf,
+`XEP` → xsf, `ISBN` → isbn) outranks incidental generic parses, while
+`detect` still lists every accepting flavor honestly. An input several
+flavors genuinely own (the IHO/WMO shared S-numbers, say) needs
+`--flavor`. A parse resolves the input to its canonical identity: the
+typed hash and the URN are those of the canonical render re-parsed
+through the same flavor, so every spelling of one document yields one
+typed record and one URN. The grammar artifacts are bundled — the
+binary embeds the same checksummed envelopes the library and the wasm
+target load, verifies each one's sha256 at first use, and consults no
+external artifact path at runtime.
 
 ## The resolver HTTP service
 
@@ -78,9 +96,15 @@ The endpoints are `GET /{identifier}` (the full document), `/parse/`,
 `/resolve/`, `/chain/`, `/flavors`, `/openapi.json` and `/health`.
 Unparseable identifiers are structured 400s carrying the integer
 failure `position`; a flavor whose URL cannot be attested answers a
-structured 404 `unmapped` — the table never invents a link. 13
-publisher-URL entries are attested today. The full contract is on [the
-resolver page](/library/resolver).
+structured 404 `unmapped` — the table never invents a link. The table
+is data-driven and versioned (`crates/pubid-core/data/resolver.json`):
+24 attested publisher-URL entries over 14 flavors today, from `doi`
+and `ietf` through `jis`, `etsi`, `iala` and `isbn`. Every entry
+cites its source, and the test suite re-parses each entry's example
+and re-asserts the attested URL, so an entry whose pattern has drifted
+fails the build. An entry may also carry a `when` clause — hash slot
+values the identifier must hold for the entry to match. The full
+contract is on [the resolver page](/library/resolver).
 
 ## The MCP server
 
@@ -98,8 +122,12 @@ Every one returns the CLI `--json` shape as `structuredContent`; a
 rejected input is a tool-level error carrying a stable `error_class`
 (`parse`, `invalid`, `unknown_flavor`, `ambiguous`, `artifact`,
 `unmapped`, `not_urn`, `scheme_mismatch`) and, where the grammar names
-one, the `position` `{offset, line, column}`. The full tool reference
-is on [the MCP server page](/library/mcp).
+one, the `position` `{offset, line, column}`. Without a `flavor`
+argument, detection picks the flavor, and an input several ported
+flavors genuinely accept is an `ambiguous` error naming the
+candidates. `pubid_chain` answers an empty chain for an input with no
+attested edges — an answer, not a failure. The full tool reference is
+on [the MCP server page](/library/mcp).
 
 ## The wasm build
 
@@ -107,14 +135,26 @@ The playground on this site parses in the browser, with no server: the
 wasm bundle is compiled from the same crate (crates/pubid-wasm) and
 carries the same checksum-verified artifacts. `pubid_parse`,
 `pubid_try_parse`, `pubid_detect`, `pubid_flavors`, `pubid_examples`,
-`pubid_artifacts` — the JS surface mirrors the Rust API.
+`pubid_artifacts` — the JS surface mirrors the Rust API. The artifacts
+are bundled, not fetched, so the playground stays a fully
+client-side, zero-round-trip parse; `pubid_try_parse` returns a
+`{ok, result?, error?, code?}` verdict and never throws, and the
+corpus fixtures stay out of the bundle. The parse report carries the
+typed tree — the canonical `_type`-tagged attribute hash — the
+canonical human form and the URN with its namespace class (`urn` for
+the RFC 8141 forms, `mrn` for the `urn:mrn:` guidance forms of IHO,
+IALA and WMO), all three of the resolved identity rather than of the
+raw input.
 
 ## What is next
 
-The gap is parity: 30 of the fleet's flavors are ported and the
-benchmark has Rust attempting 56,509 of 140,418 dataset rows (see [the
+The gap is parity, and it is closing: the implementations matrix pins
+the Rust registry at 30 flavors (0.1.0), and the 0.1.2 benchmark round
+attempts 54 of the 57 dataset flavors — 139,593 of 143,354 rows at
+93.75% canonical exact match and 97.09% component F1 (see [the
 benchmark post](/blog/2026-12-21-identifier-parsing-benchmark)). The
-grammar artifacts for the rest exist — the porting waves continue.
+unattempted flavors are `ashrae`, `adobe` and `oiml`, and `api` and
+`iec` sit near 68% — the porting waves continue.
 
 ## Read on
 
