@@ -3,37 +3,54 @@
   "submitter": "PubID (ts)",
   "engine": {
     "name": "@pubid/pubid",
-    "version": "0.1.111",
+    "version": "0.1.113",
     "language": "typescript",
     "url": "https://github.com/pubid/pubid-ts"
   },
   "dataset": {
-    "file": "pubid-benchmark-c7124a7.jsonl",
-    "sha256": "1a709781834b1dcdd4dcfe5755bba49e8920e54413cf4a8fbc055e6ca1a5b8b9"
+    "file": "pubid-benchmark-75414e6.jsonl",
+    "sha256": "02a96eef3097135b395d46757933318c96c329cefa44f20010c567bf61ba0b09"
   },
   "evaluated": {
-    "dataset_rows": 142017,
-    "attempted": 142017,
+    "dataset_rows": 143354,
+    "attempted": 143354,
     "unattempted": 0
   },
   "metrics": {
-    "rows": 142017,
-    "parse_rows": 141506,
-    "reject_rows": 511,
-    "attempted": 142017,
-    "canonical_exact_match": 0.999979,
-    "component_f1": 1,
+    "rows": 143354,
+    "parse_rows": 142813,
+    "reject_rows": 541,
+    "attempted": 143354,
+    "canonical_exact_match": 0.999342,
+    "component_f1": 0.999976,
     "component_slots": {
-      "tp": 722578,
-      "fp": 0,
-      "fn": 0
+      "tp": 727963,
+      "fp": 5,
+      "fn": 30
     },
-    "urn_accuracy": 1,
-    "urn_rows": 140652,
+    "urn_accuracy": 0.999965,
+    "urn_rows": 141957,
     "rejection_accuracy": 1,
-    "false_rejection_rate": 0
+    "false_rejection_rate": 1.4e-05
   },
   "per_flavor": {
+    "aami": {
+      "rows": 106,
+      "parse_rows": 96,
+      "reject_rows": 10,
+      "attempted": 106,
+      "canonical_exact_match": 1,
+      "component_f1": 1,
+      "component_slots": {
+        "tp": 537,
+        "fp": 0,
+        "fn": 0
+      },
+      "urn_accuracy": 1,
+      "urn_rows": 96,
+      "rejection_accuracy": 1,
+      "false_rejection_rate": 0
+    },
     "adobe": {
       "rows": 5,
       "parse_rows": 5,
@@ -51,20 +68,37 @@
       "rejection_accuracy": null,
       "false_rejection_rate": 0
     },
-    "amca": {
-      "rows": 53,
-      "parse_rows": 49,
-      "reject_rows": 4,
-      "attempted": 53,
+    "aia": {
+      "rows": 274,
+      "parse_rows": 274,
+      "reject_rows": 0,
+      "attempted": 274,
       "canonical_exact_match": 1,
       "component_f1": 1,
       "component_slots": {
-        "tp": 199,
+        "tp": 885,
         "fp": 0,
         "fn": 0
       },
       "urn_accuracy": 1,
-      "urn_rows": 49,
+      "urn_rows": 274,
+      "rejection_accuracy": null,
+      "false_rejection_rate": 0
+    },
+    "amca": {
+      "rows": 60,
+      "parse_rows": 55,
+      "reject_rows": 5,
+      "attempted": 60,
+      "canonical_exact_match": 1,
+      "component_f1": 1,
+      "component_slots": {
+        "tp": 217,
+        "fp": 0,
+        "fn": 0
+      },
+      "urn_accuracy": 1,
+      "urn_rows": 55,
       "rejection_accuracy": 1,
       "false_rejection_rate": 0
     },
@@ -86,20 +120,20 @@
       "false_rejection_rate": 0
     },
     "api": {
-      "rows": 196,
-      "parse_rows": 196,
-      "reject_rows": 0,
-      "attempted": 196,
-      "canonical_exact_match": 1,
-      "component_f1": 1,
+      "rows": 322,
+      "parse_rows": 318,
+      "reject_rows": 4,
+      "attempted": 322,
+      "canonical_exact_match": 0.751572,
+      "component_f1": 0.991453,
       "component_slots": {
-        "tp": 444,
+        "tp": 870,
         "fp": 0,
-        "fn": 0
+        "fn": 15
       },
       "urn_accuracy": 1,
-      "urn_rows": 196,
-      "rejection_accuracy": null,
+      "urn_rows": 318,
+      "rejection_accuracy": 1,
       "false_rejection_rate": 0
     },
     "arxiv": {
@@ -117,6 +151,23 @@
       "urn_accuracy": 1,
       "urn_rows": 21,
       "rejection_accuracy": 1,
+      "false_rejection_rate": 0
+    },
+    "asd_stan": {
+      "rows": 142,
+      "parse_rows": 142,
+      "reject_rows": 0,
+      "attempted": 142,
+      "canonical_exact_match": 1,
+      "component_f1": 1,
+      "component_slots": {
+        "tp": 451,
+        "fp": 0,
+        "fn": 0
+      },
+      "urn_accuracy": 1,
+      "urn_rows": 142,
+      "rejection_accuracy": null,
       "false_rejection_rate": 0
     },
     "ashrae": {
@@ -137,37 +188,37 @@
       "false_rejection_rate": 0
     },
     "asme": {
-      "rows": 775,
-      "parse_rows": 775,
-      "reject_rows": 0,
-      "attempted": 775,
+      "rows": 1204,
+      "parse_rows": 1201,
+      "reject_rows": 3,
+      "attempted": 1204,
       "canonical_exact_match": 1,
       "component_f1": 1,
       "component_slots": {
-        "tp": 3164,
+        "tp": 5187,
         "fp": 0,
         "fn": 0
       },
       "urn_accuracy": 1,
-      "urn_rows": 775,
-      "rejection_accuracy": null,
+      "urn_rows": 1201,
+      "rejection_accuracy": 1,
       "false_rejection_rate": 0
     },
     "astm": {
-      "rows": 260,
-      "parse_rows": 260,
-      "reject_rows": 0,
-      "attempted": 260,
+      "rows": 402,
+      "parse_rows": 398,
+      "reject_rows": 4,
+      "attempted": 402,
       "canonical_exact_match": 1,
       "component_f1": 1,
       "component_slots": {
-        "tp": 924,
+        "tp": 1608,
         "fp": 0,
         "fn": 0
       },
       "urn_accuracy": 1,
-      "urn_rows": 260,
-      "rejection_accuracy": null,
+      "urn_rows": 398,
+      "rejection_accuracy": 1,
       "false_rejection_rate": 0
     },
     "bipm": {
@@ -188,36 +239,36 @@
       "false_rejection_rate": 0
     },
     "bsi": {
-      "rows": 1750,
-      "parse_rows": 1702,
-      "reject_rows": 48,
-      "attempted": 1750,
-      "canonical_exact_match": 1,
-      "component_f1": 1,
+      "rows": 1795,
+      "parse_rows": 1746,
+      "reject_rows": 49,
+      "attempted": 1795,
+      "canonical_exact_match": 0.998855,
+      "component_f1": 0.999695,
       "component_slots": {
-        "tp": 6418,
+        "tp": 6564,
         "fp": 0,
-        "fn": 0
+        "fn": 4
       },
-      "urn_accuracy": 1,
-      "urn_rows": 1702,
+      "urn_accuracy": 0.998855,
+      "urn_rows": 1746,
       "rejection_accuracy": 1,
-      "false_rejection_rate": 0
+      "false_rejection_rate": 0.001145
     },
     "bsi_pfs": {
-      "rows": 929,
-      "parse_rows": 881,
-      "reject_rows": 48,
-      "attempted": 929,
+      "rows": 937,
+      "parse_rows": 888,
+      "reject_rows": 49,
+      "attempted": 937,
       "canonical_exact_match": 1,
       "component_f1": 1,
       "component_slots": {
-        "tp": 3070,
+        "tp": 3084,
         "fp": 0,
         "fn": 0
       },
       "urn_accuracy": 1,
-      "urn_rows": 881,
+      "urn_rows": 888,
       "rejection_accuracy": 1,
       "false_rejection_rate": 0
     },
@@ -324,19 +375,19 @@
       "false_rejection_rate": 0
     },
     "csa": {
-      "rows": 978,
-      "parse_rows": 898,
+      "rows": 982,
+      "parse_rows": 902,
       "reject_rows": 80,
-      "attempted": 978,
+      "attempted": 982,
       "canonical_exact_match": 1,
       "component_f1": 1,
       "component_slots": {
-        "tp": 3699,
+        "tp": 3717,
         "fp": 0,
         "fn": 0
       },
       "urn_accuracy": 1,
-      "urn_rows": 245,
+      "urn_rows": 247,
       "rejection_accuracy": 1,
       "false_rejection_rate": 0
     },
@@ -562,19 +613,19 @@
       "false_rejection_rate": 0
     },
     "iec": {
-      "rows": 16077,
-      "parse_rows": 15946,
-      "reject_rows": 131,
-      "attempted": 16077,
-      "canonical_exact_match": 1,
-      "component_f1": 1,
+      "rows": 16086,
+      "parse_rows": 15953,
+      "reject_rows": 133,
+      "attempted": 16086,
+      "canonical_exact_match": 0.999812,
+      "component_f1": 0.999958,
       "component_slots": {
-        "tp": 71311,
-        "fp": 0,
-        "fn": 0
+        "tp": 71332,
+        "fp": 3,
+        "fn": 3
       },
-      "urn_accuracy": 1,
-      "urn_rows": 15946,
+      "urn_accuracy": 0.999812,
+      "urn_rows": 15953,
       "rejection_accuracy": 1,
       "false_rejection_rate": 0
     },
@@ -834,19 +885,19 @@
       "false_rejection_rate": 0
     },
     "sae": {
-      "rows": 18,
-      "parse_rows": 15,
+      "rows": 45,
+      "parse_rows": 42,
       "reject_rows": 3,
-      "attempted": 18,
-      "canonical_exact_match": 1,
-      "component_f1": 1,
+      "attempted": 45,
+      "canonical_exact_match": 0.833333,
+      "component_f1": 0.973822,
       "component_slots": {
-        "tp": 60,
-        "fp": 0,
-        "fn": 0
+        "tp": 186,
+        "fp": 2,
+        "fn": 8
       },
       "urn_accuracy": 1,
-      "urn_rows": 15,
+      "urn_rows": 42,
       "rejection_accuracy": 1,
       "false_rejection_rate": 0
     },
@@ -865,6 +916,23 @@
       "urn_accuracy": 1,
       "urn_rows": 32,
       "rejection_accuracy": null,
+      "false_rejection_rate": 0
+    },
+    "ul": {
+      "rows": 18,
+      "parse_rows": 14,
+      "reject_rows": 4,
+      "attempted": 18,
+      "canonical_exact_match": 1,
+      "component_f1": 1,
+      "component_slots": {
+        "tp": 36,
+        "fp": 0,
+        "fn": 0
+      },
+      "urn_accuracy": 1,
+      "urn_rows": 14,
+      "rejection_accuracy": 1,
       "false_rejection_rate": 0
     },
     "un": {
@@ -938,11 +1006,11 @@
   },
   "evaluator": "scripts/evaluate-benchmark.mjs",
   "throughput": {
-    "rows_per_second": 4419,
-    "rows": 142017,
-    "seconds": 32.141,
-    "measured_with": "0.1.111 (npm)",
-    "measured_at": "2026-12-26",
-    "harness": "scripts/probe-ts-benchmark.mjs (in-process, Node)"
+    "rows_per_second": 156,
+    "rows": 143354,
+    "seconds": 917.55,
+    "measured_with": "0.1.113 (npm)",
+    "measured_at": "2026-12-27",
+    "harness": "scripts/probe-ts-benchmark.mjs (in-process, Node; shared host under heavy load (load avg ~250), wall clock)"
   }
 }

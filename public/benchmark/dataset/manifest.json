@@ -1,62 +1,74 @@
 {
   "schema": "pubid-benchmark/manifest@1",
-  "dataset": "pubid-benchmark-c7124a7.jsonl",
+  "dataset": "pubid-benchmark-75414e6.jsonl",
   "corpus": {
     "repo": "pubid/pubid-testsuite",
     "ref": "origin/main",
-    "commit": "c7124a71ff5e8b8ec999adec946b6f565e8092d8"
+    "commit": "75414e6a523129c0575d52148a5089172e85df25"
   },
-  "sha256": "1a709781834b1dcdd4dcfe5755bba49e8920e54413cf4a8fbc055e6ca1a5b8b9",
+  "sha256": "02a96eef3097135b395d46757933318c96c329cefa44f20010c567bf61ba0b09",
   "rows": {
-    "total": 142017,
-    "parse": 141506,
-    "reject": 511
+    "total": 143354,
+    "parse": 142813,
+    "reject": 541
   },
-  "flavors": 53,
+  "flavors": 57,
   "per_flavor": {
+    "aami": {
+      "parse": 96,
+      "reject": 10
+    },
     "adobe": {
       "parse": 5,
       "reject": 0
     },
+    "aia": {
+      "parse": 274,
+      "reject": 0
+    },
     "amca": {
-      "parse": 49,
-      "reject": 4
+      "parse": 55,
+      "reject": 5
     },
     "ansi": {
       "parse": 196,
       "reject": 0
     },
     "api": {
-      "parse": 196,
-      "reject": 0
+      "parse": 318,
+      "reject": 4
     },
     "arxiv": {
       "parse": 21,
       "reject": 15
+    },
+    "asd_stan": {
+      "parse": 142,
+      "reject": 0
     },
     "ashrae": {
       "parse": 3657,
       "reject": 0
     },
     "asme": {
-      "parse": 775,
-      "reject": 0
+      "parse": 1201,
+      "reject": 3
     },
     "astm": {
-      "parse": 260,
-      "reject": 0
+      "parse": 398,
+      "reject": 4
     },
     "bipm": {
       "parse": 112,
       "reject": 5
     },
     "bsi": {
-      "parse": 1702,
-      "reject": 48
+      "parse": 1746,
+      "reject": 49
     },
     "bsi_pfs": {
-      "parse": 881,
-      "reject": 48
+      "parse": 888,
+      "reject": 49
     },
     "calconnect": {
       "parse": 189,
@@ -83,7 +95,7 @@
       "reject": 0
     },
     "csa": {
-      "parse": 898,
+      "parse": 902,
       "reject": 80
     },
     "doi": {
@@ -139,8 +151,8 @@
       "reject": 9
     },
     "iec": {
-      "parse": 15946,
-      "reject": 131
+      "parse": 15953,
+      "reject": 133
     },
     "ieee": {
       "parse": 16363,
@@ -203,12 +215,16 @@
       "reject": 0
     },
     "sae": {
-      "parse": 15,
+      "parse": 42,
       "reject": 3
     },
     "tgpp": {
       "parse": 32,
       "reject": 0
+    },
+    "ul": {
+      "parse": 14,
+      "reject": 4
     },
     "un": {
       "parse": 5,
@@ -228,8 +244,8 @@
     }
   },
   "excluded": {
-    "debt": 2114,
-    "normalization_pairs": 14239,
+    "debt": 2181,
+    "normalization_pairs": 14651,
     "quarantined": 0
   }
 }
