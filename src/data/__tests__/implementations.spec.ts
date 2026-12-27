@@ -1,9 +1,24 @@
 import { describe, it, expect } from 'vitest'
-import { ENGINES, MATRIX, COUNTS, FLAVORS } from '~/data/implementations'
+import { ENGINES, MATRIX, COVERAGE, COUNTS, FLAVORS } from '~/data/implementations'
 
 // The implementations matrix is derived data (issue #70): each engine's
-// flavor list is read from its registry at the pinned commit in ENGINES.
-// These invariants keep the derivation honest.
+// flavor list is a hand-read snapshot of that engine's own registry, taken at
+// the commit recorded in ENGINES. Those registries live in the engine
+// repositories (`lib/pubid/<flavor>/`, `src/flavors/<flavor>/`,
+// `crates/pubid-core/src/conformance.rs`, `data/parg/<flavor>.json`) — the site
+// reads none of them at build time, so there is no independent source in this
+// repository to check the snapshot against.
+//
+// These invariants therefore check the *derivation*, not the snapshot. An
+// earlier version restated the counts and the gap flavors here as literals,
+// which re-pinned the same numbers in a second place: every legitimate re-pin
+// (the workflow the data file's header documents — re-read the registry, move
+// the pin, update the list) turned the suite red without catching a single
+// wrong cell. The snapshot is reviewed in the re-pin PR; this file keeps the
+// shapes derived from it honest.
+
+const ALL_KEYS = ['ruby', 'ts', 'rust', 'grammar'] as const
+const ENGINE_KEYS = ['ruby', 'ts', 'rust'] as const
 
 describe('implementations matrix data', () => {
   it('has one engine pin per column', () => {
@@ -15,6 +30,17 @@ describe('implementations matrix data', () => {
     }
   })
 
+  it('the grammar pin is the gem commit the Ruby registry was read at', () => {
+    // Both columns come from one read of the gem: `lib/pubid/<flavor>/` for
+    // the registry, `data/parg/<flavor>.json` for the baked artifacts. A
+    // re-pin that moves one and not the other is incoherent provenance.
+    const ruby = ENGINES.find(e => e.key === 'ruby')!
+    const grammar = ENGINES.find(e => e.key === 'grammar')!
+    expect(grammar.repo).toBe(ruby.repo)
+    expect(grammar.ref).toBe(ruby.ref)
+    expect(grammar.version).toBe(ruby.version)
+  })
+
   it('rows are the sorted union of every engine list', () => {
     const sorted = [...FLAVORS].sort((a, b) => a.localeCompare(b))
     expect(FLAVORS).toEqual(sorted)
@@ -23,10 +49,22 @@ describe('implementations matrix data', () => {
     expect(MATRIX.every(r => r.ruby || r.ts || r.rust || r.grammar)).toBe(true)
   })
 
-  it('engine counts match the documented pins (2026-12-25)', () => {
-    // ruby 55 (pubid 2.0.95), ts 52, rust 30, grammar 58; 58 flavors in all.
-    expect(COUNTS).toEqual({ ruby: 55, ts: 52, rust: 30, grammar: 58 })
-    expect(FLAVORS).toHaveLength(58)
+  it('counts, coverage sets and matrix columns are one story', () => {
+    // COUNTS is the list lengths, COVERAGE the sets, MATRIX the cells. All
+    // three are derived from the same lists, so they must agree — this is
+    // what catches a list edited without its derived shapes following.
+    for (const key of ALL_KEYS) {
+      expect(COUNTS[key], key).toBe(COVERAGE[key].size)
+      expect(COUNTS[key], key).toBe(MATRIX.filter(row => row[key]).length)
+      expect(COUNTS[key], key).toBeGreaterThan(0)
+    }
+    const union = new Set<string>(ALL_KEYS.flatMap(key => [...COVERAGE[key]]))
+    expect(FLAVORS).toEqual([...union].sort((a, b) => a.localeCompare(b)))
+    // The engines proper are the three implementations; grammar is the
+    // substrate they load, and it is the widest column by construction.
+    for (const key of ENGINE_KEYS) {
+      expect(COUNTS[key], key).toBeLessThanOrEqual(COUNTS.grammar)
+    }
   })
 
   it('every engine is a subset of the grammar artifacts', () => {
@@ -37,22 +75,16 @@ describe('implementations matrix data', () => {
     }
   })
 
-  it('the named coverage gaps are facts of the data, not prose drift', () => {
-    // Ruby leads on adobe, bsh, niso; ire/nesc are Rust-only; aiee is
-    // grammar-only.
-    for (const flavor of ['adobe', 'bsh', 'niso']) {
-      const row = MATRIX.find(r => r.flavor === flavor)!
-      expect(row.ruby, flavor).toBe(true)
-      expect(row.ts, flavor).toBe(false)
-      expect(row.rust, flavor).toBe(false)
-    }
-    for (const flavor of ['ire', 'nesc']) {
-      const row = MATRIX.find(r => r.flavor === flavor)!
-      expect(row.rust, flavor).toBe(true)
-      expect(row.ruby, flavor).toBe(false)
-    }
-    const aiee = MATRIX.find(r => r.flavor === 'aiee')!
-    expect(aiee.grammar).toBe(true)
-    expect(aiee.ruby || aiee.ts || aiee.rust).toBe(false)
+  it('the gem-only flavor the page names is a fact of the data', () => {
+    // src/pages/implementations.astro states that the `bsh` artifact is
+    // gem-vendored only so far. In matrix terms that is: carried by the gem's
+    // registry and its baked artifacts, by no other engine. This one is pinned
+    // rather than derived because the rendered prose asserts it — when `bsh`
+    // is ported to another engine, the sentence and this test change together.
+    const bsh = MATRIX.find(r => r.flavor === 'bsh')!
+    expect(bsh.ruby).toBe(true)
+    expect(bsh.grammar).toBe(true)
+    expect(bsh.ts).toBe(false)
+    expect(bsh.rust).toBe(false)
   })
 })
