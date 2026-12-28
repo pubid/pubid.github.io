@@ -93,7 +93,7 @@ Over `parse` rows: the fraction predicted as `reject`. It is reported because a 
 
 ### 6. Throughput (informational)
 
-Not a scored metric: rows per second the engine's committed probe processed the dataset at, from one measured run. A score file may carry it as an optional `throughput` object — `{ rows_per_second, rows, seconds, measured_with, measured_at, harness }` — and the leaderboard shows it as a column where present (`—` where not measured). Throughput is machine- and harness-dependent (the probes differ: Ruby and TypeScript run in-process, the Rust probe spawns one CLI process per row), so compare it loosely; the scored metrics above are the ranking.
+Not a scored metric: rows per second the engine's committed probe processed the dataset at, from one measured run. A score file may carry it as an optional `throughput` object — `{ rows_per_second, rows, seconds, measured_with, measured_at, harness }` — and the leaderboard shows it as a column where present (`—` where not measured). Throughput is machine- and harness-dependent (all three probes run the engine in-process: Ruby and TypeScript in their runtimes, the Rust probe over the CLI's `batch` stdin lane — one process for the whole dataset; the earlier Rust probe spawned one CLI process per row, which measured process startup rather than parsing), so compare it loosely; the scored metrics above are the ranking.
 
 ## The evaluator
 
