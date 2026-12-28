@@ -73,14 +73,10 @@ describe('integration: no corrupted YAML frontmatter', () => {
 })
 
 describe('integration: VitePress site removed', () => {
-  // The Astro migration is complete: VitePress files have been moved to
-  // _archive-vitepress/. The root is the Astro site now.
+  // The Astro migration is complete: the VitePress archive tree is gone
+  // (site#67). The root is the Astro site now.
   it('no .vitepress/ directory at root', () => {
     expect(existsSync(join(ROOT, '.vitepress'))).toBe(false)
-  })
-
-  it('VitePress files archived under _archive-vitepress/', () => {
-    expect(existsSync(join(ROOT, '_archive-vitepress', '.vitepress'))).toBe(true)
   })
 
   it('Astro is the root site (astro.config.mjs at root)', () => {
