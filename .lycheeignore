@@ -36,9 +36,6 @@
 # lychee run); the link is valid for real browsers.
 ^https://www\.bsh\.de/?$
 
-# Local-asset patterns from VitePress era (not used by Astro, but harmless).
-assets
-javascript:.*
 .*@.*example.com
 (ht|f)tps?://.*\.?example\.(com|org).*
 ^https://www\.w3c\.org/?$

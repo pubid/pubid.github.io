@@ -1,18 +1,12 @@
 {
   "extends": "astro/tsconfigs/strict",
   "include": [".astro/types.d.ts", "**/*"],
-  // The archive trees are source history, not site code: the VitePress
-  // tree (_archive-vitepress) still carries .ts/.vue files that the
-  // typecheck would otherwise pick up (issue #67).
+  // The TODO checklists are planning notes, not site code (issue #67).
   "exclude": [
     "dist",
     "node_modules",
     ".tmp-migrate",
     "scripts",
-    "src/data/_pre-refactor",
-    "src/components/_my-impls",
-    "_archive-vitepress",
-    "_archived-stray-content",
     "TODO.astro",
     "TODO.improve-website"
   ],
