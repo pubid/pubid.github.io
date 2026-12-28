@@ -44,3 +44,7 @@ javascript:.*
 ^https://www\.w3c\.org/?$
 ^https://www\.w3\.org/?$
 ^https://www\.3gpp\.org/?$
+
+# https://iho.int/ times out from GitHub Actions runners (persistent since
+# 2026-12-28; resolves fine from a browser).
+^https://iho\.int/?$
