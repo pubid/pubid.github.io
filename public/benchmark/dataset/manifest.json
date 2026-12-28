@@ -1,15 +1,15 @@
 {
   "schema": "pubid-benchmark/manifest@1",
-  "dataset": "pubid-benchmark-75414e6.jsonl",
+  "dataset": "pubid-benchmark-41f9411.jsonl",
   "corpus": {
     "repo": "pubid/pubid-testsuite",
     "ref": "origin/main",
-    "commit": "75414e6a523129c0575d52148a5089172e85df25"
+    "commit": "41f94112344758162697465d138c7ae348290574"
   },
-  "sha256": "02a96eef3097135b395d46757933318c96c329cefa44f20010c567bf61ba0b09",
+  "sha256": "f2730f1db582550f0f9666dba636fd3069fabe252bbf865559fb1f2a677aba5f",
   "rows": {
-    "total": 143354,
-    "parse": 142813,
+    "total": 143351,
+    "parse": 142810,
     "reject": 541
   },
   "flavors": 57,
@@ -155,7 +155,7 @@
       "reject": 133
     },
     "ieee": {
-      "parse": 16363,
+      "parse": 16360,
       "reject": 59
     },
     "ietf": {
