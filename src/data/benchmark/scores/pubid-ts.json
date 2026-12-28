@@ -3,33 +3,33 @@
   "submitter": "PubID (ts)",
   "engine": {
     "name": "@pubid/pubid",
-    "version": "0.1.114",
+    "version": "0.1.116",
     "language": "typescript",
     "url": "https://github.com/pubid/pubid-ts"
   },
   "dataset": {
-    "file": "pubid-benchmark-75414e6.jsonl",
-    "sha256": "02a96eef3097135b395d46757933318c96c329cefa44f20010c567bf61ba0b09"
+    "file": "pubid-benchmark-41f9411.jsonl",
+    "sha256": "f2730f1db582550f0f9666dba636fd3069fabe252bbf865559fb1f2a677aba5f"
   },
   "evaluated": {
-    "dataset_rows": 143354,
-    "attempted": 143354,
+    "dataset_rows": 143351,
+    "attempted": 143351,
     "unattempted": 0
   },
   "metrics": {
-    "rows": 143354,
-    "parse_rows": 142813,
+    "rows": 143351,
+    "parse_rows": 142810,
     "reject_rows": 541,
-    "attempted": 143354,
-    "canonical_exact_match": 0.999979,
+    "attempted": 143351,
+    "canonical_exact_match": 1,
     "component_f1": 1,
     "component_slots": {
-      "tp": 727993,
+      "tp": 727981,
       "fp": 0,
       "fn": 0
     },
     "urn_accuracy": 1,
-    "urn_rows": 141957,
+    "urn_rows": 141954,
     "rejection_accuracy": 1,
     "false_rejection_rate": 0
   },
@@ -630,19 +630,19 @@
       "false_rejection_rate": 0
     },
     "ieee": {
-      "rows": 16422,
-      "parse_rows": 16363,
+      "rows": 16419,
+      "parse_rows": 16360,
       "reject_rows": 59,
-      "attempted": 16422,
-      "canonical_exact_match": 0.999817,
+      "attempted": 16419,
+      "canonical_exact_match": 1,
       "component_f1": 1,
       "component_slots": {
-        "tp": 104846,
+        "tp": 104834,
         "fp": 0,
         "fn": 0
       },
       "urn_accuracy": 1,
-      "urn_rows": 16363,
+      "urn_rows": 16360,
       "rejection_accuracy": 1,
       "false_rejection_rate": 0
     },
@@ -1006,10 +1006,10 @@
   },
   "evaluator": "scripts/evaluate-benchmark.mjs",
   "throughput": {
-    "rows_per_second": 3349,
-    "rows": 143354,
-    "seconds": 42.831,
-    "measured_with": "0.1.114 (npm)",
+    "rows_per_second": 5746,
+    "rows": 143351,
+    "seconds": 24.948,
+    "measured_with": "0.1.116 (npm)",
     "measured_at": "2026-12-28",
     "harness": "scripts/probe-ts-benchmark.mjs (in-process, Node; shared host)"
   }
