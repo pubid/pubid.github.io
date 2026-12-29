@@ -69,15 +69,21 @@ attempted = { parse: 0, reject: 0 }
 # re-parse of that render when it succeeds (the corpus's own
 # canonicalization rule — the expectation is the identity's typed
 # components, not the raw input's parse facets). When the render does
-# not re-parse, the direct parse's values are reported as-is.
+# not re-parse, the direct parse's values are reported as-is. A render
+# equal to the input would re-run the same parse on the same string, so
+# the direct parse is already the resolved identity.
 def prediction_for(row, mod)
   id = mod.parse(row['input'])
   canonical = id.to_s
-  source = begin
-    mod.parse(canonical)
-  rescue StandardError
-    id
-  end
+  source = if canonical == row['input']
+             id
+           else
+             begin
+               mod.parse(canonical)
+             rescue StandardError
+               id
+             end
+           end
   hash = plainify(source.to_hash)
   { 'id' => row['id'], 'kind' => 'parse',
     'canonical' => canonical,

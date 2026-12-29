@@ -77,8 +77,12 @@ function predictionFor(row, impl) {
   const canonical = guarded(() => id.toHuman())
   // The resolved identity: re-parse the canonical render when it
   // re-parses (the corpus's canonicalization rule), else the direct
-  // parse.
-  const source = (canonical !== null && guarded(() => impl.parse(canonical))) || id
+  // parse. A render equal to the input would be the same parse call
+  // again, so skip it.
+  const source =
+    canonical === null || canonical === row.input
+      ? id
+      : guarded(() => impl.parse(canonical)) || id
   const components = guarded(() => source.toHash()) ?? {}
   const urn = guarded(() => {
     const u = source.toUrn()

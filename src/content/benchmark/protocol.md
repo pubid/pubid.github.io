@@ -77,7 +77,7 @@ F1 = 2·TP / (2·TP + FP + FN), summed over all rows. A parse row predicted as `
 
 Worked example: an engine answers the row above with `canonical` correct and components `{_type, number, year, publisher, base, month: "06"}` — five matches and one spurious `month` slot: TP 5, FP 1, FN 0 from this row, folded into the global counts.
 
-A component prediction may be produced however the engine resolves its identity — in particular by **re-parsing its own predicted canonical render** (the same canonicalization the corpus applies). Both the direct parse's facets and the re-parse's identity components are accepted inputs to the metric; only the values are compared.
+A component prediction may be produced however the engine resolves its identity — in particular by **re-parsing its own predicted canonical render** (the same canonicalization the corpus applies). Both the direct parse's facets and the re-parse's identity components are accepted inputs to the metric; only the values are compared. When the canonical render equals the input, re-parsing it is the same parse call again, so the probes reuse the direct parse's result.
 
 ### 3. URN round-trip accuracy
 
