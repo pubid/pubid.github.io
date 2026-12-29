@@ -3,7 +3,7 @@
   "submitter": "PubID (rust)",
   "engine": {
     "name": "pubid-rs",
-    "version": "0.1.5 @ 72faeb95 (main)",
+    "version": "0.1.6 @ 80a4bf0 (main)",
     "language": "rust",
     "url": "https://github.com/pubid/pubid-rs"
   },
@@ -1006,10 +1006,10 @@
   },
   "evaluator": "scripts/evaluate-benchmark.mjs",
   "throughput": {
-    "rows_per_second": 1422,
+    "rows_per_second": 1927,
     "rows": 143351,
-    "seconds": 100.804,
-    "measured_with": "0.1.5 @ 72faeb95 (main)",
+    "seconds": 74.389,
+    "measured_with": "0.1.6 @ 80a4bf0 (main)",
     "measured_at": "2026-12-29",
     "harness": "scripts/probe-rust-benchmark.mjs (one `pubid batch` process for the whole dataset; shared host)"
   }
