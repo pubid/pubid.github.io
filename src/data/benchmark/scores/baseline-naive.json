@@ -8,28 +8,28 @@
     "url": "https://github.com/pubid/pubid.github.io"
   },
   "dataset": {
-    "file": "pubid-benchmark-dcbaf21.jsonl",
-    "sha256": "2f1d67fc63544d1dc85ec9238cc2881add94fd755bd79445700d1278a63d61ef"
+    "file": "pubid-benchmark-e3f2e6e.jsonl",
+    "sha256": "121bebd8117265170e172ea47105ec63214f6c349c0e785843bdf7f670ee4685"
   },
   "evaluated": {
-    "dataset_rows": 145430,
-    "attempted": 145430,
+    "dataset_rows": 145611,
+    "attempted": 145611,
     "unattempted": 0
   },
   "metrics": {
-    "rows": 145430,
-    "parse_rows": 144873,
+    "rows": 145611,
+    "parse_rows": 145054,
     "reject_rows": 557,
-    "attempted": 145430,
-    "canonical_exact_match": 0.91485,
+    "attempted": 145611,
+    "canonical_exact_match": 0.914866,
     "component_f1": 0,
     "component_slots": {
       "tp": 0,
       "fp": 0,
-      "fn": 737765
+      "fn": 738495
     },
     "urn_accuracy": 0,
-    "urn_rows": 144017,
+    "urn_rows": 144198,
     "rejection_accuracy": 0,
     "false_rejection_rate": 0
   },
@@ -256,19 +256,19 @@
       "false_rejection_rate": 0
     },
     "bsi_pfs": {
-      "rows": 947,
-      "parse_rows": 890,
+      "rows": 1128,
+      "parse_rows": 1071,
       "reject_rows": 57,
-      "attempted": 947,
-      "canonical_exact_match": 0.980899,
+      "attempted": 1128,
+      "canonical_exact_match": 0.971989,
       "component_f1": 0,
       "component_slots": {
         "tp": 0,
         "fp": 0,
-        "fn": 3088
+        "fn": 3818
       },
       "urn_accuracy": 0,
-      "urn_rows": 890,
+      "urn_rows": 1071,
       "rejection_accuracy": 0,
       "false_rejection_rate": 0
     },
@@ -1007,9 +1007,9 @@
   "notes": "The independent floor: canonical = the input string, no components, no URN, never rejects. Probe: scripts/probe-naive-benchmark.mjs in this repository.",
   "evaluator": "scripts/evaluate-benchmark.mjs",
   "throughput": {
-    "rows_per_second": 381706,
-    "rows": 145430,
-    "seconds": 0.381,
+    "rows_per_second": 353425,
+    "rows": 145611,
+    "seconds": 0.412,
     "measured_with": "naive-echo 1.0.0",
     "measured_at": "2026-12-30",
     "harness": "scripts/probe-naive-benchmark.mjs (in-process, Node)"
