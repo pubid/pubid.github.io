@@ -40,6 +40,25 @@ npm test             # vitest
 
 == Benchmark refresh
 
+One command runs the whole refresh (issue #102): export the dataset from a
+pubid-testsuite checkout, run the four probes with wall-clock timing, evaluate
+each with the pinned submitter/engine metadata, write the four score JSONs
+(with the `throughput` object), bump the ruby version needle in
+`src/__tests__/benchmark.spec.ts`, update `src/data/pubid-version.json` and
+finish with the staleness check:
+
+[source,bash]
+----
+node scripts/refresh-benchmark.mjs \
+  --testsuite <pubid-testsuite checkout> \
+  --ruby-lib <pubid gem lib dir> --ruby-gemfile <Gemfile pinning pubid + parsanol> \
+  --ts-pkg <@pubid/pubid package dir> --rust-bin <pubid binary> \
+  --ruby-version 2.0.106 --ts-version 0.1.118 --rust-version "0.1.7 @ f1258aff (main)"
+----
+
+`--dry-run` prints the resolved plan; `--skip <steps>` and `--timings-file`
+re-run a single step. The individual scripts remain available:
+
 [source,bash]
 ----
 node scripts/export-benchmark.mjs          # re-export the dataset from a pubid-testsuite checkout
@@ -54,8 +73,9 @@ node scripts/check-benchmark-staleness.mjs # warn when the dataset's corpus comm
 The staleness check also runs weekly (and on dispatch) as the
 `.github/workflows/benchmark-staleness.yml` workflow: it compares
 `public/benchmark/dataset/manifest.json`'s `corpus.commit` against
-pubid-testsuite main and posts a warning when the corpus has moved on
-(`--strict` exits 1 for a hard gate).
+pubid-testsuite main, posts a warning when the corpus has moved on, and opens (or
+refreshes) a tracking issue titled "Benchmark dataset is stale: ..." so the
+refresh is not lost (`--strict` exits 1 for a hard gate).
 
 See `src/content/benchmark/protocol.md` for the task definition, metrics and submission format.
 

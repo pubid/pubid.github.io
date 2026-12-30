@@ -2,9 +2,10 @@ name: Benchmark staleness
 
 # The benchmark dataset is pinned by corpus commit (the file name and
 # manifest.corpus.commit). This scheduled check compares that pin with
-# pubid-testsuite main and posts a warning when the corpus has moved on
-# (issue #62). Warn-only: the run stays green; the ::warning:: annotation
-# and the job summary carry the signal. Run it with --strict to gate.
+# pubid-testsuite main, posts a warning when the corpus has moved on, and
+# opens (or refreshes) a tracking issue so the refresh is not lost
+# (issue #62, issue #102). The run stays green; the refresh itself is
+# `node scripts/refresh-benchmark.mjs` (README "Benchmark refresh").
 on:
   schedule:
     - cron: '0 6 * * 1' # weekly, Monday 06:00 UTC
@@ -12,6 +13,7 @@ on:
 
 permissions:
   contents: read
+  issues: write
 
 jobs:
   staleness:
@@ -24,6 +26,30 @@ jobs:
         with:
           node-version: '22'
       - name: Compare the dataset corpus commit with pubid-testsuite main
-        run: node scripts/check-benchmark-staleness.mjs
+        id: staleness
+        run: |
+          node scripts/check-benchmark-staleness.mjs --json > staleness.json
+          cat staleness.json
+          echo "stale=$(node -p "require('./staleness.json').stale")" >> "$GITHUB_OUTPUT"
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Open or update the tracking issue when stale
+        if: steps.staleness.outputs.stale == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          pinned=$(node -p "require('./staleness.json').pinned_short")
+          head=$(node -p "require('./staleness.json').testsuite_main_short")
+          subject=$(node -p "require('./staleness.json').testsuite_main_subject")
+          title="Benchmark dataset is stale: manifest at ${pinned}, pubid-testsuite main at ${head}"
+          printf 'The committed benchmark dataset was exported from pubid-testsuite `%s`; testsuite main is `%s` (%s).\n\nRefresh with `node scripts/refresh-benchmark.mjs` (README "Benchmark refresh") and open the refresh PR.\n' \
+            "$pinned" "$head" "$subject" > issue-body.md
+          existing=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open \
+            --search "Benchmark dataset is stale in:title" --json number --jq '.[0].number // empty')
+          if [ -n "$existing" ]; then
+            gh issue edit "$existing" --repo "$GITHUB_REPOSITORY" --title "$title" --body-file issue-body.md
+            echo "updated tracking issue #${existing}"
+          else
+            gh issue create --repo "$GITHUB_REPOSITORY" --title "$title" --body-file issue-body.md
+          fi
