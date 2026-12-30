@@ -8,28 +8,28 @@
     "url": "https://github.com/pubid/pubid.github.io"
   },
   "dataset": {
-    "file": "pubid-benchmark-41f9411.jsonl",
-    "sha256": "f2730f1db582550f0f9666dba636fd3069fabe252bbf865559fb1f2a677aba5f"
+    "file": "pubid-benchmark-cc7b78c.jsonl",
+    "sha256": "3014cc97e672b22049a0a212b887639542b92980e2b73e6c711edafe1a169e64"
   },
   "evaluated": {
-    "dataset_rows": 143351,
-    "attempted": 143351,
+    "dataset_rows": 143417,
+    "attempted": 143417,
     "unattempted": 0
   },
   "metrics": {
-    "rows": 143351,
-    "parse_rows": 142810,
-    "reject_rows": 541,
-    "attempted": 143351,
-    "canonical_exact_match": 0.914684,
+    "rows": 143417,
+    "parse_rows": 142860,
+    "reject_rows": 557,
+    "attempted": 143417,
+    "canonical_exact_match": 0.914623,
     "component_f1": 0,
     "component_slots": {
       "tp": 0,
       "fp": 0,
-      "fn": 727981
+      "fn": 728180
     },
     "urn_accuracy": 0,
-    "urn_rows": 141954,
+    "urn_rows": 142004,
     "rejection_accuracy": 0,
     "false_rejection_rate": 0
   },
@@ -188,19 +188,19 @@
       "false_rejection_rate": 0
     },
     "asme": {
-      "rows": 1204,
-      "parse_rows": 1201,
+      "rows": 1195,
+      "parse_rows": 1192,
       "reject_rows": 3,
-      "attempted": 1204,
-      "canonical_exact_match": 0.800167,
+      "attempted": 1195,
+      "canonical_exact_match": 0.803691,
       "component_f1": 0,
       "component_slots": {
         "tp": 0,
         "fp": 0,
-        "fn": 5187
+        "fn": 5143
       },
       "urn_accuracy": 0,
-      "urn_rows": 1201,
+      "urn_rows": 1192,
       "rejection_accuracy": 0,
       "false_rejection_rate": 0
     },
@@ -239,10 +239,10 @@
       "false_rejection_rate": 0
     },
     "bsi": {
-      "rows": 1795,
+      "rows": 1803,
       "parse_rows": 1746,
-      "reject_rows": 49,
-      "attempted": 1795,
+      "reject_rows": 57,
+      "attempted": 1803,
       "canonical_exact_match": 0.941581,
       "component_f1": 0,
       "component_slots": {
@@ -256,19 +256,19 @@
       "false_rejection_rate": 0
     },
     "bsi_pfs": {
-      "rows": 937,
-      "parse_rows": 888,
-      "reject_rows": 49,
-      "attempted": 937,
-      "canonical_exact_match": 0.980856,
+      "rows": 947,
+      "parse_rows": 890,
+      "reject_rows": 57,
+      "attempted": 947,
+      "canonical_exact_match": 0.980899,
       "component_f1": 0,
       "component_slots": {
         "tp": 0,
         "fp": 0,
-        "fn": 3084
+        "fn": 3088
       },
       "urn_accuracy": 0,
-      "urn_rows": 888,
+      "urn_rows": 890,
       "rejection_accuracy": 0,
       "false_rejection_rate": 0
     },
@@ -324,36 +324,36 @@
       "false_rejection_rate": 0
     },
     "cen_cenelec": {
-      "rows": 218,
-      "parse_rows": 209,
+      "rows": 220,
+      "parse_rows": 211,
       "reject_rows": 9,
-      "attempted": 218,
-      "canonical_exact_match": 0.956938,
+      "attempted": 220,
+      "canonical_exact_match": 0.952607,
       "component_f1": 0,
       "component_slots": {
         "tp": 0,
         "fp": 0,
-        "fn": 726
+        "fn": 732
       },
       "urn_accuracy": 0,
-      "urn_rows": 209,
+      "urn_rows": 211,
       "rejection_accuracy": 0,
       "false_rejection_rate": 0
     },
     "cen_pfs": {
-      "rows": 209,
-      "parse_rows": 200,
+      "rows": 210,
+      "parse_rows": 201,
       "reject_rows": 9,
-      "attempted": 209,
+      "attempted": 210,
       "canonical_exact_match": 1,
       "component_f1": 0,
       "component_slots": {
         "tp": 0,
         "fp": 0,
-        "fn": 695
+        "fn": 698
       },
       "urn_accuracy": 0,
-      "urn_rows": 200,
+      "urn_rows": 201,
       "rejection_accuracy": 0,
       "false_rejection_rate": 0
     },
@@ -698,19 +698,19 @@
       "false_rejection_rate": 0
     },
     "iso": {
-      "rows": 7861,
-      "parse_rows": 7858,
+      "rows": 7903,
+      "parse_rows": 7900,
       "reject_rows": 3,
-      "attempted": 7861,
-      "canonical_exact_match": 0.973785,
+      "attempted": 7903,
+      "canonical_exact_match": 0.971646,
       "component_f1": 0,
       "component_slots": {
         "tp": 0,
         "fp": 0,
-        "fn": 27573
+        "fn": 27755
       },
       "urn_accuracy": 0,
-      "urn_rows": 7858,
+      "urn_rows": 7900,
       "rejection_accuracy": 0,
       "false_rejection_rate": 0
     },
@@ -783,19 +783,19 @@
       "false_rejection_rate": 0
     },
     "nist": {
-      "rows": 22259,
-      "parse_rows": 22259,
+      "rows": 22260,
+      "parse_rows": 22260,
       "reject_rows": 0,
-      "attempted": 22259,
-      "canonical_exact_match": 0.89101,
+      "attempted": 22260,
+      "canonical_exact_match": 0.891015,
       "component_f1": 0,
       "component_slots": {
         "tp": 0,
         "fp": 0,
-        "fn": 94597
+        "fn": 94605
       },
       "urn_accuracy": 0,
-      "urn_rows": 22259,
+      "urn_rows": 22260,
       "rejection_accuracy": null,
       "false_rejection_rate": 0
     },
@@ -885,19 +885,19 @@
       "false_rejection_rate": 0
     },
     "sae": {
-      "rows": 45,
-      "parse_rows": 42,
+      "rows": 56,
+      "parse_rows": 53,
       "reject_rows": 3,
-      "attempted": 45,
+      "attempted": 56,
       "canonical_exact_match": 1,
       "component_f1": 0,
       "component_slots": {
         "tp": 0,
         "fp": 0,
-        "fn": 194
+        "fn": 234
       },
       "urn_accuracy": 0,
-      "urn_rows": 42,
+      "urn_rows": 53,
       "rejection_accuracy": 0,
       "false_rejection_rate": 0
     },
@@ -1007,11 +1007,11 @@
   "notes": "The independent floor: canonical = the input string, no components, no URN, never rejects. Probe: scripts/probe-naive-benchmark.mjs in this repository.",
   "evaluator": "scripts/evaluate-benchmark.mjs",
   "throughput": {
-    "rows_per_second": 379235,
-    "rows": 143351,
-    "seconds": 0.378,
+    "rows_per_second": 349798,
+    "rows": 143417,
+    "seconds": 0.41,
     "measured_with": "naive-echo 1.0.0",
-    "measured_at": "2026-12-28",
+    "measured_at": "2026-12-29",
     "harness": "scripts/probe-naive-benchmark.mjs (in-process, Node)"
   }
 }
