@@ -3,33 +3,33 @@
   "submitter": "PubID (rust)",
   "engine": {
     "name": "pubid-rs",
-    "version": "0.1.10 @ 6af88cb3 (main)",
+    "version": "0.1.11 @ be665d6d (main)",
     "language": "rust",
     "url": "https://github.com/pubid/pubid-rs"
   },
   "dataset": {
-    "file": "pubid-benchmark-e3f2e6e.jsonl",
-    "sha256": "121bebd8117265170e172ea47105ec63214f6c349c0e785843bdf7f670ee4685"
+    "file": "pubid-benchmark-d420a70.jsonl",
+    "sha256": "e7411ca5432b78dafb750dd4be674293252708c31500016e06c998f5823dbb9f"
   },
   "evaluated": {
-    "dataset_rows": 145611,
-    "attempted": 145611,
+    "dataset_rows": 145613,
+    "attempted": 145613,
     "unattempted": 0
   },
   "metrics": {
-    "rows": 145611,
-    "parse_rows": 145054,
-    "reject_rows": 557,
-    "attempted": 145611,
+    "rows": 145613,
+    "parse_rows": 145055,
+    "reject_rows": 558,
+    "attempted": 145613,
     "canonical_exact_match": 1,
     "component_f1": 1,
     "component_slots": {
-      "tp": 738495,
+      "tp": 738500,
       "fp": 0,
       "fn": 0
     },
     "urn_accuracy": 1,
-    "urn_rows": 144198,
+    "urn_rows": 144199,
     "rejection_accuracy": 1,
     "false_rejection_rate": 0
   },
@@ -630,19 +630,19 @@
       "false_rejection_rate": 0
     },
     "ieee": {
-      "rows": 16920,
-      "parse_rows": 16861,
-      "reject_rows": 59,
-      "attempted": 16920,
+      "rows": 16922,
+      "parse_rows": 16862,
+      "reject_rows": 60,
+      "attempted": 16922,
       "canonical_exact_match": 1,
       "component_f1": 1,
       "component_slots": {
-        "tp": 108227,
+        "tp": 108232,
         "fp": 0,
         "fn": 0
       },
       "urn_accuracy": 1,
-      "urn_rows": 16861,
+      "urn_rows": 16862,
       "rejection_accuracy": 1,
       "false_rejection_rate": 0
     },
@@ -1006,10 +1006,10 @@
   },
   "evaluator": "scripts/evaluate-benchmark.mjs",
   "throughput": {
-    "rows_per_second": 2950,
-    "rows": 145611,
-    "seconds": 49.361,
-    "measured_with": "0.1.10 @ 6af88cb3 (main)",
+    "rows_per_second": 9044,
+    "rows": 145613,
+    "seconds": 16.1,
+    "measured_with": "0.1.11 @ be665d6d (main)",
     "measured_at": "2026-12-30",
     "harness": "scripts/probe-rust-benchmark.mjs (one `pubid batch` process for the whole dataset; shared host)"
   }
