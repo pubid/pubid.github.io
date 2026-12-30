@@ -1,7 +1,7 @@
 // Implementations matrix — which engine covers which flavor (issue #70).
 //
 // Derived from each engine's own flavor registry, read at the pinned main
-// commit recorded in `ENGINES` below (2026-12-30: read at 2.0.109 / 0.1.118 / 0.1.9):
+// commit recorded in `ENGINES` below (2026-12-30: read at 2.0.110 / 0.1.119 / 0.1.10):
 //
 //   ruby    — pubid/pubid       lib/pubid/<flavor>/            (the gem's registered flavors)
 //   ts      — pubid/pubid-ts    src/flavors/<flavor>/          (the TS flavor modules)
@@ -32,10 +32,10 @@ export interface EnginePin {
 
 /** The pinned engine metadata — the provenance line the matrix renders. */
 export const ENGINES: EnginePin[] = [
-  { key: 'ruby', name: 'Ruby', language: 'Ruby', repo: 'https://github.com/pubid/pubid', ref: '9d5cb4f1', version: '2.0.109', source: 'lib/pubid/<flavor>/' },
-  { key: 'ts', name: 'TypeScript', language: 'TypeScript', repo: 'https://github.com/pubid/pubid-ts', ref: '93d4b2a7', version: '0.1.118', source: 'src/flavors/<flavor>/' },
-  { key: 'rust', name: 'Rust', language: 'Rust', repo: 'https://github.com/pubid/pubid-rs', ref: '73d76d5f', version: '0.1.9', source: 'crates/pubid-core/src/conformance.rs' },
-  { key: 'grammar', name: 'Grammar', language: 'PARG', repo: 'https://github.com/pubid/pubid', ref: '9d5cb4f1', version: '2.0.109', source: 'data/parg/<flavor>.json — the baked PARG artifacts (sources: pubid-grammar)' },
+  { key: 'ruby', name: 'Ruby', language: 'Ruby', repo: 'https://github.com/pubid/pubid', ref: 'b2f9be3e', version: '2.0.110', source: 'lib/pubid/<flavor>/' },
+  { key: 'ts', name: 'TypeScript', language: 'TypeScript', repo: 'https://github.com/pubid/pubid-ts', ref: '00f87bf5', version: '0.1.119', source: 'src/flavors/<flavor>/' },
+  { key: 'rust', name: 'Rust', language: 'Rust', repo: 'https://github.com/pubid/pubid-rs', ref: '6af88cb3', version: '0.1.10', source: 'crates/pubid-core/src/conformance.rs' },
+  { key: 'grammar', name: 'Grammar', language: 'PARG', repo: 'https://github.com/pubid/pubid', ref: 'b2f9be3e', version: '2.0.110', source: 'data/parg/<flavor>.json — the baked PARG artifacts (sources: pubid-grammar)' },
 ]
 
 const RUBY = [ // 59
@@ -65,7 +65,7 @@ const RUST = [ // 59
   "un", "w3c", "wmo", "xsf",
 ] as const
 
-const GRAMMAR = [ // 62 — the baked PARG artifacts the gem loads (data/parg/<flavor>.json at 2.0.109)
+const GRAMMAR = [ // 62 — the baked PARG artifacts the gem loads (data/parg/<flavor>.json at 2.0.110)
   "aami", "adobe", "aia", "aiee", "amca", "ansi", "api", "arxiv", "asd_stan", "ashrae", "asme",
   "astm", "bipm", "bsh", "bsi", "bsi_pfs", "calconnect", "calconnect_pfs", "ccsds",
   "cen_cenelec", "cen_pfs", "cie", "csa", "doi", "doi_pfs", "easc", "ecma", "etsi", "etsi_pfs",
