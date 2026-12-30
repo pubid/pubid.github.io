@@ -49,7 +49,7 @@ const description = `Which of the PubID engines — the Ruby gem, the TypeScript
 
     <table>
       <caption>
-        Coverage at the pinned main commits (read 2026-12-25; ts pin re-read 2026-12-26): Ruby {COUNTS.ruby},
+        Coverage at the pinned main commits (read 2026-12-30): Ruby {COUNTS.ruby},
         TypeScript {COUNTS.ts}, Rust {COUNTS.rust} flavors; {total} flavors in all.
       </caption>
       <thead>
@@ -83,8 +83,8 @@ const description = `Which of the PubID engines — the Ruby gem, the TypeScript
     <p>
       {allThree} of the {total} flavors are carried by all three engines;
       the Grammar column is the baked PARG artifact the engines load
-      (<code>data/parg/&lt;flavor&gt;.json</code> in the gem at 2.0.95),
-      which covers every row — 57 of the 58 artifacts also live in
+      (<code>data/parg/&lt;flavor&gt;.json</code> in the gem at 2.0.109),
+      which covers every row — 61 of the 62 artifacts also live in
       pubid-grammar's <code>artifacts/</code>, the <code>bsh</code> artifact
       being gem-vendored only so far.
     </p>
@@ -151,9 +151,10 @@ const description = `Which of the PubID engines — the Ruby gem, the TypeScript
         <code>ire</code> and <code>nesc</code> are ported in pubid-rs only.
       </li>
       <li>
-        <strong>Ruby leads on three flavors.</strong> <code>adobe</code>,
-        <code>bsh</code> and <code>niso</code> are registered in the Ruby gem
-        and not yet in the TypeScript or the Rust registry.
+        <strong>Ruby leads on two flavors.</strong> <code>bsh</code> and
+        <code>niso</code> are registered in the Ruby gem and not yet in the
+        TypeScript or the Rust registry. <code>adobe</code> is carried by
+        both Ruby and Rust, not yet by TypeScript.
       </li>
       <li>
         <strong>The pins are provenance, not a promise.</strong> Each column
