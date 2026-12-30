@@ -1,16 +1,16 @@
 {
   "schema": "pubid-benchmark/manifest@1",
-  "dataset": "pubid-benchmark-41f9411.jsonl",
+  "dataset": "pubid-benchmark-cc7b78c.jsonl",
   "corpus": {
     "repo": "pubid/pubid-testsuite",
     "ref": "origin/main",
-    "commit": "41f94112344758162697465d138c7ae348290574"
+    "commit": "cc7b78ce163b16e4901ccbde7376d64e227bf92f"
   },
-  "sha256": "f2730f1db582550f0f9666dba636fd3069fabe252bbf865559fb1f2a677aba5f",
+  "sha256": "3014cc97e672b22049a0a212b887639542b92980e2b73e6c711edafe1a169e64",
   "rows": {
-    "total": 143351,
-    "parse": 142810,
-    "reject": 541
+    "total": 143417,
+    "parse": 142860,
+    "reject": 557
   },
   "flavors": 57,
   "per_flavor": {
@@ -51,7 +51,7 @@
       "reject": 0
     },
     "asme": {
-      "parse": 1201,
+      "parse": 1192,
       "reject": 3
     },
     "astm": {
@@ -64,11 +64,11 @@
     },
     "bsi": {
       "parse": 1746,
-      "reject": 49
+      "reject": 57
     },
     "bsi_pfs": {
-      "parse": 888,
-      "reject": 49
+      "parse": 890,
+      "reject": 57
     },
     "calconnect": {
       "parse": 189,
@@ -83,11 +83,11 @@
       "reject": 0
     },
     "cen_cenelec": {
-      "parse": 209,
+      "parse": 211,
       "reject": 9
     },
     "cen_pfs": {
-      "parse": 200,
+      "parse": 201,
       "reject": 9
     },
     "cie": {
@@ -171,7 +171,7 @@
       "reject": 4
     },
     "iso": {
-      "parse": 7858,
+      "parse": 7900,
       "reject": 3
     },
     "itu": {
@@ -191,7 +191,7 @@
       "reject": 0
     },
     "nist": {
-      "parse": 22259,
+      "parse": 22260,
       "reject": 0
     },
     "oasis": {
@@ -215,7 +215,7 @@
       "reject": 0
     },
     "sae": {
-      "parse": 42,
+      "parse": 53,
       "reject": 3
     },
     "tgpp": {
@@ -244,8 +244,8 @@
     }
   },
   "excluded": {
-    "debt": 2181,
-    "normalization_pairs": 14651,
+    "debt": 2194,
+    "normalization_pairs": 14684,
     "quarantined": 0
   }
 }
