@@ -148,7 +148,7 @@ export function pubid_try_parse(flavor, input) {
 }
 
 /**
- * The pubid-core version this bundle was built from.
+ * The `pubid` version this bundle was built from.
  * @returns {string}
  */
 export function pubid_version() {
