@@ -1,15 +1,15 @@
 {
   "schema": "pubid-benchmark/manifest@1",
-  "dataset": "pubid-benchmark-cc7b78c.jsonl",
+  "dataset": "pubid-benchmark-dcbaf21.jsonl",
   "corpus": {
     "repo": "pubid/pubid-testsuite",
     "ref": "origin/main",
-    "commit": "cc7b78ce163b16e4901ccbde7376d64e227bf92f"
+    "commit": "dcbaf21d0f989632e23bacca4b2ccb3e3668bfbd"
   },
-  "sha256": "3014cc97e672b22049a0a212b887639542b92980e2b73e6c711edafe1a169e64",
+  "sha256": "2f1d67fc63544d1dc85ec9238cc2881add94fd755bd79445700d1278a63d61ef",
   "rows": {
-    "total": 143417,
-    "parse": 142860,
+    "total": 145430,
+    "parse": 144873,
     "reject": 557
   },
   "flavors": 57,
@@ -31,7 +31,7 @@
       "reject": 5
     },
     "ansi": {
-      "parse": 196,
+      "parse": 208,
       "reject": 0
     },
     "api": {
@@ -155,7 +155,7 @@
       "reject": 133
     },
     "ieee": {
-      "parse": 16360,
+      "parse": 16861,
       "reject": 59
     },
     "ietf": {
@@ -171,11 +171,11 @@
       "reject": 4
     },
     "iso": {
-      "parse": 7900,
+      "parse": 8400,
       "reject": 3
     },
     "itu": {
-      "parse": 2756,
+      "parse": 3256,
       "reject": 0
     },
     "jcgm": {
@@ -235,7 +235,7 @@
       "reject": 0
     },
     "wmo": {
-      "parse": 58,
+      "parse": 558,
       "reject": 12
     },
     "xsf": {
@@ -245,7 +245,7 @@
   },
   "excluded": {
     "debt": 2194,
-    "normalization_pairs": 14684,
+    "normalization_pairs": 14823,
     "quarantined": 0
   }
 }
