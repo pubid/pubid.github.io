@@ -8,28 +8,28 @@
     "url": "https://github.com/pubid/pubid.github.io"
   },
   "dataset": {
-    "file": "pubid-benchmark-5589bb9.jsonl",
-    "sha256": "60f8e2c3515f3a331ae86949805d166d4ee672275d7b30c970a6da02f0c98f99"
+    "file": "pubid-benchmark-6f8f704.jsonl",
+    "sha256": "0fb549a7c34df71a72db496dc024d7b409569f9c1b5189e1786f99763e9b38ce"
   },
   "evaluated": {
-    "dataset_rows": 158347,
-    "attempted": 158347,
+    "dataset_rows": 158645,
+    "attempted": 158645,
     "unattempted": 0
   },
   "metrics": {
-    "rows": 158347,
-    "parse_rows": 157789,
-    "reject_rows": 558,
-    "attempted": 158347,
-    "canonical_exact_match": 0.922567,
+    "rows": 158645,
+    "parse_rows": 158089,
+    "reject_rows": 556,
+    "attempted": 158645,
+    "canonical_exact_match": 0.922645,
     "component_f1": 0,
     "component_slots": {
       "tp": 0,
       "fp": 0,
-      "fn": 831908
+      "fn": 833292
     },
     "urn_accuracy": 0,
-    "urn_rows": 156933,
+    "urn_rows": 157233,
     "rejection_accuracy": 0,
     "false_rejection_rate": 0
   },
@@ -239,36 +239,36 @@
       "false_rejection_rate": 0
     },
     "bsi": {
-      "rows": 1803,
-      "parse_rows": 1746,
-      "reject_rows": 57,
-      "attempted": 1803,
-      "canonical_exact_match": 0.941581,
+      "rows": 2085,
+      "parse_rows": 2029,
+      "reject_rows": 56,
+      "attempted": 2085,
+      "canonical_exact_match": 0.944308,
       "component_f1": 0,
       "component_slots": {
         "tp": 0,
         "fp": 0,
-        "fn": 6568
+        "fn": 7876
       },
       "urn_accuracy": 0,
-      "urn_rows": 1746,
+      "urn_rows": 2029,
       "rejection_accuracy": 0,
       "false_rejection_rate": 0
     },
     "bsi_pfs": {
-      "rows": 1128,
-      "parse_rows": 1071,
-      "reject_rows": 57,
-      "attempted": 1128,
-      "canonical_exact_match": 0.971989,
+      "rows": 1144,
+      "parse_rows": 1088,
+      "reject_rows": 56,
+      "attempted": 1144,
+      "canonical_exact_match": 0.972426,
       "component_f1": 0,
       "component_slots": {
         "tp": 0,
         "fp": 0,
-        "fn": 3818
+        "fn": 3894
       },
       "urn_accuracy": 0,
-      "urn_rows": 1071,
+      "urn_rows": 1088,
       "rejection_accuracy": 0,
       "false_rejection_rate": 0
     },
@@ -1007,9 +1007,9 @@
   "notes": "The independent floor: canonical = the input string, no components, no URN, never rejects. Probe: scripts/probe-naive-benchmark.mjs in this repository.",
   "evaluator": "scripts/evaluate-benchmark.mjs",
   "throughput": {
-    "rows_per_second": 247417,
-    "rows": 158347,
-    "seconds": 0.64,
+    "rows_per_second": 18098,
+    "rows": 158645,
+    "seconds": 8.766,
     "measured_with": "naive-echo 1.0.0",
     "measured_at": "2026-12-31",
     "harness": "scripts/probe-naive-benchmark.mjs (in-process, Node)"
