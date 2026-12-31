@@ -1,15 +1,15 @@
 {
   "schema": "pubid-benchmark/manifest@1",
-  "dataset": "pubid-benchmark-d420a70.jsonl",
+  "dataset": "pubid-benchmark-5589bb9.jsonl",
   "corpus": {
     "repo": "pubid/pubid-testsuite",
     "ref": "origin/main",
-    "commit": "d420a7093d8dca6d3ee5990c6472206c443bb007"
+    "commit": "5589bb90f8de3086996a52d899a538917e2d2806"
   },
-  "sha256": "e7411ca5432b78dafb750dd4be674293252708c31500016e06c998f5823dbb9f",
+  "sha256": "60f8e2c3515f3a331ae86949805d166d4ee672275d7b30c970a6da02f0c98f99",
   "rows": {
-    "total": 145613,
-    "parse": 145055,
+    "total": 158347,
+    "parse": 157789,
     "reject": 558
   },
   "flavors": 57,
@@ -155,7 +155,7 @@
       "reject": 133
     },
     "ieee": {
-      "parse": 16862,
+      "parse": 29596,
       "reject": 60
     },
     "ietf": {
@@ -244,8 +244,8 @@
     }
   },
   "excluded": {
-    "debt": 1851,
-    "normalization_pairs": 14823,
+    "debt": 1855,
+    "normalization_pairs": 14692,
     "quarantined": 0
   }
 }
