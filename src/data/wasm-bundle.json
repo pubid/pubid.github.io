@@ -2,8 +2,8 @@
   "source": {
     "repo": "pubid/pubid-rs",
     "crate": "pubid-wasm",
-    "crate_version": "0.1.12",
-    "commit": "8c03b7a94ca46162684274a79f7bfff2f392ec3c",
+    "crate_version": "0.1.13",
+    "commit": "4c283adb9cbd3006e538aa56f7f1ecf161607796",
     "pr": 25,
     "issue": 22
   },
@@ -11,7 +11,7 @@
     "command": "wasm-pack build crates/pubid-wasm --target web --release",
     "toolchain": "rustc 1.94.0, wasm-pack 0.15.2, wasm-bindgen 0.2.130",
     "target": "web",
-    "built_at": "2026-12-31T05:49:34Z"
+    "built_at": "2026-12-31T12:38:41Z"
   },
   "files": {
     "pubid_wasm.js": {
@@ -19,8 +19,8 @@
       "sha256": "392c050f2106e7daa480e6e596e4c7bc56ec2793f74d228e2b6fd4e065bec9e3"
     },
     "pubid_wasm_bg.wasm": {
-      "bytes": 9936485,
-      "sha256": "44555c8e36dfd506a32246ab94cef6f07bf40524dea71820aa7d882441640c64"
+      "bytes": 10047688,
+      "sha256": "877c029d5c98983042634b2f57dff672e033c96bafd8c3dc83843118778eae50"
     }
   },
   "notes": "The vendored PARG artifacts ship inside the wasm binary (checksum-verified at load); the corpus fixtures stay linker-GC'd out. Regenerate the pair from the pinned pubid-rs commit with the build command above and update this file — the playground's engine version line reads source.crate_version and source.commit."
