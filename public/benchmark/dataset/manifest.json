@@ -1,16 +1,16 @@
 {
   "schema": "pubid-benchmark/manifest@1",
-  "dataset": "pubid-benchmark-6f8f704.jsonl",
+  "dataset": "pubid-benchmark-efab319.jsonl",
   "corpus": {
     "repo": "pubid/pubid-testsuite",
     "ref": "origin/main",
-    "commit": "6f8f704b1a438f39b23b0c960841896e905cf993"
+    "commit": "efab319ee92fff4ecb6599650f6cdb8ecc8c33d4"
   },
-  "sha256": "0fb549a7c34df71a72db496dc024d7b409569f9c1b5189e1786f99763e9b38ce",
+  "sha256": "994d5eb7f2404af14e00d9784a02efc383f2de86a4c9c64973cf820cb27d132e",
   "rows": {
-    "total": 158645,
-    "parse": 158089,
-    "reject": 556
+    "total": 158680,
+    "parse": 158128,
+    "reject": 552
   },
   "flavors": 57,
   "per_flavor": {
@@ -63,12 +63,12 @@
       "reject": 5
     },
     "bsi": {
-      "parse": 2029,
-      "reject": 56
+      "parse": 2057,
+      "reject": 54
     },
     "bsi_pfs": {
-      "parse": 1088,
-      "reject": 56
+      "parse": 1099,
+      "reject": 54
     },
     "calconnect": {
       "parse": 189,
@@ -244,8 +244,8 @@
     }
   },
   "excluded": {
-    "debt": 2365,
-    "normalization_pairs": 14714,
+    "debt": 2380,
+    "normalization_pairs": 14742,
     "quarantined": 0
   }
 }
