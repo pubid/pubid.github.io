@@ -3,33 +3,33 @@
   "submitter": "PubID (rust)",
   "engine": {
     "name": "pubid-rs",
-    "version": "0.1.12 @ 8c03b7a9 (main)",
+    "version": "0.1.13 @ 4c283adb (main)",
     "language": "rust",
     "url": "https://github.com/pubid/pubid-rs"
   },
   "dataset": {
-    "file": "pubid-benchmark-5589bb9.jsonl",
-    "sha256": "60f8e2c3515f3a331ae86949805d166d4ee672275d7b30c970a6da02f0c98f99"
+    "file": "pubid-benchmark-6f8f704.jsonl",
+    "sha256": "0fb549a7c34df71a72db496dc024d7b409569f9c1b5189e1786f99763e9b38ce"
   },
   "evaluated": {
-    "dataset_rows": 158347,
-    "attempted": 158347,
+    "dataset_rows": 158645,
+    "attempted": 158645,
     "unattempted": 0
   },
   "metrics": {
-    "rows": 158347,
-    "parse_rows": 157789,
-    "reject_rows": 558,
-    "attempted": 158347,
+    "rows": 158645,
+    "parse_rows": 158089,
+    "reject_rows": 556,
+    "attempted": 158645,
     "canonical_exact_match": 1,
     "component_f1": 1,
     "component_slots": {
-      "tp": 831908,
+      "tp": 833292,
       "fp": 0,
       "fn": 0
     },
     "urn_accuracy": 1,
-    "urn_rows": 156933,
+    "urn_rows": 157233,
     "rejection_accuracy": 1,
     "false_rejection_rate": 0
   },
@@ -239,36 +239,36 @@
       "false_rejection_rate": 0
     },
     "bsi": {
-      "rows": 1803,
-      "parse_rows": 1746,
-      "reject_rows": 57,
-      "attempted": 1803,
+      "rows": 2085,
+      "parse_rows": 2029,
+      "reject_rows": 56,
+      "attempted": 2085,
       "canonical_exact_match": 1,
       "component_f1": 1,
       "component_slots": {
-        "tp": 6568,
+        "tp": 7876,
         "fp": 0,
         "fn": 0
       },
       "urn_accuracy": 1,
-      "urn_rows": 1746,
+      "urn_rows": 2029,
       "rejection_accuracy": 1,
       "false_rejection_rate": 0
     },
     "bsi_pfs": {
-      "rows": 1128,
-      "parse_rows": 1071,
-      "reject_rows": 57,
-      "attempted": 1128,
+      "rows": 1144,
+      "parse_rows": 1088,
+      "reject_rows": 56,
+      "attempted": 1144,
       "canonical_exact_match": 1,
       "component_f1": 1,
       "component_slots": {
-        "tp": 3818,
+        "tp": 3894,
         "fp": 0,
         "fn": 0
       },
       "urn_accuracy": 1,
-      "urn_rows": 1071,
+      "urn_rows": 1088,
       "rejection_accuracy": 1,
       "false_rejection_rate": 0
     },
@@ -1006,10 +1006,10 @@
   },
   "evaluator": "scripts/evaluate-benchmark.mjs",
   "throughput": {
-    "rows_per_second": 1815,
-    "rows": 158347,
-    "seconds": 87.247,
-    "measured_with": "0.1.12 @ 8c03b7a9 (main)",
+    "rows_per_second": 128,
+    "rows": 158645,
+    "seconds": 1238.505,
+    "measured_with": "0.1.13 @ 4c283adb (main)",
     "measured_at": "2026-12-31",
     "harness": "scripts/probe-rust-benchmark.mjs (one `pubid batch` process for the whole dataset; shared host)"
   }
