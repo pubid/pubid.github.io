@@ -1007,9 +1007,9 @@
   "notes": "The independent floor: canonical = the input string, no components, no URN, never rejects. Probe: scripts/probe-naive-benchmark.mjs in this repository.",
   "evaluator": "scripts/evaluate-benchmark.mjs",
   "throughput": {
-    "rows_per_second": 619935,
+    "rows_per_second": 700796,
     "rows": 161183,
-    "seconds": 0.26,
+    "seconds": 0.23,
     "measured_with": "naive-echo 1.0.0",
     "measured_at": "2027-01-01",
     "harness": "scripts/probe-naive-benchmark.mjs (in-process, Node)"
