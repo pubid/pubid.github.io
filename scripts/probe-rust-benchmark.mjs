@@ -69,6 +69,12 @@ let pending = rows.length
 let buf = ''
 const child = spawn(bin, ['batch'], { stdio: ['pipe', 'pipe', 'pipe'] })
 let childErr = ''
+// Decode stdout as a UTF-8 stream, not per chunk: `buf += chunk` on raw
+// Buffers calls toString() for each chunk independently, so a multi-byte
+// character split across two pipe reads becomes U+FFFD (hit on the ™
+// IEEE rows once the dataset grew past a pipe-buffer boundary).
+child.stdout.setEncoding('utf8')
+child.stderr.setEncoding('utf8')
 child.stderr.on('data', (d) => { childErr += d })
 
 child.stdout.on('data', (chunk) => {
