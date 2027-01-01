@@ -1,6 +1,6 @@
 ---
 title: "The identifier-parsing benchmark, explained"
-date: 2026-12-21
+date: 2026-12-21T12:00:00Z
 author: PubID Team
 description: "A versioned task dataset of attested standards-identifier cases, one evaluation protocol, and a leaderboard: canonical exact match, typed-component F1, URN accuracy, rejection accuracy — and why coverage is part of the score."
 tags: [benchmark, evaluation]
@@ -8,12 +8,14 @@ tags: [benchmark, evaluation]
 
 # The identifier-parsing benchmark, explained
 
-Every system that parses standards identifiers can be measured against
+You can measure every system that parses standards identifiers against
 the same task — the same dataset, the same script, the same bytes. The
 [identifier-parsing benchmark](/benchmark) publishes the pubid-testsuite
 corpus as a task dataset and ranks submitted engines on a
 [leaderboard](/benchmark/leaderboard). This post explains the dataset,
-the metrics, and what the current standings say — and do not say.
+the metrics, and what the current standings say — and do not say. If
+you are submitting an engine, the protocol below is what your entry is
+measured against.
 
 ## The task
 
@@ -87,7 +89,7 @@ cannot score by cherry-picking.
 The evaluator is the single implementation of the protocol:
 `scripts/evaluate-benchmark.mjs` in the site repository. It writes a
 `pubid-benchmark/score@1` JSON with the metrics, the slot tallies and
-the full per-flavor breakdown. To enter the leaderboard, open a pull
+the full per-flavor breakdown. To put your engine on the leaderboard, open a pull
 request against
 [pubid/pubid.github.io](https://github.com/pubid/pubid.github.io) adding
 `src/data/benchmark/scores/<engine>.json` — its provenance is reviewed
