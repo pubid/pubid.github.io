@@ -1,12 +1,13 @@
 ---
 title: URN Mapping — Machine-Readable Identifiers for Every Standard
-date: 2024-06-15
+date: 2024-06-15T12:00:00Z
 author: PubID Team
+description: "How PubID maps every identifier to two URN forms: the publisher's official URN and the lossless urn:pubid: scheme, with examples across publishers."
 ---
 
 # URN Mapping — Machine-Readable Identifiers for Every Standard
 
-Every PubID can be mapped to a canonical **URN (Uniform Resource Name)**, providing a stable, location-independent identifier suitable for machine interchange. Here's how it works.
+You can map every PubID to a canonical **URN (Uniform Resource Name)** — a stable, location-independent identifier suitable for machine interchange. This guide shows you both forms and when to use each one.
 
 ## What are URNs?
 
@@ -14,7 +15,7 @@ URNs are defined by [RFC 8141](https://www.rfc-editor.org/rfc/rfc8141) and follo
 
 ## Two URNs for every identifier
 
-PubID actually gives every identifier two URN forms, and the difference between them is the key to the whole design.
+PubID gives every identifier two URN forms. The difference between them is the key to the whole design, and choosing between them is the first decision you make when you store or publish an identifier.
 
 The **official URN** — `#to_urn`, the `urn:iso:std:…` form — follows the registered grammar of the organization that owns the namespace. It is the outward-facing form, and it is only as faithful as that grammar allows. The ISO grammar, for instance, carries no year, so `ISO 9001:2015` renders as `urn:iso:std:iso:9001` and the edition information is simply gone.
 
@@ -70,7 +71,7 @@ Note the structural difference from ISO: IEC's part number is part of the docume
 | `OIML R 49-1:2024` | `urn:oiml:r:49-1:2024` |
 | `OIML B 14:2006 (Fra)` | `urn:oiml:b:14:2006:fra` |
 
-These official forms are useful because other systems recognize them: a `urn:iso:std:…` string is what a library catalogue, a DOI resolver or a standards database expects to see. But they are historical grammars — carry no year, fold supplements, or use empty slots — and that is exactly why the pubid scheme exists.
+These official forms are useful because other systems recognize them: a `urn:iso:std:…` string is what a library catalogue, a DOI resolver or a standards database expects to see. Use them when you interoperate with a system that expects the organization's own namespace; use the pubid-scheme URN when you need to keep every value. The official forms are historical grammars — they carry no year, fold supplements, or use empty slots — and that is exactly why the pubid scheme exists.
 
 ## Round-Trip Guarantee
 
@@ -125,6 +126,8 @@ Pubid.from_slug("iso/is/9001/year-2015")   # => ISO 9001:2015
 4. **Stability** — URNs are location-independent and persist regardless of where documents are hosted
 
 ## Using URNs in the Library
+
+You can render both URN forms and parse either one through the library:
 
 ```ruby
 require 'pubid'

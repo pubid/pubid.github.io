@@ -1,7 +1,8 @@
 ---
 title: What is PubID? A Universal Language for Standards Identifiers
-date: 2024-01-15
+date: 2024-01-15T12:00:00Z
 author: PubID Team
+description: "NIST, ISO, IEEE and other publishers each print standards identifiers differently; this article explains how PubID turns them into one typed, comparable model."
 ---
 
 # What is PubID? A Universal Language for Standards Identifiers

@@ -1,7 +1,8 @@
 ---
 title: Understanding PubID Algebra — How Standards Documents Relate
-date: 2024-03-01
+date: 2024-03-01T12:00:00Z
 author: PubID Team
+description: "How PubID algebra encodes relations between standards documents — amendments, editions, parts, projects and adoptions — as typed data rather than string heuristics."
 ---
 
 # Understanding PubID Algebra — How Standards Documents Relate

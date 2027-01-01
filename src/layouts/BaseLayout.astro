@@ -7,9 +7,21 @@ interface Props {
   title: string
   description?: string
   noindex?: boolean
+  canonical?: string
+  jsonLd?: Record<string, unknown>[]
+  publishedTime?: string
+  type?: string
 }
 
-const { title, description = 'Universal Publication Identifier', noindex = false } = Astro.props
+const {
+  title,
+  description = 'Universal Publication Identifier',
+  noindex = false,
+  canonical,
+  jsonLd = [],
+  publishedTime,
+  type = 'website',
+} = Astro.props
 const fullTitle = title === 'PubID' ? title : `${title} · PubID`
 ---
 
@@ -22,12 +34,22 @@ const fullTitle = title === 'PubID' ? title : `${title} · PubID`
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex" />}
     <link rel="icon" type="image/svg+xml" href="/pubid-logo.svg" />
+    {canonical && <link rel="canonical" href={canonical} />}
     <link rel="alternate" type="application/rss+xml" title="PubID Blog" href="/rss.xml" />
     <meta name="theme-color" content="#2978a1" />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={type} />
+    {canonical && <meta property="og:url" content={canonical} />}
+    {publishedTime && <meta property="article:published_time" content={publishedTime} />}
     <meta name="twitter:card" content="summary" />
+    {jsonLd.map((entry) => (
+      <script
+        is:inline
+        type="application/ld+json"
+        set:html={JSON.stringify(entry).replace(/</g, '\\u003c')}
+      />
+    ))}
     <script is:inline>
       // Apply theme before paint to avoid flash. Sets BOTH data-theme
       // attribute (Tailwind 4 @custom-variant) AND .dark class (ported theme.css).

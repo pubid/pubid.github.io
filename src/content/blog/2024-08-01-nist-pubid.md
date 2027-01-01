@@ -1,14 +1,15 @@
 ---
 title: "NIST PubID — The First Official Adoption of a Universal Publication Identifier"
-date: 2024-08-01
+date: 2024-08-01T12:00:00Z
 author: PubID Team
+description: "NIST's 2022 publication identifier syntax defines four render styles over one data model; this article explains the design and what it changed."
 ---
 
 # NIST PubID — The First Official Adoption of a Universal Publication Identifier
 
 In April 2022, NIST's Information Services Office officially published the ["Publication Identifier Syntax for NIST Technical Series Publications"](https://www.nist.gov/system/files/documents/2022/04/01/PubID_Syntax_NIST_TechPubs.pdf) — formally adopting a universal publication identifier scheme that does something no standards body had done before: define a single identifier that renders in **four distinct human- and machine-readable styles**, with full round-trip conversion between them.
 
-This was the first time any standards organization officially adopted the concept of a universal PubID. NIST's decision validated a core conviction: the meaning of an identifier is separate from any single representation of it, and that meaning should be preserved across every form the identifier takes.
+This was the first time any standards organization officially adopted the concept of a universal PubID. NIST's decision validated a core conviction: the meaning of an identifier is separate from any single representation of it, and that meaning should be preserved across every form the identifier takes. If you cite NIST Technical Series publications, you have probably seen these styles side by side; this article explains how the scheme connects them.
 
 ## Background
 
@@ -38,7 +39,7 @@ NIST PubID defines a core set of data elements — publisher, series, report num
 | **Short** | NIST SP 800-53A |
 | **Machine-Readable** | NIST.SP.800-53A |
 
-The key insight: **no information is lost** when converting between styles. Parse any style, extract the data elements, and re-render in any other style. This round-trip fidelity is the foundational principle that the PubID metaschema adopted for all publishers.
+The key insight: **no information is lost** when converting between styles. When you parse any style, extract the data elements, and re-render in any other style, nothing is lost. This round-trip fidelity is the foundational principle that the PubID metaschema adopted for all publishers.
 
 ## Core data elements
 
@@ -113,7 +114,7 @@ NIST moved to a sequential numbering scheme: `NIST CSWP 02122014` became `NIST C
 
 ## NIST PubID in the PubID ecosystem
 
-NIST PubID is now one of the 26+ publisher schemas supported by the PubID library. Every NIST identifier can be parsed, rendered in any style, and converted to a URN:
+NIST PubID is now one of the 26+ publisher schemas supported by the PubID library. You can parse every NIST identifier, render it in any style, and convert it to a URN:
 
 ```ruby
 require 'pubid'

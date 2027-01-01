@@ -1,6 +1,6 @@
 ---
 title: "pubid in Rust: the crate, the CLI, the MCP server and the resolver"
-date: 2026-12-25
+date: 2026-12-25T12:00:00Z
 author: PubID Team
 description: "The Rust engine ships as one crate — the library, the pubid CLI, the pubid-mcp server and the wasm playground build — and the resolver HTTP service runs the same contract at the edge. 30 flavors ported over the shared baked grammars."
 tags: [rust, mcp, resolver]
@@ -11,7 +11,9 @@ tags: [rust, mcp, resolver]
 The Rust engine of PubID is [pubid-rs](https://github.com/pubid/pubid-rs):
 one published crate — `pubid` — that is the library, the `pubid` CLI,
 the `pubid-mcp` server and the wasm build the site's playground runs.
-This post walks the four surfaces and what they share.
+This post walks the four surfaces and what they share, with commands
+you can run in your own project and a sample you can paste into an MCP
+client.
 
 ## One crate, one contract
 
@@ -37,6 +39,8 @@ benchmark round it attempts 54 of the dataset's 57 flavors (139,593 of
 same list `pubid flavors` prints.
 
 ## The CLI
+
+You can install the CLI and run the same contract directly:
 
 ```
 pubid parse "RFC 9110"            # the typed report (hash, human, urn)
@@ -110,7 +114,7 @@ contract is on [the resolver page](/library/resolver).
 
 `pubid-mcp` puts the same tools in reach of any Model Context Protocol
 client, over the official Rust MCP SDK (`rmcp`), stdio transport
-first:
+first. If your client speaks stdio MCP, add this entry:
 
 ```json
 { "mcpServers": { "pubid": { "command": "pubid-mcp" } } }
@@ -133,7 +137,8 @@ on [the MCP server page](/library/mcp).
 
 The playground on this site parses in the browser, with no server: the
 wasm bundle is compiled from the same crate (crates/pubid-wasm) and
-carries the same checksum-verified artifacts. `pubid_parse`,
+carries the same checksum-verified artifacts. You can load the same
+bundle in your own browser application; `pubid_parse`,
 `pubid_try_parse`, `pubid_detect`, `pubid_flavors`, `pubid_examples`,
 `pubid_artifacts` — the JS surface mirrors the Rust API. The artifacts
 are bundled, not fetched, so the playground stays a fully
