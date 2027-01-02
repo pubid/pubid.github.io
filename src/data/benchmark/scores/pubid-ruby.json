@@ -3,7 +3,7 @@
   "submitter": "PubID (ruby) — the reference engine",
   "engine": {
     "name": "pubid",
-    "version": "2.0.122",
+    "version": "2.0.123",
     "language": "ruby",
     "url": "https://github.com/pubid/pubid"
   },
@@ -21,7 +21,7 @@
     "parse_rows": 160637,
     "reject_rows": 546,
     "attempted": 161183,
-    "canonical_exact_match": 0.999988,
+    "canonical_exact_match": 1,
     "component_f1": 1,
     "component_slots": {
       "tp": 844736,
@@ -634,7 +634,7 @@
       "parse_rows": 29596,
       "reject_rows": 60,
       "attempted": 29656,
-      "canonical_exact_match": 0.999932,
+      "canonical_exact_match": 1,
       "component_f1": 1,
       "component_slots": {
         "tp": 201640,
@@ -1006,10 +1006,10 @@
   },
   "evaluator": "scripts/evaluate-benchmark.mjs",
   "throughput": {
-    "rows_per_second": 2688,
+    "rows_per_second": 2449,
     "rows": 161183,
-    "seconds": 59.955,
-    "measured_with": "2.0.122 (gem)",
+    "seconds": 65.824,
+    "measured_with": "2.0.123 (gem)",
     "measured_at": "2027-01-02",
     "harness": "scripts/probe-ruby-benchmark.rb (in-process, single-threaded; shared host)"
   }

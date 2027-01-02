@@ -113,7 +113,7 @@ describe('benchmark: built leaderboard page', () => {
       'PubID (ruby) — the reference engine',
       'PubID (rust)',
       'PubID (ts)',
-      '2.0.122',
+      '2.0.123',
     ]) {
       expect(html).toContain(needle)
     }
