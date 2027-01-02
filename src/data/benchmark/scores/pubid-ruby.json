@@ -3,7 +3,7 @@
   "submitter": "PubID (ruby) — the reference engine",
   "engine": {
     "name": "pubid",
-    "version": "2.0.121",
+    "version": "2.0.122",
     "language": "ruby",
     "url": "https://github.com/pubid/pubid"
   },
@@ -1006,11 +1006,11 @@
   },
   "evaluator": "scripts/evaluate-benchmark.mjs",
   "throughput": {
-    "rows_per_second": 2772,
+    "rows_per_second": 2688,
     "rows": 161183,
-    "seconds": 58.14,
-    "measured_with": "2.0.121 (gem)",
-    "measured_at": "2027-01-01",
+    "seconds": 59.955,
+    "measured_with": "2.0.122 (gem)",
+    "measured_at": "2027-01-02",
     "harness": "scripts/probe-ruby-benchmark.rb (in-process, single-threaded; shared host)"
   }
 }

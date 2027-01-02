@@ -3,7 +3,7 @@
   "submitter": "PubID (ts)",
   "engine": {
     "name": "@pubid/pubid",
-    "version": "0.1.130",
+    "version": "2.0.130",
     "language": "typescript",
     "url": "https://github.com/pubid/pubid-ts"
   },
@@ -1006,11 +1006,11 @@
   },
   "evaluator": "scripts/evaluate-benchmark.mjs",
   "throughput": {
-    "rows_per_second": 13466,
+    "rows_per_second": 12938,
     "rows": 161183,
-    "seconds": 11.97,
-    "measured_with": "0.1.130 (npm)",
-    "measured_at": "2027-01-01",
+    "seconds": 12.458,
+    "measured_with": "2.0.130 (npm)",
+    "measured_at": "2027-01-02",
     "harness": "scripts/probe-ts-benchmark.mjs (in-process, Node; shared host)"
   }
 }
